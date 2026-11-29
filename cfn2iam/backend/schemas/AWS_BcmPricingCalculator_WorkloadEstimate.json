@@ -1,0 +1,40 @@
+{
+  "handlers": {
+    "create": {
+      "permissions": [
+        "bcm-pricing-calculator:CreateWorkloadEstimate",
+        "bcm-pricing-calculator:UpdateWorkloadEstimate",
+        "bcm-pricing-calculator:GetWorkloadEstimate",
+        "bcm-pricing-calculator:TagResource"
+      ]
+    },
+    "delete": {
+      "permissions": [
+        "bcm-pricing-calculator:DeleteWorkloadEstimate",
+        "bcm-pricing-calculator:GetWorkloadEstimate",
+        "bcm-pricing-calculator:ListTagsForResource"
+      ]
+    },
+    "list": {
+      "permissions": [
+        "bcm-pricing-calculator:ListWorkloadEstimates"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "bcm-pricing-calculator:GetWorkloadEstimate",
+        "bcm-pricing-calculator:ListTagsForResource"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "bcm-pricing-calculator:UpdateWorkloadEstimate",
+        "bcm-pricing-calculator:GetWorkloadEstimate",
+        "bcm-pricing-calculator:TagResource",
+        "bcm-pricing-calculator:UntagResource",
+        "bcm-pricing-calculator:ListTagsForResource"
+      ]
+    }
+  },
+  "typeName": "AWS::BcmPricingCalculator::WorkloadEstimate"
+}

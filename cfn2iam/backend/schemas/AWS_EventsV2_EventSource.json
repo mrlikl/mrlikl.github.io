@@ -5,12 +5,16 @@
         "events:CreateEventSource",
         "events:DescribeEventSource",
         "events:ListEventSources",
+        "iam:PassRole",
         "kms:Decrypt",
         "kms:DescribeKey",
         "kms:Encrypt",
+        "kms:GenerateDataKey",
         "kms:GenerateDataKeyWithoutPlaintext",
         "kms:ReEncryptFrom",
         "kms:ReEncryptTo",
+        "secretsmanager:CreateSecret",
+        "secretsmanager:PutSecretValue",
         "events:ListTagsForResource",
         "events:TagResource"
       ],
@@ -19,7 +23,8 @@
     "delete": {
       "permissions": [
         "events:DeleteEventSource",
-        "events:DescribeEventSource"
+        "events:DescribeEventSource",
+        "secretsmanager:DeleteSecret"
       ],
       "timeoutInMinutes": 30
     },
@@ -40,6 +45,7 @@
         "events:UpdateEventSource",
         "events:DescribeEventSource",
         "events:CreateEventSource",
+        "iam:PassRole",
         "kms:Decrypt",
         "kms:DescribeKey",
         "kms:Encrypt",

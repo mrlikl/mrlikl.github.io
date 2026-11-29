@@ -1,0 +1,40 @@
+{
+  "handlers": {
+    "create": {
+      "permissions": [
+        "bcm-pricing-calculator:CreateBillEstimate",
+        "bcm-pricing-calculator:UpdateBillEstimate",
+        "bcm-pricing-calculator:GetBillEstimate",
+        "bcm-pricing-calculator:TagResource"
+      ]
+    },
+    "delete": {
+      "permissions": [
+        "bcm-pricing-calculator:DeleteBillEstimate",
+        "bcm-pricing-calculator:GetBillEstimate",
+        "bcm-pricing-calculator:ListTagsForResource"
+      ]
+    },
+    "list": {
+      "permissions": [
+        "bcm-pricing-calculator:ListBillEstimates"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "bcm-pricing-calculator:GetBillEstimate",
+        "bcm-pricing-calculator:ListTagsForResource"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "bcm-pricing-calculator:UpdateBillEstimate",
+        "bcm-pricing-calculator:GetBillEstimate",
+        "bcm-pricing-calculator:TagResource",
+        "bcm-pricing-calculator:UntagResource",
+        "bcm-pricing-calculator:ListTagsForResource"
+      ]
+    }
+  },
+  "typeName": "AWS::BcmPricingCalculator::BillEstimate"
+}

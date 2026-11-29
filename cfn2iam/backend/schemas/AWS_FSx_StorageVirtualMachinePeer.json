@@ -1,0 +1,37 @@
+{
+  "handlers": {
+    "create": {
+      "permissions": [
+        "fsx:CreateStorageVirtualMachinePeer",
+        "fsx:DescribeStorageVirtualMachinePeers",
+        "fsx:TagResource"
+      ]
+    },
+    "delete": {
+      "permissions": [
+        "fsx:DeleteStorageVirtualMachinePeer",
+        "fsx:DescribeStorageVirtualMachinePeers"
+      ]
+    },
+    "list": {
+      "permissions": [
+        "fsx:DescribeStorageVirtualMachinePeers"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "fsx:DescribeStorageVirtualMachinePeers",
+        "fsx:ListTagsForResource"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "fsx:DescribeStorageVirtualMachinePeers",
+        "fsx:UpdateStorageVirtualMachinePeer",
+        "fsx:TagResource",
+        "fsx:UntagResource"
+      ]
+    }
+  },
+  "typeName": "AWS::FSx::StorageVirtualMachinePeer"
+}

@@ -9,7 +9,7 @@
         "events:TagResource",
         "iam:PassRole"
       ],
-      "timeoutInMinutes": 30
+      "timeoutInMinutes": 120
     },
     "delete": {
       "permissions": [
@@ -36,7 +36,7 @@
         "events:UntagResource",
         "iam:PassRole"
       ],
-      "timeoutInMinutes": 45
+      "timeoutInMinutes": 120
     }
   },
   "typeName": "AWS::EventsV2::Subscriber"
