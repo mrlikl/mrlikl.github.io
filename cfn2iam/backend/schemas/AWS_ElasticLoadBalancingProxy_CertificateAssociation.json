@@ -1,0 +1,41 @@
+{
+  "handlers": {
+    "create": {
+      "permissions": [
+        "elasticloadbalancing:AssociateCertificate",
+        "elasticloadbalancing:ListCertificateAssociations",
+        "acm:CreateCertificateRelation"
+      ]
+    },
+    "delete": {
+      "permissions": [
+        "elasticloadbalancing:DisassociateCertificate",
+        "elasticloadbalancing:ListCertificateAssociations"
+      ]
+    },
+    "list": {
+      "handlerSchema": {
+        "properties": {
+          "ProxyArn": {
+            "maxLength": 2048,
+            "minLength": 1,
+            "pattern": "^arn:[a-z-]+:elasticloadbalancing:[a-z0-9-]+:[0-9]{12}:proxy/[a-zA-Z0-9-]+:[a-zA-Z0-9]+$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ProxyArn"
+        ]
+      },
+      "permissions": [
+        "elasticloadbalancing:ListCertificateAssociations"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "elasticloadbalancing:ListCertificateAssociations"
+      ]
+    }
+  },
+  "typeName": "AWS::ElasticLoadBalancingProxy::CertificateAssociation"
+}

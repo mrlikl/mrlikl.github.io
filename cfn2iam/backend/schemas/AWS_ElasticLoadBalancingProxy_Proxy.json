@@ -1,0 +1,62 @@
+{
+  "handlers": {
+    "create": {
+      "permissions": [
+        "elasticloadbalancing:CreateProxy",
+        "elasticloadbalancing:GetProxy",
+        "elasticloadbalancing:TagResource",
+        "ec2:DescribeSubnets",
+        "ec2:DescribeSecurityGroups",
+        "ec2:GetSecurityGroupsForVpc",
+        "ec2:ValidateSecurityGroupQuotasForInterface",
+        "iam:PassRole",
+        "iam:CreateServiceLinkedRole",
+        "kms:DescribeKey",
+        "kms:GenerateDataKey",
+        "kms:Decrypt",
+        "wafv2:AssociateWebACL",
+        "elasticloadbalancing:CreateProxyWafAssociation"
+      ]
+    },
+    "delete": {
+      "permissions": [
+        "elasticloadbalancing:DeleteProxy",
+        "elasticloadbalancing:GetProxy",
+        "elasticloadbalancing:GetProxyAttributes",
+        "elasticloadbalancing:ListTagsForResource"
+      ]
+    },
+    "list": {
+      "permissions": [
+        "elasticloadbalancing:ListProxies"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "elasticloadbalancing:GetProxy",
+        "elasticloadbalancing:GetProxyAttributes",
+        "elasticloadbalancing:ListTagsForResource"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "elasticloadbalancing:ListTagsForResource",
+        "elasticloadbalancing:UpdateProxyAttributes",
+        "elasticloadbalancing:UpdateProxyConfiguration",
+        "elasticloadbalancing:UpdateProxyNetworkConfiguration",
+        "elasticloadbalancing:UpdateProxyVersion",
+        "elasticloadbalancing:CancelProxyVersionUpdate",
+        "elasticloadbalancing:TagResource",
+        "elasticloadbalancing:UntagResource",
+        "ec2:DescribeSubnets",
+        "ec2:DescribeSecurityGroups",
+        "ec2:GetSecurityGroupsForVpc",
+        "ec2:ValidateSecurityGroupQuotasForInterface",
+        "kms:DescribeKey",
+        "kms:GenerateDataKey",
+        "kms:Decrypt"
+      ]
+    }
+  },
+  "typeName": "AWS::ElasticLoadBalancingProxy::Proxy"
+}
