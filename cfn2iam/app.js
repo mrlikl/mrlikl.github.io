@@ -585,25 +585,20 @@ function firstLine(error) {
   return lines.slice(start).join(" ").replace(/\s+/g, " ").trim();
 }
 
-// JSON syntax highlighting helper
+// JSON syntax highlighting helper. One left-to-right pass, so numbers, literals and
+// punctuation inside strings stay part of the string. The string alternatives are
+// disjoint on their first character, which keeps the match linear (no ReDoS).
+const JSON_TOKEN = /("(?:\\.|[^\\"])*")(\s*:)?|\b(?:true|false|null)\b|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?|[{}[\],]/g;
+
 function highlightJSON(json) {
-  return json
-    .replace(/("(\u[a-zA-Z0-9]{4}|\.[^u]|[^\\"])*"(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d*)?(?:[eE][+\-]?\d+)?)/g, function (match) {
-      let cls = "json-number";
-      if (/^".*$/.test(match)) {
-        if (/:$/.test(match)) {
-          cls = "json-key";
-        } else {
-          cls = "json-string";
-        }
-      } else if (/true|false/.test(match)) {
-        cls = "json-boolean";
-      } else if (/null/.test(match)) {
-        cls = "json-null";
-      }
-      return '<span class="' + cls + '">' + match + "</span>";
-    })
-    .replace(/([{}[\],])/g, '<span class="json-punctuation">$1</span>');
+  return json.replace(JSON_TOKEN, (match, string, colon) => {
+    let cls = "json-number";
+    if (string) cls = colon ? "json-key" : "json-string";
+    else if (match === "true" || match === "false") cls = "json-boolean";
+    else if (match === "null") cls = "json-null";
+    else if ("{}[],".includes(match)) cls = "json-punctuation";
+    return `<span class="${cls}">${escapeHTML(match)}</span>`;
+  });
 }
 
 function copyToClipboard(elementId) {
