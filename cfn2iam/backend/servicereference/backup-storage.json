@@ -7,6 +7,20 @@
    "name": "CommitBackupJob",
    "resources": []
   },
+  "deletechunk": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DeleteChunk",
+   "resources": []
+  },
+  "deleteobject": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DeleteObject",
+   "resources": []
+  },
   "deleteobjects": {
    "flags": [
     "IsWrite"
@@ -35,6 +49,13 @@
    "name": "GetChunk",
    "resources": []
   },
+  "getchunks": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "GetChunks",
+   "resources": []
+  },
   "getincrementalbasebackup": {
    "flags": [
     "IsWrite"
@@ -54,6 +75,20 @@
     "IsWrite"
    ],
    "name": "ListChunks",
+   "resources": []
+  },
+  "listinprocesschunks": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "ListInProcessChunks",
+   "resources": []
+  },
+  "listinprocessobjects": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "ListInProcessObjects",
    "resources": []
   },
   "listobjects": {
@@ -82,6 +117,13 @@
     "IsWrite"
    ],
    "name": "PutChunk",
+   "resources": []
+  },
+  "putchunks": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "PutChunks",
    "resources": []
   },
   "putobject": {

@@ -5,21 +5,27 @@
     "IsWrite"
    ],
    "name": "AcceptAgentRequest",
-   "resources": []
+   "resources": [
+    "agentspace"
+   ]
   },
   "canceltask": {
    "flags": [
     "IsWrite"
    ],
    "name": "CancelTask",
-   "resources": []
+   "resources": [
+    "agentspace"
+   ]
   },
   "cancelturn": {
    "flags": [
     "IsWrite"
    ],
    "name": "CancelTurn",
-   "resources": []
+   "resources": [
+    "agentspace"
+   ]
   },
   "createagentspace": {
    "flags": [
@@ -33,28 +39,37 @@
     "IsWrite"
    ],
    "name": "CreateAutomation",
-   "resources": []
+   "resources": [
+    "agentspace"
+   ]
   },
   "createconnection": {
    "flags": [
     "IsWrite"
    ],
    "name": "CreateConnection",
-   "resources": []
+   "resources": [
+    "agentspace",
+    "integration"
+   ]
   },
   "createconversation": {
    "flags": [
     "IsWrite"
    ],
    "name": "CreateConversation",
-   "resources": []
+   "resources": [
+    "agentspace"
+   ]
   },
   "createdocument": {
    "flags": [
     "IsWrite"
    ],
    "name": "CreateDocument",
-   "resources": []
+   "resources": [
+    "agentspace"
+   ]
   },
   "createintegration": {
    "flags": [
@@ -68,99 +83,135 @@
     "IsWrite"
    ],
    "name": "CreateOneTimeLoginSession",
-   "resources": []
+   "resources": [
+    "agentspace"
+   ]
   },
   "createtask": {
    "flags": [
     "IsWrite"
    ],
    "name": "CreateTask",
-   "resources": []
+   "resources": [
+    "agentspace"
+   ]
   },
   "createturn": {
    "flags": [
     "IsWrite"
    ],
    "name": "CreateTurn",
-   "resources": []
+   "resources": [
+    "agentspace"
+   ]
   },
   "deleteagentspace": {
    "flags": [
     "IsWrite"
    ],
    "name": "DeleteAgentSpace",
-   "resources": []
+   "resources": [
+    "agentspace"
+   ]
   },
   "deleteartifact": {
    "flags": [
     "IsWrite"
    ],
    "name": "DeleteArtifact",
-   "resources": []
+   "resources": [
+    "agentspace"
+   ]
   },
   "deleteautomation": {
    "flags": [
     "IsWrite"
    ],
    "name": "DeleteAutomation",
-   "resources": []
+   "resources": [
+    "automation"
+   ]
   },
   "deleteconnection": {
    "flags": [
     "IsWrite"
    ],
    "name": "DeleteConnection",
-   "resources": []
+   "resources": [
+    "connection"
+   ]
   },
   "deletedocument": {
    "flags": [
     "IsWrite"
    ],
    "name": "DeleteDocument",
-   "resources": []
+   "resources": [
+    "document"
+   ]
   },
   "deleteintegration": {
    "flags": [
     "IsWrite"
    ],
    "name": "DeleteIntegration",
-   "resources": []
+   "resources": [
+    "integration"
+   ]
   },
   "getagentrequest": {
    "name": "GetAgentRequest",
-   "resources": []
+   "resources": [
+    "agentspace"
+   ]
   },
   "getagentspace": {
    "name": "GetAgentSpace",
-   "resources": []
+   "resources": [
+    "agentspace"
+   ]
   },
   "getartifactcontent": {
    "name": "GetArtifactContent",
-   "resources": []
+   "resources": [
+    "agentspace"
+   ]
   },
   "getartifactmetadata": {
    "name": "GetArtifactMetadata",
-   "resources": []
+   "resources": [
+    "agentspace"
+   ]
   },
   "getautomation": {
    "name": "GetAutomation",
-   "resources": []
+   "resources": [
+    "automation"
+   ]
   },
   "getconnection": {
    "name": "GetConnection",
-   "resources": []
+   "resources": [
+    "connection"
+   ]
   },
   "getdocumentcontent": {
    "name": "GetDocumentContent",
-   "resources": []
+   "resources": [
+    "document"
+   ]
   },
   "getdocumentmetadata": {
    "name": "GetDocumentMetadata",
-   "resources": []
+   "resources": [
+    "document"
+   ]
   },
   "getintegration": {
    "name": "GetIntegration",
-   "resources": []
+   "resources": [
+    "integration"
+   ]
   },
   "getorganizationaccess": {
    "name": "GetOrganizationAccess",
@@ -168,11 +219,15 @@
   },
   "gettask": {
    "name": "GetTask",
-   "resources": []
+   "resources": [
+    "agentspace"
+   ]
   },
   "getturn": {
    "name": "GetTurn",
-   "resources": []
+   "resources": [
+    "agentspace"
+   ]
   },
   "listagentspaces": {
    "flags": [
@@ -186,35 +241,45 @@
     "IsList"
    ],
    "name": "ListArtifacts",
-   "resources": []
+   "resources": [
+    "agentspace"
+   ]
   },
   "listautomations": {
    "flags": [
     "IsList"
    ],
    "name": "ListAutomations",
-   "resources": []
+   "resources": [
+    "agentspace"
+   ]
   },
   "listconnections": {
    "flags": [
     "IsList"
    ],
    "name": "ListConnections",
-   "resources": []
+   "resources": [
+    "agentspace"
+   ]
   },
   "listconversations": {
    "flags": [
     "IsList"
    ],
    "name": "ListConversations",
-   "resources": []
+   "resources": [
+    "agentspace"
+   ]
   },
   "listdocuments": {
    "flags": [
     "IsList"
    ],
    "name": "ListDocuments",
-   "resources": []
+   "resources": [
+    "agentspace"
+   ]
   },
   "listintegrations": {
    "flags": [
@@ -228,70 +293,90 @@
     "IsList"
    ],
    "name": "ListRecords",
-   "resources": []
+   "resources": [
+    "agentspace"
+   ]
   },
   "listtasks": {
    "flags": [
     "IsList"
    ],
    "name": "ListTasks",
-   "resources": []
+   "resources": [
+    "agentspace"
+   ]
   },
   "listturns": {
    "flags": [
     "IsList"
    ],
    "name": "ListTurns",
-   "resources": []
+   "resources": [
+    "agentspace"
+   ]
   },
   "rejectagentrequest": {
    "flags": [
     "IsWrite"
    ],
    "name": "RejectAgentRequest",
-   "resources": []
+   "resources": [
+    "agentspace"
+   ]
   },
   "restoredocument": {
    "flags": [
     "IsWrite"
    ],
    "name": "RestoreDocument",
-   "resources": []
+   "resources": [
+    "document"
+   ]
   },
   "sendfeedback": {
    "flags": [
     "IsWrite"
    ],
    "name": "SendFeedback",
-   "resources": []
+   "resources": [
+    "agentspace"
+   ]
   },
   "updateagentspace": {
    "flags": [
     "IsWrite"
    ],
    "name": "UpdateAgentSpace",
-   "resources": []
+   "resources": [
+    "agentspace"
+   ]
   },
   "updateautomation": {
    "flags": [
     "IsWrite"
    ],
    "name": "UpdateAutomation",
-   "resources": []
+   "resources": [
+    "automation"
+   ]
   },
   "updateconnection": {
    "flags": [
     "IsWrite"
    ],
    "name": "UpdateConnection",
-   "resources": []
+   "resources": [
+    "connection"
+   ]
   },
   "updatedocument": {
    "flags": [
     "IsWrite"
    ],
    "name": "UpdateDocument",
-   "resources": []
+   "resources": [
+    "document"
+   ]
   },
   "updateorganizationaccess": {
    "flags": [
@@ -301,7 +386,33 @@
    "resources": []
   }
  },
- "resources": {},
+ "resources": {
+  "agentspace": {
+   "arnFormats": [
+    "arn:${Partition}:finops-agent:${Region}:${Account}:agentspace/${AgentSpaceId}"
+   ]
+  },
+  "automation": {
+   "arnFormats": [
+    "arn:${Partition}:finops-agent:${Region}:${Account}:agentspace/${AgentSpaceId}/automation/${AutomationId}"
+   ]
+  },
+  "connection": {
+   "arnFormats": [
+    "arn:${Partition}:finops-agent:${Region}:${Account}:agentspace/${AgentSpaceId}/connection/${ConnectionId}"
+   ]
+  },
+  "document": {
+   "arnFormats": [
+    "arn:${Partition}:finops-agent:${Region}:${Account}:agentspace/${AgentSpaceId}/document/${DocumentId}"
+   ]
+  },
+  "integration": {
+   "arnFormats": [
+    "arn:${Partition}:finops-agent:${Region}:${Account}:integration/${IntegrationId}"
+   ]
+  }
+ },
  "service": "finops-agent",
  "serviceName": "FinOps Agent",
  "version": "v1.5"
