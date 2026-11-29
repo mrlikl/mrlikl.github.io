@@ -14,7 +14,8 @@
    ],
    "name": "AllowVendedLogDeliveryForResource",
    "resources": [
-    "knowledge-base"
+    "knowledge-base",
+    "project"
    ]
   },
   "applyguardrail": {
@@ -25,6 +26,15 @@
    "resources": [
     "guardrail",
     "guardrail-profile"
+   ]
+  },
+  "archiveproject": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "ArchiveProject",
+   "resources": [
+    "project"
    ]
   },
   "associateagentcollaborator": {
@@ -487,6 +497,20 @@
     "model-invocation-job"
    ]
   },
+  "createproject": {
+   "conditionKeys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys",
+    "bedrock:DataRetentionMode"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CreateProject",
+   "resources": [
+    "project"
+   ]
+  },
   "createprompt": {
    "conditionKeys": [
     "aws:RequestTag/${TagKey}",
@@ -570,6 +594,13 @@
     "IsWrite"
    ],
    "name": "CreateSession",
+   "resources": []
+  },
+  "deleteaccountdataretentionstorage": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DeleteAccountDataRetentionStorage",
    "resources": []
   },
   "deleteagent": {
@@ -818,6 +849,22 @@
    "name": "DeleteModelInvocationLoggingConfiguration",
    "resources": []
   },
+  "deleteorganizationdataretentionstorage": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DeleteOrganizationDataRetentionStorage",
+   "resources": []
+  },
+  "deleteprojectdataretentionstorage": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DeleteProjectDataRetentionStorage",
+   "resources": [
+    "project"
+   ]
+  },
   "deleteprompt": {
    "flags": [
     "IsWrite"
@@ -937,6 +984,10 @@
   },
   "getaccountdataretention": {
    "name": "GetAccountDataRetention",
+   "resources": []
+  },
+  "getaccountdataretentionstorage": {
+   "name": "GetAccountDataRetentionStorage",
    "resources": []
   },
   "getadvancedpromptoptimizationjob": {
@@ -1163,6 +1214,9 @@
    ]
   },
   "getfoundationmodel": {
+   "conditionKeys": [
+    "bedrock:ProjectArn"
+   ],
    "name": "GetFoundationModel",
    "resources": [
     "foundation-model"
@@ -1185,6 +1239,9 @@
    ]
   },
   "getinferenceprofile": {
+   "conditionKeys": [
+    "bedrock:ProjectArn"
+   ],
    "name": "GetInferenceProfile",
    "resources": [
     "application-inference-profile",
@@ -1271,6 +1328,22 @@
    "name": "GetModelInvocationLoggingConfiguration",
    "resources": []
   },
+  "getorganizationdataretentionstorage": {
+   "name": "GetOrganizationDataRetentionStorage",
+   "resources": []
+  },
+  "getproject": {
+   "name": "GetProject",
+   "resources": [
+    "project"
+   ]
+  },
+  "getprojectdataretentionstorage": {
+   "name": "GetProjectDataRetentionStorage",
+   "resources": [
+    "project"
+   ]
+  },
   "getprompt": {
    "name": "GetPrompt",
    "resources": [
@@ -1313,6 +1386,44 @@
    "name": "GetSession",
    "resources": [
     "session"
+   ]
+  },
+  "gettrustedaccessprogram": {
+   "conditionKeys": [
+    "bedrock:Provider"
+   ],
+   "name": "GetTrustedAccessProgram",
+   "resources": [
+    "project",
+    "trusted-access-program"
+   ]
+  },
+  "gettrustedaccessprogramaccountenrollment": {
+   "conditionKeys": [
+    "bedrock:Provider"
+   ],
+   "name": "GetTrustedAccessProgramAccountEnrollment",
+   "resources": [
+    "trusted-access-program"
+   ]
+  },
+  "gettrustedaccessprogramorganizationenrollment": {
+   "conditionKeys": [
+    "bedrock:Provider"
+   ],
+   "name": "GetTrustedAccessProgramOrganizationEnrollment",
+   "resources": [
+    "trusted-access-program"
+   ]
+  },
+  "gettrustedaccessprogramprojectenrollment": {
+   "conditionKeys": [
+    "bedrock:Provider"
+   ],
+   "name": "GetTrustedAccessProgramProjectEnrollment",
+   "resources": [
+    "project",
+    "trusted-access-program"
    ]
   },
   "getusecaseformodelaccess": {
@@ -1478,6 +1589,8 @@
    "conditionKeys": [
     "bedrock:GuardrailIdentifier",
     "bedrock:InferenceProfileArn",
+    "bedrock:ModelArn",
+    "bedrock:ProjectArn",
     "bedrock:PromptRouterArn",
     "bedrock:ServiceTier"
    ],
@@ -1493,6 +1606,7 @@
     "foundation-model",
     "imported-model",
     "inference-profile",
+    "project",
     "prompt-router",
     "provisioned-model",
     "system-tool"
@@ -1746,6 +1860,9 @@
    "resources": []
   },
   "listfoundationmodels": {
+   "conditionKeys": [
+    "bedrock:ProjectArn"
+   ],
    "flags": [
     "IsList"
    ],
@@ -1769,11 +1886,17 @@
    "resources": []
   },
   "listinferenceprofiles": {
+   "conditionKeys": [
+    "bedrock:ProjectArn"
+   ],
    "flags": [
     "IsList"
    ],
    "name": "ListInferenceProfiles",
-   "resources": []
+   "resources": [
+    "application-inference-profile",
+    "inference-profile"
+   ]
   },
   "listingestionjobs": {
    "flags": [
@@ -1859,6 +1982,15 @@
    "name": "ListModelInvocationJobs",
    "resources": []
   },
+  "listprojects": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListProjects",
+   "resources": [
+    "project"
+   ]
+  },
   "listpromptrouters": {
    "flags": [
     "IsList"
@@ -1935,12 +2067,23 @@
     "model-evaluation-job",
     "model-import-job",
     "model-invocation-job",
+    "project",
     "prompt",
     "prompt-router",
     "prompt-version",
     "provisioned-model",
     "retrieval-instruction",
     "session"
+   ]
+  },
+  "listtrustedaccessprograms": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListTrustedAccessPrograms",
+   "resources": [
+    "project",
+    "trusted-access-program"
    ]
   },
   "optimizeprompt": {
@@ -1978,6 +2121,13 @@
    "name": "PutAccountDataRetention",
    "resources": []
   },
+  "putaccountdataretentionstorage": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "PutAccountDataRetentionStorage",
+   "resources": []
+  },
   "putenforcedguardrailconfiguration": {
    "flags": [
     "IsWrite"
@@ -2009,6 +2159,22 @@
    "name": "PutModelInvocationLoggingConfiguration",
    "resources": []
   },
+  "putorganizationdataretentionstorage": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "PutOrganizationDataRetentionStorage",
+   "resources": []
+  },
+  "putprojectdataretentionstorage": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "PutProjectDataRetentionStorage",
+   "resources": [
+    "project"
+   ]
+  },
   "putresourcepolicy": {
    "conditionKeys": [
     "aws:RequestTag/${TagKey}",
@@ -2023,6 +2189,46 @@
     "guardrail",
     "guardrail-profile",
     "knowledge-base"
+   ]
+  },
+  "puttrustedaccessprogramaccountenrollment": {
+   "conditionKeys": [
+    "bedrock:Provider",
+    "bedrock:TrustedAccessProgramOptIn"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "PutTrustedAccessProgramAccountEnrollment",
+   "resources": [
+    "trusted-access-program"
+   ]
+  },
+  "puttrustedaccessprogramorganizationenrollment": {
+   "conditionKeys": [
+    "bedrock:Provider",
+    "bedrock:TrustedAccessProgramOptIn"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "PutTrustedAccessProgramOrganizationEnrollment",
+   "resources": [
+    "trusted-access-program"
+   ]
+  },
+  "puttrustedaccessprogramprojectenrollment": {
+   "conditionKeys": [
+    "bedrock:Provider",
+    "bedrock:TrustedAccessProgramOptIn"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "PutTrustedAccessProgramProjectEnrollment",
+   "resources": [
+    "project",
+    "trusted-access-program"
    ]
   },
   "putusecaseformodelaccess": {
@@ -2109,6 +2315,43 @@
    "name": "StartIngestionJob",
    "resources": [
     "knowledge-base"
+   ]
+  },
+  "starttrustedaccessprogramaccountapplication": {
+   "conditionKeys": [
+    "bedrock:Provider"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "StartTrustedAccessProgramAccountApplication",
+   "resources": [
+    "trusted-access-program"
+   ]
+  },
+  "starttrustedaccessprogramorganizationapplication": {
+   "conditionKeys": [
+    "bedrock:Provider"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "StartTrustedAccessProgramOrganizationApplication",
+   "resources": [
+    "trusted-access-program"
+   ]
+  },
+  "starttrustedaccessprogramprojectapplication": {
+   "conditionKeys": [
+    "bedrock:Provider"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "StartTrustedAccessProgramProjectApplication",
+   "resources": [
+    "project",
+    "trusted-access-program"
    ]
   },
   "stopadvancedpromptoptimizationjob": {
@@ -2204,6 +2447,7 @@
     "model-evaluation-job",
     "model-import-job",
     "model-invocation-job",
+    "project",
     "prompt",
     "prompt-router",
     "prompt-version",
@@ -2248,6 +2492,7 @@
     "model-evaluation-job",
     "model-import-job",
     "model-invocation-job",
+    "project",
     "prompt",
     "prompt-router",
     "prompt-version",
@@ -2424,6 +2669,18 @@
     "bedrock-marketplace-model-endpoint"
    ]
   },
+  "updateproject": {
+   "conditionKeys": [
+    "bedrock:DataRetentionMode"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "UpdateProject",
+   "resources": [
+    "project"
+   ]
+  },
   "updateprompt": {
    "flags": [
     "IsWrite"
@@ -2502,11 +2759,17 @@
   "bedrock:PromptRouterArn": [
    "ARN"
   ],
+  "bedrock:Provider": [
+   "String"
+  ],
   "bedrock:ServiceTier": [
    "String"
   ],
   "bedrock:ThirdPartyKnowledgeBaseCredentialsSecretArn": [
    "ARN"
+  ],
+  "bedrock:TrustedAccessProgramOptIn": [
+   "String"
   ]
  },
  "resources": {
@@ -2812,6 +3075,11 @@
   "system-tool": {
    "arnFormats": [
     "arn:${Partition}:bedrock::${Account}:system-tool/${ResourceId}"
+   ]
+  },
+  "trusted-access-program": {
+   "arnFormats": [
+    "arn:${Partition}:bedrock::aws:trusted-access-program/${ProgramId}"
    ]
   }
  },

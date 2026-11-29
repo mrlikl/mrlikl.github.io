@@ -76,6 +76,18 @@
     "loadbalancer"
    ]
   },
+  "associatecertificate": {
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "AssociateCertificate",
+   "resources": [
+    "proxy"
+   ]
+  },
   "attachloadbalancertosubnets": {
    "conditionKeys": [
     "aws:ResourceTag/${TagKey}",
@@ -88,6 +100,18 @@
    "name": "AttachLoadBalancerToSubnets",
    "resources": [
     "loadbalancer"
+   ]
+  },
+  "cancelproxyversionupdate": {
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CancelProxyVersionUpdate",
+   "resources": [
+    "proxy"
    ]
   },
   "configurehealthcheck": {
@@ -201,6 +225,27 @@
    "resources": [
     "loadbalancer"
    ]
+  },
+  "createproxy": {
+   "conditionKeys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:ResourceTag/${TagKey}",
+    "aws:TagKeys"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CreateProxy",
+   "resources": [
+    "proxy"
+   ]
+  },
+  "createproxywafassociation": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CreateProxyWafAssociation",
+   "resources": []
   },
   "createrule": {
    "conditionKeys": [
@@ -317,6 +362,25 @@
    "resources": [
     "loadbalancer"
    ]
+  },
+  "deleteproxy": {
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DeleteProxy",
+   "resources": [
+    "proxy"
+   ]
+  },
+  "deleteproxywafassociation": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DeleteProxyWafAssociation",
+   "resources": []
   },
   "deleterule": {
    "conditionKeys": [
@@ -522,6 +586,18 @@
     "loadbalancer"
    ]
   },
+  "disassociatecertificate": {
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DisassociateCertificate",
+   "resources": [
+    "proxy"
+   ]
+  },
   "enableavailabilityzonesforloadbalancer": {
    "conditionKeys": [
     "aws:ResourceTag/${TagKey}",
@@ -544,6 +620,46 @@
    "resources": [
     "loadbalancer/app/"
    ]
+  },
+  "getproxy": {
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}"
+   ],
+   "name": "GetProxy",
+   "resources": [
+    "proxy"
+   ]
+  },
+  "getproxyattributes": {
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}"
+   ],
+   "name": "GetProxyAttributes",
+   "resources": [
+    "proxy"
+   ]
+  },
+  "getproxyconfigurationcontents": {
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}"
+   ],
+   "name": "GetProxyConfigurationContents",
+   "resources": [
+    "proxy"
+   ]
+  },
+  "getproxyupdate": {
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}"
+   ],
+   "name": "GetProxyUpdate",
+   "resources": [
+    "proxy"
+   ]
+  },
+  "getproxywafassociation": {
+   "name": "GetProxyWafAssociation",
+   "resources": []
   },
   "getresourcepolicy": {
    "conditionKeys": [
@@ -573,6 +689,60 @@
    "name": "GetTrustStoreRevocationContent",
    "resources": [
     "truststore"
+   ]
+  },
+  "listcertificateassociations": {
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}"
+   ],
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListCertificateAssociations",
+   "resources": [
+    "proxy"
+   ]
+  },
+  "listproxies": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListProxies",
+   "resources": []
+  },
+  "listproxyupdates": {
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}"
+   ],
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListProxyUpdates",
+   "resources": [
+    "proxy"
+   ]
+  },
+  "listproxyversions": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListProxyVersions",
+   "resources": []
+  },
+  "listproxywafassociations": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListProxyWafAssociations",
+   "resources": []
+  },
+  "listtagsforresource": {
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}"
+   ],
+   "name": "ListTagsForResource",
+   "resources": [
+    "proxy"
    ]
   },
   "modifycapacityreservation": {
@@ -885,6 +1055,83 @@
    ],
    "name": "SetWebAcl",
    "resources": []
+  },
+  "tagresource": {
+   "conditionKeys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:ResourceTag/${TagKey}",
+    "aws:TagKeys"
+   ],
+   "flags": [
+    "IsTaggingOnly",
+    "IsWrite"
+   ],
+   "name": "TagResource",
+   "resources": [
+    "proxy"
+   ]
+  },
+  "untagresource": {
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}",
+    "aws:TagKeys"
+   ],
+   "flags": [
+    "IsTaggingOnly",
+    "IsWrite"
+   ],
+   "name": "UntagResource",
+   "resources": [
+    "proxy"
+   ]
+  },
+  "updateproxyattributes": {
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "UpdateProxyAttributes",
+   "resources": [
+    "proxy"
+   ]
+  },
+  "updateproxyconfiguration": {
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "UpdateProxyConfiguration",
+   "resources": [
+    "proxy"
+   ]
+  },
+  "updateproxynetworkconfiguration": {
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "UpdateProxyNetworkConfiguration",
+   "resources": [
+    "proxy"
+   ]
+  },
+  "updateproxyversion": {
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "UpdateProxyVersion",
+   "resources": [
+    "proxy"
+   ]
   }
  },
  "conditionKeys": {
@@ -1003,6 +1250,14 @@
    "conditionKeys": [
     "aws:ResourceTag/${TagKey}",
     "elasticloadbalancing:ResourceTag/${TagKey}"
+   ]
+  },
+  "proxy": {
+   "arnFormats": [
+    "arn:${Partition}:elasticloadbalancing:${Region}:${Account}:proxy/${ProxyName}:${ProxyId}"
+   ],
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}"
    ]
   },
   "targetgroup": {

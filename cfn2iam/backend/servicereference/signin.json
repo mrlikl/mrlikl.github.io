@@ -74,6 +74,7 @@
   },
   "createoauth2token": {
    "conditionKeys": [
+    "signin:MaxSigninSessionDuration",
     "signin:PutSignInDurationBlock"
    ],
    "name": "CreateOAuth2Token",
@@ -200,6 +201,9 @@
   }
  },
  "conditionKeys": {
+  "signin:MaxSigninSessionDuration": [
+   "Numeric"
+  ],
   "signin:OAuthClientAuthentication": [
    "String"
   ],

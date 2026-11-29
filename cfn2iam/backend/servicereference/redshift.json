@@ -306,6 +306,10 @@
    ]
   },
   "createqev2idcapplication": {
+   "conditionKeys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
    "flags": [
     "IsWrite"
    ],
@@ -313,6 +317,10 @@
    "resources": []
   },
   "createredshiftidcapplication": {
+   "conditionKeys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
    "flags": [
     "IsWrite"
    ],
@@ -377,6 +385,8 @@
     "hsmconfiguration",
     "integration",
     "parametergroup",
+    "qev2idcapplication",
+    "redshiftidcapplication",
     "securitygroup",
     "securitygroupingress-cidr",
     "securitygroupingress-ec2securitygroup",
@@ -607,6 +617,8 @@
     "hsmconfiguration",
     "integration",
     "parametergroup",
+    "qev2idcapplication",
+    "redshiftidcapplication",
     "securitygroup",
     "securitygroupingress-cidr",
     "securitygroupingress-ec2securitygroup",
@@ -884,6 +896,8 @@
     "hsmconfiguration",
     "integration",
     "parametergroup",
+    "qev2idcapplication",
+    "redshiftidcapplication",
     "securitygroup",
     "securitygroupingress-cidr",
     "securitygroupingress-ec2securitygroup",
@@ -1064,6 +1078,14 @@
     "IsList"
    ],
    "name": "ListTables",
+   "resources": []
+  },
+  "modifyaccountattributes": {
+   "flags": [
+    "IsPermissionManagement",
+    "IsWrite"
+   ],
+   "name": "ModifyAccountAttributes",
    "resources": []
   },
   "modifyaquaconfiguration": {
@@ -1555,11 +1577,17 @@
   "qev2idcapplication": {
    "arnFormats": [
     "arn:${Partition}:redshift:${Region}:${Account}:qev2idcapplication:${Qev2IdcApplicationId}"
+   ],
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}"
    ]
   },
   "redshiftidcapplication": {
    "arnFormats": [
     "arn:${Partition}:redshift:${Region}:${Account}:redshiftidcapplication:${RedshiftIdcApplicationId}"
+   ],
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}"
    ]
   },
   "securitygroup": {

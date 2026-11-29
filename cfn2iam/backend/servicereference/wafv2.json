@@ -8,9 +8,11 @@
    "resources": [
     "agentcore-gateway",
     "amplify-app",
+    "amplifygen3-app",
     "apigateway",
     "apprunner",
     "appsync",
+    "elb-proxy",
     "loadbalancer/app/",
     "userpool",
     "verified-access-instance",
@@ -193,9 +195,11 @@
    "resources": [
     "agentcore-gateway",
     "amplify-app",
+    "amplifygen3-app",
     "apigateway",
     "apprunner",
     "appsync",
+    "elb-proxy",
     "loadbalancer/app/",
     "userpool",
     "verified-access-instance"
@@ -319,9 +323,11 @@
    "resources": [
     "agentcore-gateway",
     "amplify-app",
+    "amplifygen3-app",
     "apigateway",
     "apprunner",
     "appsync",
+    "elb-proxy",
     "loadbalancer/app/",
     "userpool",
     "verified-access-instance",
@@ -418,7 +424,9 @@
    "resources": [
     "agentcore-gateway",
     "amplify-app",
+    "amplifygen3-app",
     "apprunner",
+    "elb-proxy",
     "userpool",
     "verified-access-instance",
     "webacl"
@@ -633,6 +641,11 @@
     "arn:${Partition}:amplify:${Region}:${Account}:apps/${AppId}"
    ]
   },
+  "amplifygen3-app": {
+   "arnFormats": [
+    "arn:${Partition}:amplifygen3:${Region}:${Account}:app/${AppName}"
+   ]
+  },
   "apigateway": {
    "arnFormats": [
     "arn:${Partition}:apigateway:${Region}::/restapis/${ApiId}/stages/${StageName}"
@@ -646,6 +659,11 @@
   "appsync": {
    "arnFormats": [
     "arn:${Partition}:appsync:${Region}:${Account}:apis/${GraphQLAPIId}"
+   ]
+  },
+  "elb-proxy": {
+   "arnFormats": [
+    "arn:${Partition}:elasticloadbalancing:${Region}:${Account}:proxy/${ProxyName}:${ProxyId}"
    ]
   },
   "ipset": {
