@@ -209,6 +209,13 @@
    "name": "GetCallerIdentity",
    "resources": []
   },
+  "getcertificate": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "GetCertificate",
+   "resources": []
+  },
   "getdelegatedaccesstoken": {
    "flags": [
     "IsWrite"
@@ -251,6 +258,10 @@
    "name": "GetSessionToken",
    "resources": []
   },
+  "gettrustbundles": {
+   "name": "GetTrustBundles",
+   "resources": []
+  },
   "getwebidentitytoken": {
    "conditionKeys": [
     "aws:RequestTag/${TagKey}",
@@ -259,12 +270,20 @@
     "sts:IdentityTokenAudience",
     "sts:IdentityTokenScope",
     "sts:SigningAlgorithm",
-    "sts:SubjectMode"
+    "sts:SubjectMode",
+    "sts:TokenType"
    ],
    "flags": [
     "IsWrite"
    ],
    "name": "GetWebIdentityToken",
+   "resources": []
+  },
+  "issueworkloadidentitycontext": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "IssueWorkloadIdentityContext",
    "resources": []
   },
   "setcontext": {
@@ -642,6 +661,9 @@
   ],
   "sts:TaskPolicyArn": [
    "ARN"
+  ],
+  "sts:TokenType": [
+   "String"
   ],
   "sts:TransitiveTagKeys": [
    "ArrayOfString"

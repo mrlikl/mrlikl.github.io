@@ -1,8 +1,19 @@
 {
  "actions": {
+  "associaterepositories": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "AssociateRepositories",
+   "resources": [
+    "premium-repository",
+    "repository"
+   ]
+  },
   "batchchecklayeravailability": {
    "name": "BatchCheckLayerAvailability",
    "resources": [
+    "premium-repository",
     "repository"
    ]
   },
@@ -12,6 +23,7 @@
    ],
    "name": "BatchDeleteImage",
    "resources": [
+    "premium-repository",
     "repository"
    ]
   },
@@ -21,7 +33,21 @@
    ],
    "name": "CompleteLayerUpload",
    "resources": [
+    "premium-repository",
     "repository"
+   ]
+  },
+  "createpremiumrepository": {
+   "conditionKeys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CreatePremiumRepository",
+   "resources": [
+    "premium-repository"
    ]
   },
   "createrepository": {
@@ -35,6 +61,24 @@
    "name": "CreateRepository",
    "resources": [
     "repository"
+   ]
+  },
+  "deletepremiumrepository": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DeletePremiumRepository",
+   "resources": [
+    "premium-repository"
+   ]
+  },
+  "deletepremiumrepositorypolicy": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DeletePremiumRepositoryPolicy",
+   "resources": [
+    "premium-repository"
    ]
   },
   "deleterepository": {
@@ -55,10 +99,41 @@
     "repository"
    ]
   },
+  "describeentitledimages": {
+   "name": "DescribeEntitledImages",
+   "resources": [
+    "entitled-repository"
+   ]
+  },
+  "describeentitledimagetags": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "DescribeEntitledImageTags",
+   "resources": [
+    "entitled-repository"
+   ]
+  },
+  "describeentitledrepositories": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "DescribeEntitledRepositories",
+   "resources": [
+    "entitled-repository"
+   ]
+  },
   "describeimages": {
    "name": "DescribeImages",
    "resources": [
+    "premium-repository",
     "repository"
+   ]
+  },
+  "describeimagescanfindings": {
+   "name": "DescribeImageScanFindings",
+   "resources": [
+    "premium-repository"
    ]
   },
   "describeimagetags": {
@@ -67,7 +142,17 @@
    ],
    "name": "DescribeImageTags",
    "resources": [
+    "premium-repository",
     "repository"
+   ]
+  },
+  "describepremiumrepositories": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "DescribePremiumRepositories",
+   "resources": [
+    "premium-repository"
    ]
   },
   "describeregistries": {
@@ -88,9 +173,44 @@
     "repository"
    ]
   },
+  "disassociaterepositories": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DisassociateRepositories",
+   "resources": [
+    "premium-repository",
+    "repository"
+   ]
+  },
   "getauthorizationtoken": {
    "name": "GetAuthorizationToken",
    "resources": []
+  },
+  "getdownloadurlforpublisherreport": {
+   "name": "GetDownloadUrlForPublisherReport",
+   "resources": [
+    "registry"
+   ]
+  },
+  "getpremiumimage": {
+   "name": "GetPremiumImage",
+   "resources": [
+    "entitled-repository",
+    "premium-repository"
+   ]
+  },
+  "getpremiumrepositorycatalogdata": {
+   "name": "GetPremiumRepositoryCatalogData",
+   "resources": [
+    "premium-repository"
+   ]
+  },
+  "getpremiumrepositorypolicy": {
+   "name": "GetPremiumRepositoryPolicy",
+   "resources": [
+    "premium-repository"
+   ]
   },
   "getregistrycatalogdata": {
    "name": "GetRegistryCatalogData",
@@ -116,12 +236,23 @@
    ],
    "name": "InitiateLayerUpload",
    "resources": [
+    "premium-repository",
     "repository"
+   ]
+  },
+  "listpublisherreports": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListPublisherReports",
+   "resources": [
+    "registry"
    ]
   },
   "listtagsforresource": {
    "name": "ListTagsForResource",
    "resources": [
+    "premium-repository",
     "repository"
    ]
   },
@@ -131,7 +262,26 @@
    ],
    "name": "PutImage",
    "resources": [
+    "premium-repository",
     "repository"
+   ]
+  },
+  "putpremiumrepositorycatalogdata": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "PutPremiumRepositoryCatalogData",
+   "resources": [
+    "premium-repository"
+   ]
+  },
+  "putpremiumrepositoryproducts": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "PutPremiumRepositoryProducts",
+   "resources": [
+    "premium-repository"
    ]
   },
   "putregistrycatalogdata": {
@@ -152,6 +302,26 @@
     "repository"
    ]
   },
+  "setimagestatus": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "SetImageStatus",
+   "resources": [
+    "premium-repository",
+    "repository"
+   ]
+  },
+  "setpremiumrepositorypolicy": {
+   "flags": [
+    "IsPermissionManagement",
+    "IsWrite"
+   ],
+   "name": "SetPremiumRepositoryPolicy",
+   "resources": [
+    "premium-repository"
+   ]
+  },
   "setrepositorypolicy": {
    "flags": [
     "IsPermissionManagement",
@@ -159,6 +329,16 @@
    ],
    "name": "SetRepositoryPolicy",
    "resources": [
+    "repository"
+   ]
+  },
+  "setrepositorystate": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "SetRepositoryState",
+   "resources": [
+    "premium-repository",
     "repository"
    ]
   },
@@ -173,6 +353,7 @@
    ],
    "name": "TagResource",
    "resources": [
+    "premium-repository",
     "repository"
    ]
   },
@@ -186,6 +367,7 @@
    ],
    "name": "UntagResource",
    "resources": [
+    "premium-repository",
     "repository"
    ]
   },
@@ -195,6 +377,7 @@
    ],
    "name": "UploadLayerPart",
    "resources": [
+    "premium-repository",
     "repository"
    ]
   }
@@ -214,6 +397,20 @@
   ]
  },
  "resources": {
+  "entitled-repository": {
+   "arnFormats": [
+    "arn:${Partition}:ecr-public:::entitled-repository/${RegistryAlias}/${RepositoryName}"
+   ]
+  },
+  "premium-repository": {
+   "arnFormats": [
+    "arn:${Partition}:ecr-public::${Account}:premium-repository/${RepositoryName}"
+   ],
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}",
+    "ecr-public:ResourceTag/${TagKey}"
+   ]
+  },
   "registry": {
    "arnFormats": [
     "arn:${Partition}:ecr-public::${Account}:registry/${RegistryId}"

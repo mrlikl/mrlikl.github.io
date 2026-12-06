@@ -19,6 +19,9 @@
    ]
   },
   "batchgetcomment": {
+   "flags": [
+    "IsDataPlane"
+   ],
    "name": "BatchGetComment",
    "resources": [
     "environment"
@@ -31,6 +34,9 @@
    ]
   },
   "batchgettask": {
+   "flags": [
+    "IsDataPlane"
+   ],
    "name": "BatchGetTask",
    "resources": [
     "environment"
@@ -38,6 +44,7 @@
   },
   "chat": {
    "flags": [
+    "IsDataPlane",
     "IsWrite"
    ],
    "name": "Chat",
@@ -56,6 +63,7 @@
   },
   "createcomment": {
    "flags": [
+    "IsDataPlane",
     "IsWrite"
    ],
    "name": "CreateComment",
@@ -155,6 +163,7 @@
   },
   "deletecomment": {
    "flags": [
+    "IsDataPlane",
     "IsWrite"
    ],
    "name": "DeleteComment",
@@ -198,6 +207,7 @@
   },
   "deleteevidence": {
    "flags": [
+    "IsDataPlane",
     "IsWrite"
    ],
    "name": "DeleteEvidence",
@@ -267,36 +277,54 @@
    ]
   },
   "getannotation": {
+   "flags": [
+    "IsDataPlane"
+   ],
    "name": "GetAnnotation",
    "resources": [
     "environment"
    ]
   },
   "getassessment": {
+   "flags": [
+    "IsDataPlane"
+   ],
    "name": "GetAssessment",
    "resources": [
     "environment"
    ]
   },
   "getassessmentreportcontent": {
+   "flags": [
+    "IsDataPlane"
+   ],
    "name": "GetAssessmentReportContent",
    "resources": [
     "environment"
    ]
   },
   "getassessmentreportexport": {
+   "flags": [
+    "IsDataPlane"
+   ],
    "name": "GetAssessmentReportExport",
    "resources": [
     "environment"
    ]
   },
   "getchatmessages": {
+   "flags": [
+    "IsDataPlane"
+   ],
    "name": "GetChatMessages",
    "resources": [
     "environment"
    ]
   },
   "getcomment": {
+   "flags": [
+    "IsDataPlane"
+   ],
    "name": "GetComment",
    "resources": [
     "environment"
@@ -327,12 +355,18 @@
    ]
   },
   "getevidence": {
+   "flags": [
+    "IsDataPlane"
+   ],
    "name": "GetEvidence",
    "resources": [
     "environment"
    ]
   },
   "getevidencecontent": {
+   "flags": [
+    "IsDataPlane"
+   ],
    "name": "GetEvidenceContent",
    "resources": [
     "environment"
@@ -369,18 +403,27 @@
    ]
   },
   "gettask": {
+   "flags": [
+    "IsDataPlane"
+   ],
    "name": "GetTask",
    "resources": [
     "environment"
    ]
   },
   "listassessmentannotations": {
+   "flags": [
+    "IsDataPlane"
+   ],
    "name": "ListAssessmentAnnotations",
    "resources": [
     "environment"
    ]
   },
   "listassessmentjournalrecords": {
+   "flags": [
+    "IsDataPlane"
+   ],
    "name": "ListAssessmentJournalRecords",
    "resources": [
     "environment"
@@ -393,18 +436,27 @@
    ]
   },
   "listassessments": {
+   "flags": [
+    "IsDataPlane"
+   ],
    "name": "ListAssessments",
    "resources": [
     "environment"
    ]
   },
   "listchatsessions": {
+   "flags": [
+    "IsDataPlane"
+   ],
    "name": "ListChatSessions",
    "resources": [
     "environment"
    ]
   },
   "listcomments": {
+   "flags": [
+    "IsDataPlane"
+   ],
    "name": "ListComments",
    "resources": [
     "environment"
@@ -435,6 +487,9 @@
    ]
   },
   "listdiscoveredresources": {
+   "flags": [
+    "IsDataPlane"
+   ],
    "name": "ListDiscoveredResources",
    "resources": [
     "environment"
@@ -455,12 +510,18 @@
    "resources": []
   },
   "listevidence": {
+   "flags": [
+    "IsDataPlane"
+   ],
    "name": "ListEvidence",
    "resources": [
     "environment"
    ]
   },
   "listevidenceannotations": {
+   "flags": [
+    "IsDataPlane"
+   ],
    "name": "ListEvidenceAnnotations",
    "resources": [
     "environment"
@@ -507,12 +568,18 @@
    ]
   },
   "listtaskhistory": {
+   "flags": [
+    "IsDataPlane"
+   ],
    "name": "ListTaskHistory",
    "resources": [
     "environment"
    ]
   },
   "listtasks": {
+   "flags": [
+    "IsDataPlane"
+   ],
    "name": "ListTasks",
    "resources": [
     "environment"
@@ -538,6 +605,7 @@
   },
   "putevidence": {
    "flags": [
+    "IsDataPlane",
     "IsWrite"
    ],
    "name": "PutEvidence",
@@ -572,6 +640,7 @@
   },
   "startassessment": {
    "flags": [
+    "IsDataPlane",
     "IsWrite"
    ],
    "name": "StartAssessment",
@@ -581,6 +650,7 @@
   },
   "startassessmentreportexport": {
    "flags": [
+    "IsDataPlane",
     "IsWrite"
    ],
    "name": "StartAssessmentReportExport",
@@ -641,6 +711,7 @@
   },
   "updatecomment": {
    "flags": [
+    "IsDataPlane",
     "IsWrite"
    ],
    "name": "UpdateComment",
@@ -677,6 +748,7 @@
   },
   "updateevidence": {
    "flags": [
+    "IsDataPlane",
     "IsWrite"
    ],
    "name": "UpdateEvidence",
@@ -713,6 +785,7 @@
   },
   "updatetask": {
    "flags": [
+    "IsDataPlane",
     "IsWrite"
    ],
    "name": "UpdateTask",

@@ -1,0 +1,346 @@
+{
+ "actions": {
+  "applianceplatform": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "AppliancePlatform",
+   "resources": []
+  },
+  "associatedisk": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "AssociateDisk",
+   "resources": [
+    "Appliance",
+    "ApplianceNode"
+   ]
+  },
+  "createappliance": {
+   "conditionKeys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CreateAppliance",
+   "resources": [
+    "Appliance"
+   ]
+  },
+  "createresourceprovider": {
+   "conditionKeys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CreateResourceProvider",
+   "resources": [
+    "Appliance",
+    "ResourceProvider",
+    "ResourceTarget"
+   ]
+  },
+  "deleteappliance": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DeleteAppliance",
+   "resources": [
+    "Appliance"
+   ]
+  },
+  "deletenode": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DeleteNode",
+   "resources": [
+    "Appliance",
+    "ApplianceNode"
+   ]
+  },
+  "deleteresourceprovider": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DeleteResourceProvider",
+   "resources": [
+    "ResourceProvider"
+   ]
+  },
+  "deleteresourcetarget": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DeleteResourceTarget",
+   "resources": [
+    "ResourceTarget"
+   ]
+  },
+  "getactivationcredentials": {
+   "name": "GetActivationCredentials",
+   "resources": [
+    "Appliance"
+   ]
+  },
+  "getagentdownload": {
+   "name": "GetAgentDownload",
+   "resources": [
+    "Appliance"
+   ]
+  },
+  "getagentupgradesettings": {
+   "name": "GetAgentUpgradeSettings",
+   "resources": [
+    "Appliance"
+   ]
+  },
+  "getappliance": {
+   "name": "GetAppliance",
+   "resources": [
+    "Appliance"
+   ]
+  },
+  "getappliancesizingrecommendation": {
+   "name": "GetApplianceSizingRecommendation",
+   "resources": []
+  },
+  "getnode": {
+   "name": "GetNode",
+   "resources": [
+    "Appliance",
+    "ApplianceNode"
+   ]
+  },
+  "getresourceprovider": {
+   "name": "GetResourceProvider",
+   "resources": [
+    "ResourceProvider"
+   ]
+  },
+  "getresourcetarget": {
+   "name": "GetResourceTarget",
+   "resources": [
+    "ResourceTarget"
+   ]
+  },
+  "listappliances": {
+   "name": "ListAppliances",
+   "resources": []
+  },
+  "listdisks": {
+   "name": "ListDisks",
+   "resources": [
+    "Appliance",
+    "ApplianceNode"
+   ]
+  },
+  "listnodes": {
+   "name": "ListNodes",
+   "resources": [
+    "Appliance"
+   ]
+  },
+  "listresourceproviders": {
+   "name": "ListResourceProviders",
+   "resources": []
+  },
+  "listresourcetargets": {
+   "name": "ListResourceTargets",
+   "resources": []
+  },
+  "listtags": {
+   "name": "ListTags",
+   "resources": [
+    "Appliance",
+    "ApplianceNode",
+    "ResourceProvider",
+    "ResourceTarget"
+   ]
+  },
+  "putagentupgradesettings": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "PutAgentUpgradeSettings",
+   "resources": [
+    "Appliance"
+   ]
+  },
+  "startbackupjob": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "StartBackupJob",
+   "resources": [
+    "ResourceTarget"
+   ]
+  },
+  "startcopyjob": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "StartCopyJob",
+   "resources": []
+  },
+  "startresourceprovideragentupgrade": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "StartResourceProviderAgentUpgrade",
+   "resources": [
+    "ResourceProvider"
+   ]
+  },
+  "startresourceprovidermigration": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "StartResourceProviderMigration",
+   "resources": [
+    "Appliance",
+    "ResourceProvider"
+   ]
+  },
+  "startresourceprovidersync": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "StartResourceProviderSync",
+   "resources": [
+    "ResourceProvider"
+   ]
+  },
+  "startrestorejob": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "StartRestoreJob",
+   "resources": []
+  },
+  "tagresource": {
+   "conditionKeys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
+   "flags": [
+    "IsTaggingOnly",
+    "IsWrite"
+   ],
+   "name": "TagResource",
+   "resources": [
+    "Appliance",
+    "ApplianceNode",
+    "ResourceProvider",
+    "ResourceTarget"
+   ]
+  },
+  "untagresource": {
+   "conditionKeys": [
+    "aws:TagKeys"
+   ],
+   "flags": [
+    "IsTaggingOnly",
+    "IsWrite"
+   ],
+   "name": "UntagResource",
+   "resources": [
+    "Appliance",
+    "ApplianceNode",
+    "ResourceProvider",
+    "ResourceTarget"
+   ]
+  },
+  "updateappliance": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "UpdateAppliance",
+   "resources": [
+    "Appliance"
+   ]
+  },
+  "updateresourceprovider": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "UpdateResourceProvider",
+   "resources": [
+    "ResourceProvider",
+    "ResourceTarget"
+   ]
+  },
+  "updateresourcetarget": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "UpdateResourceTarget",
+   "resources": [
+    "ResourceTarget"
+   ]
+  },
+  "verifynodes": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "VerifyNodes",
+   "resources": [
+    "Appliance",
+    "ApplianceNode"
+   ]
+  }
+ },
+ "conditionKeys": {
+  "aws:RequestTag/${TagKey}": [
+   "String"
+  ],
+  "aws:ResourceTag/${TagKey}": [
+   "String"
+  ],
+  "aws:TagKeys": [
+   "ArrayOfString"
+  ]
+ },
+ "resources": {
+  "Appliance": {
+   "arnFormats": [
+    "arn:${Partition}:backup-external:${Region}:${Account}:appliance:${ApplianceId}"
+   ],
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}"
+   ]
+  },
+  "ApplianceNode": {
+   "arnFormats": [
+    "arn:${Partition}:backup-external:${Region}:${Account}:appliance-node:${ApplianceNodeId}"
+   ],
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}"
+   ]
+  },
+  "ResourceProvider": {
+   "arnFormats": [
+    "arn:${Partition}:backup-external:${Region}:${Account}:resource-provider:${ResourceProviderId}"
+   ],
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}"
+   ]
+  },
+  "ResourceTarget": {
+   "arnFormats": [
+    "arn:${Partition}:backup-external:${Region}:${Account}:resource-target:${ResourceTargetId}"
+   ],
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}"
+   ]
+  }
+ },
+ "service": "backup-external",
+ "serviceName": "Backup External",
+ "version": "v1.5"
+}

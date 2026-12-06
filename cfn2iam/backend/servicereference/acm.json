@@ -123,6 +123,30 @@
     "certificate"
    ]
   },
+  "deletemembercertificate": {
+   "conditionKeys": [
+    "acm:MemberAccountId",
+    "acm:MemberRegion",
+    "acm:MemberResourceArn"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DeleteMemberCertificate",
+   "resources": []
+  },
+  "deletemembercertificateauthority": {
+   "conditionKeys": [
+    "acm:MemberAccountId",
+    "acm:MemberRegion",
+    "acm:MemberResourceArn"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DeleteMemberCertificateAuthority",
+   "resources": []
+  },
   "describeacmeaccount": {
    "name": "DescribeAcmeAccount",
    "resourceConditionKeys": {
@@ -203,6 +227,14 @@
     "certificate"
    ]
   },
+  "getinventoryconfiguration": {
+   "name": "GetInventoryConfiguration",
+   "resources": []
+  },
+  "getinventoryinsights": {
+   "name": "GetInventoryInsights",
+   "resources": []
+  },
   "importcertificate": {
    "conditionKeys": [
     "aws:RequestTag/${TagKey}",
@@ -281,6 +313,24 @@
    "name": "ListCertificates",
    "resources": []
   },
+  "listinventoryfindings": {
+   "name": "ListInventoryFindings",
+   "resources": []
+  },
+  "listinventoryrelatedresources": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListInventoryRelatedResources",
+   "resources": []
+  },
+  "listinventoryusages": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListInventoryUsages",
+   "resources": []
+  },
   "listtagsforcertificate": {
    "name": "ListTagsForCertificate",
    "resources": [
@@ -313,6 +363,13 @@
    "name": "PutAccountConfiguration",
    "resources": []
   },
+  "putinventoryconfiguration": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "PutInventoryConfiguration",
+   "resources": []
+  },
   "removetagsfromcertificate": {
    "conditionKeys": [
     "aws:RequestTag/${TagKey}",
@@ -335,6 +392,18 @@
    "resources": [
     "certificate"
    ]
+  },
+  "renewmembercertificate": {
+   "conditionKeys": [
+    "acm:MemberAccountId",
+    "acm:MemberRegion",
+    "acm:MemberResourceArn"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "RenewMemberCertificate",
+   "resources": []
   },
   "requestcertificate": {
    "conditionKeys": [
@@ -362,6 +431,18 @@
    "resources": [
     "certificate"
    ]
+  },
+  "restoremembercertificateauthority": {
+   "conditionKeys": [
+    "acm:MemberAccountId",
+    "acm:MemberRegion",
+    "acm:MemberResourceArn"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "RestoreMemberCertificateAuthority",
+   "resources": []
   },
   "revokeacmeaccount": {
    "flags": [
@@ -404,11 +485,42 @@
     "certificate"
    ]
   },
+  "revokemembercertificate": {
+   "conditionKeys": [
+    "acm:MemberAccountId",
+    "acm:MemberRegion",
+    "acm:MemberResourceArn"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "RevokeMemberCertificate",
+   "resources": []
+  },
+  "revokememberissuedcertificate": {
+   "conditionKeys": [
+    "acm:MemberAccountId",
+    "acm:MemberRegion",
+    "acm:MemberResourceArn"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "RevokeMemberIssuedCertificate",
+   "resources": []
+  },
   "searchcertificates": {
    "flags": [
     "IsList"
    ],
    "name": "SearchCertificates",
+   "resources": []
+  },
+  "searchinventory": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "SearchInventory",
    "resources": []
   },
   "tagresource": {
@@ -515,6 +627,30 @@
    "resources": [
     "certificate"
    ]
+  },
+  "updatemembercertificateauthority": {
+   "conditionKeys": [
+    "acm:MemberAccountId",
+    "acm:MemberRegion",
+    "acm:MemberResourceArn"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "UpdateMemberCertificateAuthority",
+   "resources": []
+  },
+  "updatemembercertificateoptions": {
+   "conditionKeys": [
+    "acm:MemberAccountId",
+    "acm:MemberRegion",
+    "acm:MemberResourceArn"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "UpdateMemberCertificateOptions",
+   "resources": []
   }
  },
  "conditionKeys": {
@@ -535,6 +671,15 @@
   ],
   "acm:KeyAlgorithm": [
    "String"
+  ],
+  "acm:MemberAccountId": [
+   "String"
+  ],
+  "acm:MemberRegion": [
+   "String"
+  ],
+  "acm:MemberResourceArn": [
+   "ARN"
   ],
   "acm:ValidationMethod": [
    "String"

@@ -195,6 +195,16 @@
     "registry-record"
    ]
   },
+  "putrecordvisibilityconfiguration": {
+   "flags": [
+    "IsPermissionManagement",
+    "IsWrite"
+   ],
+   "name": "PutRecordVisibilityConfiguration",
+   "resources": [
+    "registry"
+   ]
+  },
   "putresourcepolicy": {
    "flags": [
     "IsWrite"
@@ -203,6 +213,15 @@
    "resources": [
     "publisher",
     "registry"
+   ]
+  },
+  "quarantineregisteredworkload": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "QuarantineRegisteredWorkload",
+   "resources": [
+    "registry-record"
    ]
   },
   "searchdiscoverableregistryrecords": {
@@ -236,6 +255,15 @@
    "resources": [
     "publisher",
     "registry",
+    "registry-record"
+   ]
+  },
+  "unquarantineregisteredworkload": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "UnquarantineRegisteredWorkload",
+   "resources": [
     "registry-record"
    ]
   },

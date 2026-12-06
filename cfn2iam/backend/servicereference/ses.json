@@ -462,8 +462,7 @@
   },
   "createtenantresourceassociation": {
    "conditionKeys": [
-    "aws:RequestTag/${TagKey}",
-    "aws:TagKeys",
+    "aws:ResourceTag/${TagKey}",
     "ses:ApiVersion"
    ],
    "flags": [
@@ -1697,6 +1696,7 @@
     "mailmanager-rule-set",
     "mailmanager-smtp-relay",
     "mailmanager-traffic-policy",
+    "multi-region-endpoint",
     "template",
     "tenant"
    ]
@@ -2401,6 +2401,7 @@
     "mailmanager-rule-set",
     "mailmanager-smtp-relay",
     "mailmanager-traffic-policy",
+    "multi-region-endpoint",
     "template",
     "tenant"
    ]
@@ -2452,6 +2453,7 @@
     "mailmanager-rule-set",
     "mailmanager-smtp-relay",
     "mailmanager-traffic-policy",
+    "multi-region-endpoint",
     "template",
     "tenant"
    ]
@@ -2937,6 +2939,9 @@
   "multi-region-endpoint": {
    "arnFormats": [
     "arn:${Partition}:ses:${Region}:${Account}:multi-region-endpoint/${EndpointName}"
+   ],
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}"
    ]
   },
   "reputation-policy": {

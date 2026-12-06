@@ -31,6 +31,16 @@
     "policy-engine"
    ]
   },
+  "authorizepaymentintent": {
+   "flags": [
+    "IsDataPlane",
+    "IsWrite"
+   ],
+   "name": "AuthorizePaymentIntent",
+   "resources": [
+    "payment-manager"
+   ]
+  },
   "batchcreatememoryrecords": {
    "conditionKeys": [
     "bedrock-agentcore:namespace"
@@ -78,6 +88,26 @@
    "name": "BatchUpdateMemoryRecords",
    "resources": [
     "memory"
+   ]
+  },
+  "cancelpaymentintent": {
+   "flags": [
+    "IsDataPlane",
+    "IsWrite"
+   ],
+   "name": "CancelPaymentIntent",
+   "resources": [
+    "payment-manager"
+   ]
+  },
+  "capturepaymentintent": {
+   "flags": [
+    "IsDataPlane",
+    "IsWrite"
+   ],
+   "name": "CapturePaymentIntent",
+   "resources": [
+    "payment-manager"
    ]
   },
   "completeresourcetokenauth": {
@@ -180,6 +210,16 @@
    ],
    "name": "CreateBrowserProfile",
    "resources": []
+  },
+  "createbuyerapprovalurl": {
+   "flags": [
+    "IsDataPlane",
+    "IsWrite"
+   ],
+   "name": "CreateBuyerApprovalUrl",
+   "resources": [
+    "payment-manager"
+   ]
   },
   "createcapacityprovider": {
    "conditionKeys": [
@@ -403,6 +443,16 @@
     "IsWrite"
    ],
    "name": "CreatePaymentInstrument",
+   "resources": [
+    "payment-manager"
+   ]
+  },
+  "createpaymentintent": {
+   "flags": [
+    "IsDataPlane",
+    "IsWrite"
+   ],
+   "name": "CreatePaymentIntent",
    "resources": [
     "payment-manager"
    ]
@@ -1152,6 +1202,15 @@
     "payment-manager"
    ]
   },
+  "getpaymentintent": {
+   "flags": [
+    "IsDataPlane"
+   ],
+   "name": "GetPaymentIntent",
+   "resources": [
+    "payment-manager"
+   ]
+  },
   "getpaymentmanager": {
    "name": "GetPaymentManager",
    "resources": [
@@ -1331,6 +1390,16 @@
     "memory"
    ]
   },
+  "initiatepaymentintent": {
+   "flags": [
+    "IsDataPlane",
+    "IsWrite"
+   ],
+   "name": "InitiatePaymentIntent",
+   "resources": [
+    "payment-manager"
+   ]
+  },
   "invokeagentruntime": {
    "flags": [
     "IsDataPlane",
@@ -1338,6 +1407,8 @@
    ],
    "name": "InvokeAgentRuntime",
    "resources": [
+    "harness",
+    "harness-endpoint",
     "runtime",
     "runtime-endpoint"
    ]
@@ -1349,6 +1420,8 @@
    ],
    "name": "InvokeAgentRuntimeCommand",
    "resources": [
+    "harness",
+    "harness-endpoint",
     "runtime",
     "runtime-endpoint"
    ]
@@ -1359,6 +1432,8 @@
    ],
    "name": "InvokeAgentRuntimeCommandShell",
    "resources": [
+    "harness",
+    "harness-endpoint",
     "runtime",
     "runtime-endpoint"
    ]
@@ -2009,6 +2084,15 @@
     "capacity-provider"
    ]
   },
+  "quarantineagentruntime": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "QuarantineAgentRuntime",
+   "resources": [
+    "runtime"
+   ]
+  },
   "resettokenvaultkeymaterial": {
    "flags": [
     "IsWrite"
@@ -2031,6 +2115,15 @@
    "name": "RetrieveMemoryRecords",
    "resources": [
     "memory"
+   ]
+  },
+  "rotatepaymentconnectorcredentials": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "RotatePaymentConnectorCredentials",
+   "resources": [
+    "payment-manager"
    ]
   },
   "savebrowsersessionprofile": {
@@ -2227,6 +2320,15 @@
     "token-vault",
     "workload-identity",
     "workload-identity-directory"
+   ]
+  },
+  "unquarantineagentruntime": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "UnquarantineAgentRuntime",
+   "resources": [
+    "runtime"
    ]
   },
   "untagresource": {

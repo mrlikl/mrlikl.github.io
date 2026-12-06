@@ -66,6 +66,39 @@
     "integrations"
    ]
   },
+  "createpackagedecision": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CreatePackageDecision",
+   "resources": []
+  },
+  "createsupplychainpolicy": {
+   "conditionKeys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CreateSupplyChainPolicy",
+   "resources": [
+    "supply-chain-policy"
+   ]
+  },
+  "createsupplychainpolicyexception": {
+   "conditionKeys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CreateSupplyChainPolicyException",
+   "resources": [
+    "supply-chain-policy-exception"
+   ]
+  },
   "deletecollector": {
    "flags": [
     "IsWrite"
@@ -91,6 +124,24 @@
    "name": "DeleteIntegration",
    "resources": [
     "integrations"
+   ]
+  },
+  "deletesupplychainpolicy": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DeleteSupplyChainPolicy",
+   "resources": [
+    "supply-chain-policy"
+   ]
+  },
+  "deletesupplychainpolicyexception": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DeleteSupplyChainPolicyException",
+   "resources": [
+    "supply-chain-policy-exception"
    ]
   },
   "disassociatecollector": {
@@ -156,11 +207,37 @@
     "integrations"
    ]
   },
+  "getpackagedecision": {
+   "name": "GetPackageDecision",
+   "resources": []
+  },
   "getresourcepolicy": {
    "name": "GetResourcePolicy",
    "resources": [
     "collectors"
    ]
+  },
+  "getsupplychainmanagedpolicy": {
+   "name": "GetSupplyChainManagedPolicy",
+   "resources": [
+    "supply-chain-managed-policy"
+   ]
+  },
+  "getsupplychainpolicy": {
+   "name": "GetSupplyChainPolicy",
+   "resources": [
+    "supply-chain-policy"
+   ]
+  },
+  "getsupplychainpolicyexception": {
+   "name": "GetSupplyChainPolicyException",
+   "resources": [
+    "supply-chain-policy-exception"
+   ]
+  },
+  "getvulnerability": {
+   "name": "GetVulnerability",
+   "resources": []
   },
   "listassociatedcollectors": {
    "flags": [
@@ -225,6 +302,10 @@
     "collectors"
    ]
   },
+  "listdecisionevidence": {
+   "name": "ListDecisionEvidence",
+   "resources": []
+  },
   "listenvironments": {
    "flags": [
     "IsList"
@@ -243,6 +324,35 @@
     "integrations"
    ]
   },
+  "listpackagedecisions": {
+   "name": "ListPackageDecisions",
+   "resources": []
+  },
+  "listsupplychainpolicies": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListSupplyChainPolicies",
+   "resources": [
+    "supply-chain-policy"
+   ]
+  },
+  "listsupplychainpolicyexceptions": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListSupplyChainPolicyExceptions",
+   "resources": [
+    "supply-chain-policy-exception"
+   ]
+  },
+  "listtagsforresource": {
+   "name": "ListTagsForResource",
+   "resources": [
+    "supply-chain-policy",
+    "supply-chain-policy-exception"
+   ]
+  },
   "putresourcepolicy": {
    "flags": [
     "IsWrite"
@@ -258,6 +368,35 @@
    ],
    "name": "StartIntegrationAuthorization",
    "resources": []
+  },
+  "tagresource": {
+   "conditionKeys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
+   "flags": [
+    "IsTaggingOnly",
+    "IsWrite"
+   ],
+   "name": "TagResource",
+   "resources": [
+    "supply-chain-policy",
+    "supply-chain-policy-exception"
+   ]
+  },
+  "untagresource": {
+   "conditionKeys": [
+    "aws:TagKeys"
+   ],
+   "flags": [
+    "IsTaggingOnly",
+    "IsWrite"
+   ],
+   "name": "UntagResource",
+   "resources": [
+    "supply-chain-policy",
+    "supply-chain-policy-exception"
+   ]
   },
   "updatecollector": {
    "flags": [
@@ -289,9 +428,36 @@
    "resources": [
     "integrations"
    ]
+  },
+  "updatesupplychainpolicy": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "UpdateSupplyChainPolicy",
+   "resources": [
+    "supply-chain-policy"
+   ]
+  },
+  "updatesupplychainpolicyexception": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "UpdateSupplyChainPolicyException",
+   "resources": [
+    "supply-chain-policy-exception"
+   ]
   }
  },
  "conditionKeys": {
+  "aws:RequestTag/${TagKey}": [
+   "String"
+  ],
+  "aws:ResourceTag/${TagKey}": [
+   "String"
+  ],
+  "aws:TagKeys": [
+   "ArrayOfString"
+  ],
   "continuum:CollectorArn": [
    "ArrayOfARN"
   ],
@@ -334,6 +500,27 @@
   "integrations": {
    "arnFormats": [
     "arn:${Partition}:continuum:${Region}:${Account}:integrations/${IntegrationId}"
+   ]
+  },
+  "supply-chain-managed-policy": {
+   "arnFormats": [
+    "arn:${Partition}:continuum:${Region}:${Account}:supply-chain-managed-policy/${ManagedPolicyId}"
+   ]
+  },
+  "supply-chain-policy": {
+   "arnFormats": [
+    "arn:${Partition}:continuum:${Region}:${Account}:supply-chain-policy/${PolicyId}"
+   ],
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}"
+   ]
+  },
+  "supply-chain-policy-exception": {
+   "arnFormats": [
+    "arn:${Partition}:continuum:${Region}:${Account}:supply-chain-policy-exception/${PolicyExceptionId}"
+   ],
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}"
    ]
   }
  },

@@ -1,5 +1,15 @@
 {
  "actions": {
+  "adddbclustertodbclustergroup": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "AddDBClusterToDBClusterGroup",
+   "resources": [
+    "cluster",
+    "cluster-group"
+   ]
+  },
   "addroletodbcluster": {
    "flags": [
     "IsWrite"
@@ -27,6 +37,14 @@
     "es"
    ]
   },
+  "addtagstodatagroup": {
+   "flags": [
+    "IsTaggingOnly",
+    "IsWrite"
+   ],
+   "name": "AddTagsToDataGroup",
+   "resources": []
+  },
   "addtagstoresource": {
    "conditionKeys": [
     "aws:RequestTag/${TagKey}",
@@ -41,12 +59,17 @@
    "name": "AddTagsToResource",
    "resources": [
     "auto-backup",
+    "branch",
     "cev",
     "cluster",
     "cluster-auto-backup",
     "cluster-endpoint",
+    "cluster-group",
+    "cluster-group-auto-backup",
+    "cluster-group-snapshot",
     "cluster-pg",
     "cluster-snapshot",
+    "data-group",
     "db",
     "db-capacity-reservation",
     "deployment",
@@ -223,6 +246,21 @@
     "pg"
    ]
   },
+  "createbranch": {
+   "conditionKeys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys",
+    "rds:req-tag/${TagKey}"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CreateBranch",
+   "resources": [
+    "branch",
+    "cluster"
+   ]
+  },
   "createcustomdbengineversion": {
    "conditionKeys": [
     "aws:RequestTag/${TagKey}",
@@ -235,6 +273,20 @@
    "name": "CreateCustomDBEngineVersion",
    "resources": [
     "cev"
+   ]
+  },
+  "createdatagroup": {
+   "conditionKeys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys",
+    "rds:req-tag/${TagKey}"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CreateDataGroup",
+   "resources": [
+    "cluster"
    ]
   },
   "createdbcapacityreservation": {
@@ -292,6 +344,46 @@
    "resources": [
     "cluster",
     "cluster-endpoint"
+   ]
+  },
+  "createdbclustergroup": {
+   "conditionKeys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys",
+    "rds:BackupRetentionPeriod",
+    "rds:DeletionProtection",
+    "rds:req-tag/${TagKey}"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CreateDBClusterGroup",
+   "resources": [
+    "cluster-group"
+   ]
+  },
+  "createdbclustergroupautomatedbackup": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CreateDBClusterGroupAutomatedBackup",
+   "resources": [
+    "cluster-group-auto-backup"
+   ]
+  },
+  "createdbclustergroupsnapshot": {
+   "conditionKeys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys",
+    "rds:req-tag/${TagKey}"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CreateDBClusterGroupSnapshot",
+   "resources": [
+    "cluster-group",
+    "cluster-group-snapshot"
    ]
   },
   "createdbclusterparametergroup": {
@@ -564,6 +656,16 @@
     "deployment"
    ]
   },
+  "deletebranch": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DeleteBranch",
+   "resources": [
+    "branch",
+    "cluster"
+   ]
+  },
   "deletecustomdbengineversion": {
    "flags": [
     "IsWrite"
@@ -571,6 +673,15 @@
    "name": "DeleteCustomDBEngineVersion",
    "resources": [
     "cev"
+   ]
+  },
+  "deletedatagroup": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DeleteDataGroup",
+   "resources": [
+    "cluster"
    ]
   },
   "deletedbcluster": {
@@ -599,6 +710,33 @@
    "name": "DeleteDBClusterEndpoint",
    "resources": [
     "cluster-endpoint"
+   ]
+  },
+  "deletedbclustergroup": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DeleteDBClusterGroup",
+   "resources": [
+    "cluster-group"
+   ]
+  },
+  "deletedbclustergroupautomatedbackup": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DeleteDBClusterGroupAutomatedBackup",
+   "resources": [
+    "cluster-group-auto-backup"
+   ]
+  },
+  "deletedbclustergroupsnapshot": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DeleteDBClusterGroupSnapshot",
+   "resources": [
+    "cluster-group-snapshot"
    ]
   },
   "deletedbclusterparametergroup": {
@@ -774,12 +912,41 @@
     "deployment"
    ]
   },
+  "describebranches": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "DescribeBranches",
+   "resources": [
+    "branch",
+    "cluster"
+   ]
+  },
   "describecertificates": {
    "flags": [
     "IsList"
    ],
    "name": "DescribeCertificates",
    "resources": []
+  },
+  "describedatagrouprestorewindows": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "DescribeDataGroupRestoreWindows",
+   "resources": [
+    "cluster",
+    "cluster-auto-backup"
+   ]
+  },
+  "describedatagroups": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "DescribeDataGroups",
+   "resources": [
+    "cluster"
+   ]
   },
   "describedbcapacityreservations": {
    "flags": [
@@ -819,6 +986,43 @@
     "cluster-endpoint"
    ]
   },
+  "describedbclustergroupautomatedbackupmembers": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "DescribeDBClusterGroupAutomatedBackupMembers",
+   "resources": [
+    "cluster-group-auto-backup"
+   ]
+  },
+  "describedbclustergroupautomatedbackups": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "DescribeDBClusterGroupAutomatedBackups",
+   "resources": [
+    "cluster-group-auto-backup"
+   ]
+  },
+  "describedbclustergroups": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "DescribeDBClusterGroups",
+   "resources": [
+    "cluster-group"
+   ]
+  },
+  "describedbclustergroupsnapshots": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "DescribeDBClusterGroupSnapshots",
+   "resources": [
+    "cluster-group",
+    "cluster-group-snapshot"
+   ]
+  },
   "describedbclusterparametergroups": {
    "flags": [
     "IsList"
@@ -851,6 +1055,15 @@
     "IsList"
    ],
    "name": "DescribeDBClusterSnapshotAttributes",
+   "resources": [
+    "cluster-snapshot"
+   ]
+  },
+  "describedbclustersnapshotdatagroups": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "DescribeDBClusterSnapshotDataGroups",
    "resources": [
     "cluster-snapshot"
    ]
@@ -1273,12 +1486,17 @@
    "name": "ListTagsForResource",
    "resources": [
     "auto-backup",
+    "branch",
     "cev",
     "cluster",
     "cluster-auto-backup",
     "cluster-endpoint",
+    "cluster-group",
+    "cluster-group-auto-backup",
+    "cluster-group-snapshot",
     "cluster-pg",
     "cluster-snapshot",
+    "data-group",
     "db",
     "db-capacity-reservation",
     "es",
@@ -1332,6 +1550,15 @@
     "cev"
    ]
   },
+  "modifydatagroup": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "ModifyDataGroup",
+   "resources": [
+    "cluster"
+   ]
+  },
   "modifydbcapacityreservation": {
    "flags": [
     "IsWrite"
@@ -1367,6 +1594,20 @@
    "name": "ModifyDBClusterEndpoint",
    "resources": [
     "cluster-endpoint"
+   ]
+  },
+  "modifydbclustergroup": {
+   "conditionKeys": [
+    "rds:BackupRetentionPeriod",
+    "rds:DeletionProtection",
+    "rds:EngineVersion"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "ModifyDBClusterGroup",
+   "resources": [
+    "cluster-group"
    ]
   },
   "modifydbclusterparametergroup": {
@@ -1541,6 +1782,15 @@
     "tenant-database"
    ]
   },
+  "movedatagroup": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "MoveDataGroup",
+   "resources": [
+    "cluster"
+   ]
+  },
   "promotereadreplica": {
    "flags": [
     "IsWrite"
@@ -1610,6 +1860,16 @@
     "target-group"
    ]
   },
+  "removedbclusterfromdbclustergroup": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "RemoveDBClusterFromDBClusterGroup",
+   "resources": [
+    "cluster",
+    "cluster-group"
+   ]
+  },
   "removefromglobalcluster": {
    "flags": [
     "IsWrite"
@@ -1647,6 +1907,14 @@
     "es"
    ]
   },
+  "removetagsfromdatagroup": {
+   "flags": [
+    "IsTaggingOnly",
+    "IsWrite"
+   ],
+   "name": "RemoveTagsFromDataGroup",
+   "resources": []
+  },
   "removetagsfromresource": {
    "conditionKeys": [
     "aws:RequestTag/${TagKey}",
@@ -1660,12 +1928,17 @@
    "name": "RemoveTagsFromResource",
    "resources": [
     "auto-backup",
+    "branch",
     "cev",
     "cluster",
     "cluster-auto-backup",
     "cluster-endpoint",
+    "cluster-group",
+    "cluster-group-auto-backup",
+    "cluster-group-snapshot",
     "cluster-pg",
     "cluster-snapshot",
+    "data-group",
     "db",
     "db-capacity-reservation",
     "deployment",
@@ -1742,11 +2015,44 @@
    "name": "RestoreDBClusterFromSnapshot",
    "resources": [
     "cluster",
+    "cluster-group-snapshot",
     "cluster-pg",
     "cluster-snapshot",
     "og",
     "snapshot",
     "subgrp"
+   ]
+  },
+  "restoredbclustergroupfromsnapshot": {
+   "conditionKeys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys",
+    "rds:DeletionProtection",
+    "rds:req-tag/${TagKey}"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "RestoreDBClusterGroupFromSnapshot",
+   "resources": [
+    "cluster-group",
+    "cluster-group-snapshot"
+   ]
+  },
+  "restoredbclustergrouptopointintime": {
+   "conditionKeys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys",
+    "rds:DeletionProtection",
+    "rds:req-tag/${TagKey}"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "RestoreDBClusterGroupToPointInTime",
+   "resources": [
+    "cluster-group",
+    "cluster-group-auto-backup"
    ]
   },
   "restoredbclustertopointintime": {
@@ -1766,6 +2072,7 @@
    "resources": [
     "cluster",
     "cluster-auto-backup",
+    "cluster-group-auto-backup",
     "cluster-pg",
     "og",
     "subgrp"
@@ -1835,6 +2142,15 @@
     "og",
     "pg",
     "subgrp"
+   ]
+  },
+  "resyncintegration": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "ResyncIntegration",
+   "resources": [
+    "integration"
    ]
   },
   "revokedbsecuritygroupingress": {
@@ -1981,6 +2297,9 @@
   "aws:TagKeys": [
    "ArrayOfString"
   ],
+  "rds:BackupRetentionPeriod": [
+   "Numeric"
+  ],
   "rds:BackupTarget": [
    "String"
   ],
@@ -1996,7 +2315,13 @@
   "rds:DatabaseName": [
    "String"
   ],
+  "rds:DeletionProtection": [
+   "Bool"
+  ],
   "rds:EndpointType": [
+   "String"
+  ],
+  "rds:EngineVersion": [
    "String"
   ],
   "rds:ManageMasterUserPassword": [
@@ -2075,6 +2400,14 @@
     "aws:ResourceTag/${TagKey}"
    ]
   },
+  "branch": {
+   "arnFormats": [
+    "arn:${Partition}:rds:${Region}:${Account}:branch:${DbClusterResourceId}/${BranchResourceId}"
+   ],
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}"
+   ]
+  },
   "cev": {
    "arnFormats": [
     "arn:${Partition}:rds:${Region}:${Account}:cev:${Engine}/${EngineVersion}/${CustomDbEngineVersionId}"
@@ -2108,6 +2441,30 @@
     "aws:ResourceTag/${TagKey}"
    ]
   },
+  "cluster-group": {
+   "arnFormats": [
+    "arn:${Partition}:rds:${Region}:${Account}:cluster-group:${DbClusterGroupResourceId}"
+   ],
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}"
+   ]
+  },
+  "cluster-group-auto-backup": {
+   "arnFormats": [
+    "arn:${Partition}:rds:${Region}:${Account}:cluster-group-auto-backup:${DbClusterGroupAutomatedBackupId}"
+   ],
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}"
+   ]
+  },
+  "cluster-group-snapshot": {
+   "arnFormats": [
+    "arn:${Partition}:rds:${Region}:${Account}:cluster-group-snapshot:${DbClusterGroupSnapshotResourceId}"
+   ],
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}"
+   ]
+  },
   "cluster-pg": {
    "arnFormats": [
     "arn:${Partition}:rds:${Region}:${Account}:cluster-pg:${ClusterParameterGroupName}"
@@ -2124,6 +2481,11 @@
    "conditionKeys": [
     "aws:ResourceTag/${TagKey}",
     "rds:cluster-snapshot-tag/${TagKey}"
+   ]
+  },
+  "data-group": {
+   "arnFormats": [
+    "arn:${Partition}:rds:${Region}:${Account}:data-group:${DataGroupId}"
    ]
   },
   "db": {

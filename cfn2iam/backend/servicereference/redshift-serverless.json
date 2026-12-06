@@ -52,6 +52,18 @@
    "name": "CreateReservation",
    "resources": []
   },
+  "createroleassociation": {
+   "conditionKeys": [
+    "redshift-serverless:roleType"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CreateRoleAssociation",
+   "resources": [
+    "expressConfiguration"
+   ]
+  },
   "createscheduledaction": {
    "flags": [
     "IsWrite"
@@ -104,6 +116,15 @@
     "workgroup"
    ]
   },
+  "dbconnect": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DbConnect",
+   "resources": [
+    "expressConfiguration"
+   ]
+  },
   "deletecustomdomainassociation": {
    "flags": [
     "IsWrite"
@@ -137,6 +158,18 @@
    ],
    "name": "DeleteResourcePolicy",
    "resources": []
+  },
+  "deleteroleassociation": {
+   "conditionKeys": [
+    "redshift-serverless:roleType"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DeleteRoleAssociation",
+   "resources": [
+    "expressConfiguration"
+   ]
   },
   "deletescheduledaction": {
    "flags": [
@@ -187,6 +220,7 @@
    ],
    "name": "GetCredentials",
    "resources": [
+    "expressConfiguration",
     "workgroup"
    ]
   },
@@ -201,6 +235,10 @@
    "resources": [
     "endpointAccess"
    ]
+  },
+  "getexpressconfiguration": {
+   "name": "GetExpressConfiguration",
+   "resources": []
   },
   "getidentitycenterauthtoken": {
    "name": "GetIdentityCenterAuthToken",
@@ -325,6 +363,15 @@
    "name": "ListReservations",
    "resources": []
   },
+  "listroleassociations": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListRoleAssociations",
+   "resources": [
+    "expressConfiguration"
+   ]
+  },
   "listscheduledactions": {
    "flags": [
     "IsList"
@@ -366,6 +413,7 @@
    ],
    "name": "ListTagsForResource",
    "resources": [
+    "expressConfiguration",
     "namespace",
     "workgroup"
    ]
@@ -448,6 +496,7 @@
    ],
    "name": "TagResource",
    "resources": [
+    "expressConfiguration",
     "namespace",
     "recoveryPoint",
     "snapshot",
@@ -464,6 +513,7 @@
    ],
    "name": "UntagResource",
    "resources": [
+    "expressConfiguration",
     "namespace",
     "recoveryPoint",
     "snapshot",
@@ -496,6 +546,13 @@
    "resources": [
     "endpointAccess"
    ]
+  },
+  "updateexpressconfiguration": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "UpdateExpressConfiguration",
+   "resources": []
   },
   "updatelakehouseconfiguration": {
    "flags": [
@@ -577,6 +634,9 @@
   "redshift-serverless:recoveryPointId": [
    "String"
   ],
+  "redshift-serverless:roleType": [
+   "String"
+  ],
   "redshift-serverless:snapshotId": [
    "String"
   ],
@@ -591,6 +651,14 @@
   "endpointAccess": {
    "arnFormats": [
     "arn:${Partition}:redshift-serverless:${Region}:${Account}:managedvpcendpoint/${EndpointAccessId}"
+   ]
+  },
+  "expressConfiguration": {
+   "arnFormats": [
+    "arn:${Partition}:redshift-serverless:${Region}:${Account}:workgroup/express/express-default"
+   ],
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}"
    ]
   },
   "managed-workgroup": {

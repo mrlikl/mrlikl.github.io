@@ -1,0 +1,78 @@
+{
+ "actions": {
+  "clientmount": {
+   "conditionKeys": [
+    "s3files:AccessPointArn",
+    "s3files:AccessedViaMountTarget",
+    "s3files:AccessedViaRegionalEndpoint"
+   ],
+   "name": "ClientMount",
+   "resources": [
+    "file-system"
+   ]
+  },
+  "clientrootaccess": {
+   "conditionKeys": [
+    "s3files:AccessPointArn",
+    "s3files:AccessedViaMountTarget",
+    "s3files:AccessedViaRegionalEndpoint"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "ClientRootAccess",
+   "resources": [
+    "file-system"
+   ]
+  },
+  "clientwrite": {
+   "conditionKeys": [
+    "s3files:AccessPointArn",
+    "s3files:AccessedViaMountTarget",
+    "s3files:AccessedViaRegionalEndpoint"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "ClientWrite",
+   "resources": [
+    "file-system"
+   ]
+  }
+ },
+ "conditionKeys": {
+  "aws:ResourceTag/${TagKey}": [
+   "String"
+  ],
+  "s3files:AccessPointArn": [
+   "ARN"
+  ],
+  "s3files:AccessedViaMountTarget": [
+   "Bool"
+  ],
+  "s3files:AccessedViaRegionalEndpoint": [
+   "Bool"
+  ]
+ },
+ "resources": {
+  "access-point": {
+   "arnFormats": [
+    "arn:${Partition}:s3files:${Region}:${Account}:file-system/${FileSystemId}/access-point/${AccessPointId}"
+   ],
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}"
+   ]
+  },
+  "file-system": {
+   "arnFormats": [
+    "arn:${Partition}:s3files:${Region}:${Account}:file-system/${FileSystemId}"
+   ],
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}"
+   ]
+  }
+ },
+ "service": "s3files-endpoint",
+ "serviceName": "S3 Files Endpoint",
+ "version": "v1.5"
+}

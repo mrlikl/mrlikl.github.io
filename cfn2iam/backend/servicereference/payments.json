@@ -40,6 +40,26 @@
    "name": "CreatePaymentInstrument",
    "resources": []
   },
+  "createpaymentsmanagerintegration": {
+   "conditionKeys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CreatePaymentsManagerIntegration",
+   "resources": []
+  },
+  "createpaymentsmanagerintegrationuser": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CreatePaymentsManagerIntegrationUser",
+   "resources": [
+    "payments-manager-integration"
+   ]
+  },
   "deleteconnectedaccount": {
    "flags": [
     "IsWrite"
@@ -55,6 +75,24 @@
    ],
    "name": "DeletePaymentInstrument",
    "resources": []
+  },
+  "deletepaymentsmanagerintegration": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DeletePaymentsManagerIntegration",
+   "resources": [
+    "payments-manager-integration"
+   ]
+  },
+  "deletepaymentsmanagerintegrationuser": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DeletePaymentsManagerIntegrationUser",
+   "resources": [
+    "payments-manager-integration"
+   ]
   },
   "getaccountbalance": {
    "name": "GetAccountBalance",
@@ -90,6 +128,12 @@
    "name": "GetPaymentInstrument",
    "resources": [
     "payment-instrument"
+   ]
+  },
+  "getpaymentsmanagerintegration": {
+   "name": "GetPaymentsManagerIntegration",
+   "resources": [
+    "payments-manager-integration"
    ]
   },
   "getpaymentstatus": {
@@ -159,6 +203,22 @@
    "name": "ListPaymentProgramStatus",
    "resources": []
   },
+  "listpaymentsmanagerintegrations": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListPaymentsManagerIntegrations",
+   "resources": []
+  },
+  "listpaymentsmanagerintegrationusers": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListPaymentsManagerIntegrationUsers",
+   "resources": [
+    "payments-manager-integration"
+   ]
+  },
   "listtagsforresource": {
    "flags": [
     "IsList"
@@ -166,7 +226,8 @@
    "name": "ListTagsForResource",
    "resources": [
     "connectedaccount",
-    "payment-instrument"
+    "payment-instrument",
+    "payments-manager-integration"
    ]
   },
   "makepayment": {
@@ -188,7 +249,8 @@
    "name": "TagResource",
    "resources": [
     "connectedaccount",
-    "payment-instrument"
+    "payment-instrument",
+    "payments-manager-integration"
    ]
   },
   "untagresource": {
@@ -202,7 +264,8 @@
    "name": "UntagResource",
    "resources": [
     "connectedaccount",
-    "payment-instrument"
+    "payment-instrument",
+    "payments-manager-integration"
    ]
   },
   "updatefinancingapplication": {
@@ -225,6 +288,15 @@
    ],
    "name": "UpdatePaymentPreferences",
    "resources": []
+  },
+  "updatepaymentsmanagerintegration": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "UpdatePaymentsManagerIntegration",
+   "resources": [
+    "payments-manager-integration"
+   ]
   }
  },
  "conditionKeys": {
@@ -250,6 +322,14 @@
   "payment-instrument": {
    "arnFormats": [
     "arn:${Partition}:payments::${Account}:payment-instrument:${ResourceId}"
+   ],
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}"
+   ]
+  },
+  "payments-manager-integration": {
+   "arnFormats": [
+    "arn:${Partition}:payments::${Account}:payments-manager-integration/${IntegrationId}"
    ],
    "conditionKeys": [
     "aws:ResourceTag/${TagKey}"

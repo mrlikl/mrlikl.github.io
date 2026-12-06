@@ -1,0 +1,686 @@
+{
+ "actions": {
+  "acceptcurationproposal": {
+   "flags": [
+    "IsDataPlane",
+    "IsWrite"
+   ],
+   "name": "AcceptCurationProposal",
+   "resources": [
+    "agent-context"
+   ]
+  },
+  "agenticretrieve": {
+   "flags": [
+    "IsDataPlane"
+   ],
+   "name": "AgenticRetrieve",
+   "resources": [
+    "agent-context"
+   ]
+  },
+  "agenticretrievestream": {
+   "flags": [
+    "IsDataPlane"
+   ],
+   "name": "AgenticRetrieveStream",
+   "resources": [
+    "agent-context"
+   ]
+  },
+  "allowvendedlogdeliveryforresource": {
+   "flags": [
+    "IsPermissionManagement",
+    "IsWrite"
+   ],
+   "name": "AllowVendedLogDeliveryForResource",
+   "resources": [
+    "agent-context"
+   ]
+  },
+  "associatecurationpolicy": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "AssociateCurationPolicy",
+   "resources": [
+    "agent-context",
+    "curation-policy"
+   ]
+  },
+  "cancelontologyinduction": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CancelOntologyInduction",
+   "resources": [
+    "ontology-induction"
+   ]
+  },
+  "canceltask": {
+   "flags": [
+    "IsDataPlane",
+    "IsWrite"
+   ],
+   "name": "CancelTask",
+   "resources": [
+    "task"
+   ]
+  },
+  "createagentcontext": {
+   "conditionKeys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CreateAgentContext",
+   "resources": [
+    "agent-context"
+   ]
+  },
+  "createchangeset": {
+   "flags": [
+    "IsDataPlane",
+    "IsWrite"
+   ],
+   "name": "CreateChangeSet",
+   "resources": [
+    "agent-context"
+   ]
+  },
+  "createconnection": {
+   "conditionKeys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CreateConnection",
+   "resources": [
+    "connection"
+   ]
+  },
+  "createcurationpolicy": {
+   "conditionKeys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CreateCurationPolicy",
+   "resources": [
+    "curation-policy"
+   ]
+  },
+  "createcurationpolicyversion": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CreateCurationPolicyVersion",
+   "resources": [
+    "curation-policy"
+   ]
+  },
+  "createontology": {
+   "conditionKeys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CreateOntology",
+   "resources": [
+    "ontology"
+   ]
+  },
+  "deleteagentcontext": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DeleteAgentContext",
+   "resources": [
+    "agent-context"
+   ]
+  },
+  "deleteconnection": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DeleteConnection",
+   "resources": [
+    "connection"
+   ]
+  },
+  "deletecurationpolicy": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DeleteCurationPolicy",
+   "resources": [
+    "curation-policy"
+   ]
+  },
+  "deleteevaluation": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DeleteEvaluation",
+   "resources": [
+    "evaluation"
+   ]
+  },
+  "deleteontology": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DeleteOntology",
+   "resources": [
+    "ontology"
+   ]
+  },
+  "deleteontologyinduction": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DeleteOntologyInduction",
+   "resources": [
+    "ontology-induction"
+   ]
+  },
+  "deleteresourcepolicy": {
+   "flags": [
+    "IsPermissionManagement",
+    "IsWrite"
+   ],
+   "name": "DeleteResourcePolicy",
+   "resources": [
+    "agent-context"
+   ]
+  },
+  "disassociatecurationpolicy": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DisassociateCurationPolicy",
+   "resources": [
+    "agent-context",
+    "curation-policy"
+   ]
+  },
+  "executesql": {
+   "flags": [
+    "IsDataPlane"
+   ],
+   "name": "ExecuteSql",
+   "resources": [
+    "agent-context"
+   ]
+  },
+  "getagentcontext": {
+   "name": "GetAgentContext",
+   "resources": [
+    "agent-context"
+   ]
+  },
+  "getagentcontextdata": {
+   "name": "GetAgentContextData",
+   "resources": [
+    "agent-context"
+   ]
+  },
+  "getagentcontextgraph": {
+   "name": "GetAgentContextGraph",
+   "resources": [
+    "agent-context"
+   ]
+  },
+  "getagentcontextstatistics": {
+   "name": "GetAgentContextStatistics",
+   "resources": [
+    "agent-context"
+   ]
+  },
+  "getagentcontexttracestatistics": {
+   "name": "GetAgentContextTraceStatistics",
+   "resources": [
+    "agent-context"
+   ]
+  },
+  "getchangeset": {
+   "flags": [
+    "IsDataPlane"
+   ],
+   "name": "GetChangeSet",
+   "resources": [
+    "agent-context"
+   ]
+  },
+  "getconnection": {
+   "name": "GetConnection",
+   "resources": [
+    "connection"
+   ]
+  },
+  "getcurationpolicy": {
+   "name": "GetCurationPolicy",
+   "resources": [
+    "curation-policy"
+   ]
+  },
+  "getcurationproposal": {
+   "flags": [
+    "IsDataPlane"
+   ],
+   "name": "GetCurationProposal",
+   "resources": [
+    "agent-context"
+   ]
+  },
+  "getevaluation": {
+   "name": "GetEvaluation",
+   "resources": [
+    "evaluation"
+   ]
+  },
+  "getontology": {
+   "name": "GetOntology",
+   "resources": [
+    "ontology"
+   ]
+  },
+  "getontologyinduction": {
+   "name": "GetOntologyInduction",
+   "resources": [
+    "ontology-induction"
+   ]
+  },
+  "getresourcepolicy": {
+   "name": "GetResourcePolicy",
+   "resources": [
+    "agent-context"
+   ]
+  },
+  "getsampleagentcontextjob": {
+   "name": "GetSampleAgentContextJob",
+   "resources": []
+  },
+  "gettask": {
+   "flags": [
+    "IsDataPlane"
+   ],
+   "name": "GetTask",
+   "resources": [
+    "task"
+   ]
+  },
+  "ingestagentcontext": {
+   "conditionKeys": [
+    "context:SourceArn"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "IngestAgentContext",
+   "resources": [
+    "agent-context"
+   ]
+  },
+  "listagentcontexts": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListAgentContexts",
+   "resources": []
+  },
+  "listchangesetoperations": {
+   "flags": [
+    "IsDataPlane",
+    "IsList"
+   ],
+   "name": "ListChangeSetOperations",
+   "resources": [
+    "agent-context"
+   ]
+  },
+  "listchangesets": {
+   "flags": [
+    "IsDataPlane",
+    "IsList"
+   ],
+   "name": "ListChangeSets",
+   "resources": [
+    "agent-context"
+   ]
+  },
+  "listconnections": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListConnections",
+   "resources": []
+  },
+  "listcurationpolicies": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListCurationPolicies",
+   "resources": [
+    "agent-context"
+   ]
+  },
+  "listcurationproposals": {
+   "flags": [
+    "IsDataPlane",
+    "IsList"
+   ],
+   "name": "ListCurationProposals",
+   "resources": [
+    "agent-context"
+   ]
+  },
+  "listevaluations": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListEvaluations",
+   "resources": [
+    "agent-context"
+   ]
+  },
+  "listontologies": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListOntologies",
+   "resources": []
+  },
+  "listontologyinductions": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListOntologyInductions",
+   "resources": []
+  },
+  "listtagsforresource": {
+   "name": "ListTagsForResource",
+   "resources": [
+    "agent-context",
+    "connection",
+    "curation-policy",
+    "ontology",
+    "ontology-induction"
+   ]
+  },
+  "listtasks": {
+   "flags": [
+    "IsDataPlane",
+    "IsList"
+   ],
+   "name": "ListTasks",
+   "resources": [
+    "agent-context"
+   ]
+  },
+  "passconnection": {
+   "conditionKeys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "PassConnection",
+   "resources": [
+    "connection"
+   ]
+  },
+  "putresourcepolicy": {
+   "flags": [
+    "IsPermissionManagement",
+    "IsWrite"
+   ],
+   "name": "PutResourcePolicy",
+   "resources": [
+    "agent-context"
+   ]
+  },
+  "puttrace": {
+   "flags": [
+    "IsDataPlane",
+    "IsWrite"
+   ],
+   "name": "PutTrace",
+   "resources": [
+    "agent-context"
+   ]
+  },
+  "rejectcurationproposal": {
+   "flags": [
+    "IsDataPlane",
+    "IsWrite"
+   ],
+   "name": "RejectCurationProposal",
+   "resources": [
+    "agent-context"
+   ]
+  },
+  "searchagentcontext": {
+   "flags": [
+    "IsDataPlane"
+   ],
+   "name": "SearchAgentContext",
+   "resources": [
+    "agent-context"
+   ]
+  },
+  "startevaluation": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "StartEvaluation",
+   "resources": [
+    "agent-context"
+   ]
+  },
+  "startontologyinduction": {
+   "conditionKeys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "StartOntologyInduction",
+   "resources": [
+    "ontology-induction"
+   ]
+  },
+  "startsampleagentcontextjob": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "StartSampleAgentContextJob",
+   "resources": []
+  },
+  "starttask": {
+   "flags": [
+    "IsDataPlane",
+    "IsWrite"
+   ],
+   "name": "StartTask",
+   "resources": [
+    "agent-context"
+   ]
+  },
+  "tagresource": {
+   "conditionKeys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
+   "flags": [
+    "IsTaggingOnly",
+    "IsWrite"
+   ],
+   "name": "TagResource",
+   "resources": [
+    "agent-context",
+    "connection",
+    "curation-policy",
+    "ontology",
+    "ontology-induction"
+   ]
+  },
+  "traverseagentcontext": {
+   "flags": [
+    "IsDataPlane"
+   ],
+   "name": "TraverseAgentContext",
+   "resources": [
+    "agent-context"
+   ]
+  },
+  "untagresource": {
+   "conditionKeys": [
+    "aws:TagKeys"
+   ],
+   "flags": [
+    "IsTaggingOnly",
+    "IsWrite"
+   ],
+   "name": "UntagResource",
+   "resources": [
+    "agent-context",
+    "connection",
+    "curation-policy",
+    "ontology",
+    "ontology-induction"
+   ]
+  },
+  "updateagentcontext": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "UpdateAgentContext",
+   "resources": [
+    "agent-context"
+   ]
+  },
+  "updatechangeset": {
+   "flags": [
+    "IsDataPlane",
+    "IsWrite"
+   ],
+   "name": "UpdateChangeSet",
+   "resources": [
+    "agent-context"
+   ]
+  },
+  "updateconnection": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "UpdateConnection",
+   "resources": [
+    "connection"
+   ]
+  },
+  "updatecurationpolicy": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "UpdateCurationPolicy",
+   "resources": [
+    "curation-policy"
+   ]
+  },
+  "updateontology": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "UpdateOntology",
+   "resources": [
+    "ontology"
+   ]
+  }
+ },
+ "conditionKeys": {
+  "aws:RequestTag/${TagKey}": [
+   "String"
+  ],
+  "aws:ResourceTag/${TagKey}": [
+   "String"
+  ],
+  "aws:TagKeys": [
+   "ArrayOfString"
+  ],
+  "context:SourceArn": [
+   "ARN"
+  ]
+ },
+ "resources": {
+  "agent-context": {
+   "arnFormats": [
+    "arn:${Partition}:context:${Region}:${Account}:agent-context/${AgentContextId}"
+   ],
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}"
+   ]
+  },
+  "connection": {
+   "arnFormats": [
+    "arn:${Partition}:context:${Region}:${Account}:connection/${ConnectionId}"
+   ],
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}"
+   ]
+  },
+  "curation-policy": {
+   "arnFormats": [
+    "arn:${Partition}:context:${Region}:${Account}:curation-policy/${CurationPolicyId}"
+   ],
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}"
+   ]
+  },
+  "evaluation": {
+   "arnFormats": [
+    "arn:${Partition}:context:${Region}:${Account}:agent-context/${AgentContextId}/evaluation/${EvaluationId}"
+   ],
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}"
+   ]
+  },
+  "ontology": {
+   "arnFormats": [
+    "arn:${Partition}:context:${Region}:${Account}:ontology/${OntologyId}"
+   ],
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}"
+   ]
+  },
+  "ontology-induction": {
+   "arnFormats": [
+    "arn:${Partition}:context:${Region}:${Account}:ontology-induction/${OntologyInductionId}"
+   ],
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}"
+   ]
+  },
+  "task": {
+   "arnFormats": [
+    "arn:${Partition}:context:${Region}:${Account}:agent-context/${AgentContextId}/task/${TaskId}"
+   ],
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}"
+   ]
+  }
+ },
+ "service": "context",
+ "serviceName": "Context",
+ "version": "v1.5"
+}

@@ -1076,6 +1076,20 @@
     "bucket"
    ]
   },
+  "getbucketdefaultstorageclass": {
+   "conditionKeys": [
+    "s3:ResourceAccount",
+    "s3:TlsVersion",
+    "s3:authType",
+    "s3:signatureAge",
+    "s3:signatureversion",
+    "s3:x-amz-content-sha256"
+   ],
+   "name": "GetBucketDefaultStorageClass",
+   "resources": [
+    "bucket"
+   ]
+  },
   "getbucketlocation": {
    "conditionKeys": [
     "s3:ResourceAccount",
@@ -1287,6 +1301,21 @@
    "name": "GetEncryptionConfiguration",
    "resources": [
     "bucket"
+   ]
+  },
+  "getincompleteupload": {
+   "conditionKeys": [
+    "s3:ExistingObjectTag/<key>",
+    "s3:ResourceAccount",
+    "s3:TlsVersion",
+    "s3:authType",
+    "s3:signatureAge",
+    "s3:signatureversion",
+    "s3:x-amz-content-sha256"
+   ],
+   "name": "GetIncompleteUpload",
+   "resources": [
+    "object"
    ]
   },
   "getintelligenttieringconfiguration": {
@@ -2338,6 +2367,23 @@
     "IsWrite"
    ],
    "name": "PutBucketCORS",
+   "resources": [
+    "bucket"
+   ]
+  },
+  "putbucketdefaultstorageclass": {
+   "conditionKeys": [
+    "s3:ResourceAccount",
+    "s3:TlsVersion",
+    "s3:authType",
+    "s3:signatureAge",
+    "s3:signatureversion",
+    "s3:x-amz-content-sha256"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "PutBucketDefaultStorageClass",
    "resources": [
     "bucket"
    ]

@@ -45,6 +45,21 @@
     "delegation-request"
    ]
   },
+  "associateworkloadidentitytemplate": {
+   "conditionKeys": [
+    "iam:WorkloadIdentityPathPattern",
+    "iam:WorkloadIdentityPathPrefix",
+    "iam:WorkloadIdentityProviderScope",
+    "iam:WorkloadIdentityResourceScope"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "AssociateWorkloadIdentityTemplate",
+   "resources": [
+    "workload-identity-provider"
+   ]
+  },
   "attachgrouppolicy": {
    "conditionKeys": [
     "iam:PolicyARN"
@@ -149,6 +164,9 @@
    ]
   },
   "createloginprofile": {
+   "conditionKeys": [
+    "iam:RequestSigninSessionDuration"
+   ],
    "flags": [
     "IsWrite"
    ],
@@ -205,6 +223,7 @@
     "aws:RequestTag/${TagKey}",
     "aws:TagKeys",
     "iam:PermissionsBoundary",
+    "iam:RequestSigninSessionDuration",
     "iam:RoleTemplateARN"
    ],
    "flags": [
@@ -284,6 +303,51 @@
    "name": "CreateVirtualMFADevice",
    "resources": [
     "mfa"
+   ]
+  },
+  "createworkloadidentityprovider": {
+   "conditionKeys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys",
+    "iam:WorkloadIdentityProviderDomain",
+    "iam:WorkloadIdentityProviderScope"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CreateWorkloadIdentityProvider",
+   "resources": [
+    "workload-identity-provider"
+   ]
+  },
+  "createworkloadidentityprovideroutboundsigner": {
+   "conditionKeys": [
+    "iam:CertificateAuthorityAccount",
+    "iam:WorkloadIdentityProviderDomain",
+    "iam:WorkloadIdentityProviderScope"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CreateWorkloadIdentityProviderOutboundSigner",
+   "resources": [
+    "workload-identity-provider"
+   ]
+  },
+  "createworkloadidentitytemplate": {
+   "conditionKeys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys",
+    "iam:WorkloadIdentityPathPattern",
+    "iam:WorkloadIdentityPathPrefix",
+    "iam:WorkloadIdentityResourceScope"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CreateWorkloadIdentityTemplate",
+   "resources": [
+    "workload-identity-template"
    ]
   },
   "deactivatemfadevice": {
@@ -532,6 +596,74 @@
     "sms-mfa"
    ]
   },
+  "deleteworkloadidentityprovider": {
+   "conditionKeys": [
+    "iam:WorkloadIdentityProviderDomain",
+    "iam:WorkloadIdentityProviderScope"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DeleteWorkloadIdentityProvider",
+   "resources": [
+    "workload-identity-provider"
+   ]
+  },
+  "deleteworkloadidentityprovideroutboundsigner": {
+   "conditionKeys": [
+    "iam:CertificateAuthorityAccount",
+    "iam:WorkloadIdentityProviderDomain",
+    "iam:WorkloadIdentityProviderScope"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DeleteWorkloadIdentityProviderOutboundSigner",
+   "resources": [
+    "workload-identity-provider"
+   ]
+  },
+  "deleteworkloadidentityproviderresourcepolicy": {
+   "conditionKeys": [
+    "iam:WorkloadIdentityProviderDomain",
+    "iam:WorkloadIdentityProviderScope"
+   ],
+   "flags": [
+    "IsPermissionManagement",
+    "IsWrite"
+   ],
+   "name": "DeleteWorkloadIdentityProviderResourcePolicy",
+   "resources": [
+    "workload-identity-provider"
+   ]
+  },
+  "deleteworkloadidentitytemplate": {
+   "conditionKeys": [
+    "iam:WorkloadIdentityPathPrefix",
+    "iam:WorkloadIdentityResourceScope"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DeleteWorkloadIdentityTemplate",
+   "resources": [
+    "workload-identity-template"
+   ]
+  },
+  "deleteworkloadidentitytemplateattestationpolicy": {
+   "conditionKeys": [
+    "iam:WorkloadIdentityPathPrefix",
+    "iam:WorkloadIdentityResourceScope"
+   ],
+   "flags": [
+    "IsPermissionManagement",
+    "IsWrite"
+   ],
+   "name": "DeleteWorkloadIdentityTemplateAttestationPolicy",
+   "resources": [
+    "workload-identity-template"
+   ]
+  },
   "detachgrouppolicy": {
    "conditionKeys": [
     "iam:PolicyARN"
@@ -573,6 +705,13 @@
     "user"
    ]
   },
+  "disableorganizationlevelresources": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DisableOrganizationLevelResources",
+   "resources": []
+  },
   "disableorganizationsrootcredentialsmanagement": {
    "flags": [
     "IsWrite"
@@ -594,6 +733,34 @@
    "name": "DisableOutboundWebIdentityFederation",
    "resources": []
   },
+  "disableworkloadidentityprovideroutboundsigner": {
+   "conditionKeys": [
+    "iam:WorkloadIdentityProviderDomain",
+    "iam:WorkloadIdentityProviderScope"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DisableWorkloadIdentityProviderOutboundSigner",
+   "resources": [
+    "workload-identity-provider"
+   ]
+  },
+  "disassociateworkloadidentitytemplate": {
+   "conditionKeys": [
+    "iam:WorkloadIdentityPathPattern",
+    "iam:WorkloadIdentityPathPrefix",
+    "iam:WorkloadIdentityProviderScope",
+    "iam:WorkloadIdentityResourceScope"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DisassociateWorkloadIdentityTemplate",
+   "resources": [
+    "workload-identity-provider"
+   ]
+  },
   "enablemfadevice": {
    "conditionKeys": [
     "iam:FIDO-FIPS-140-2-certification",
@@ -608,6 +775,13 @@
    "resources": [
     "user"
    ]
+  },
+  "enableorganizationlevelresources": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "EnableOrganizationLevelResources",
+   "resources": []
   },
   "enableorganizationsrootcredentialsmanagement": {
    "flags": [
@@ -629,6 +803,19 @@
    ],
    "name": "EnableOutboundWebIdentityFederation",
    "resources": []
+  },
+  "enableworkloadidentityprovideroutboundsigner": {
+   "conditionKeys": [
+    "iam:WorkloadIdentityProviderDomain",
+    "iam:WorkloadIdentityProviderScope"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "EnableWorkloadIdentityProviderOutboundSigner",
+   "resources": [
+    "workload-identity-provider"
+   ]
   },
   "generatecredentialreport": {
    "name": "GenerateCredentialReport",
@@ -851,6 +1038,55 @@
    "name": "GetUserPolicy",
    "resources": [
     "user"
+   ]
+  },
+  "getworkloadidentityprovider": {
+   "conditionKeys": [
+    "iam:WorkloadIdentityProviderDomain",
+    "iam:WorkloadIdentityProviderScope"
+   ],
+   "name": "GetWorkloadIdentityProvider",
+   "resources": [
+    "workload-identity-provider"
+   ]
+  },
+  "getworkloadidentityproviderdeletionstatus": {
+   "conditionKeys": [
+    "iam:WorkloadIdentityProviderScope"
+   ],
+   "name": "GetWorkloadIdentityProviderDeletionStatus",
+   "resources": [
+    "workload-identity-provider"
+   ]
+  },
+  "getworkloadidentityproviderresourcepolicy": {
+   "conditionKeys": [
+    "iam:WorkloadIdentityProviderDomain",
+    "iam:WorkloadIdentityProviderScope"
+   ],
+   "name": "GetWorkloadIdentityProviderResourcePolicy",
+   "resources": [
+    "workload-identity-provider"
+   ]
+  },
+  "getworkloadidentitytemplate": {
+   "conditionKeys": [
+    "iam:WorkloadIdentityPathPrefix",
+    "iam:WorkloadIdentityResourceScope"
+   ],
+   "name": "GetWorkloadIdentityTemplate",
+   "resources": [
+    "workload-identity-template"
+   ]
+  },
+  "getworkloadidentitytemplateattestationpolicy": {
+   "conditionKeys": [
+    "iam:WorkloadIdentityPathPrefix",
+    "iam:WorkloadIdentityResourceScope"
+   ],
+   "name": "GetWorkloadIdentityTemplateAttestationPolicy",
+   "resources": [
+    "workload-identity-template"
    ]
   },
   "listaccesskeys": {
@@ -1172,6 +1408,68 @@
    "name": "ListVirtualMFADevices",
    "resources": []
   },
+  "listworkloadidentityprovideroutboundsigners": {
+   "conditionKeys": [
+    "iam:WorkloadIdentityProviderDomain",
+    "iam:WorkloadIdentityProviderScope"
+   ],
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListWorkloadIdentityProviderOutboundSigners",
+   "resources": [
+    "workload-identity-provider"
+   ]
+  },
+  "listworkloadidentityproviders": {
+   "conditionKeys": [
+    "iam:WorkloadIdentityProviderScope"
+   ],
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListWorkloadIdentityProviders",
+   "resources": []
+  },
+  "listworkloadidentityprovidertags": {
+   "conditionKeys": [
+    "iam:WorkloadIdentityProviderDomain",
+    "iam:WorkloadIdentityProviderScope"
+   ],
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListWorkloadIdentityProviderTags",
+   "resources": [
+    "workload-identity-provider"
+   ]
+  },
+  "listworkloadidentitytemplates": {
+   "conditionKeys": [
+    "iam:WorkloadIdentityProviderScope",
+    "iam:WorkloadIdentityResourceScope"
+   ],
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListWorkloadIdentityTemplates",
+   "resources": [
+    "workload-identity-provider"
+   ]
+  },
+  "listworkloadidentitytemplatetags": {
+   "conditionKeys": [
+    "iam:WorkloadIdentityPathPrefix",
+    "iam:WorkloadIdentityResourceScope"
+   ],
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListWorkloadIdentityTemplateTags",
+   "resources": [
+    "workload-identity-template"
+   ]
+  },
   "passrole": {
    "conditionKeys": [
     "iam:AssociatedResourceArn",
@@ -1183,6 +1481,18 @@
    "name": "PassRole",
    "resources": [
     "role"
+   ]
+  },
+  "passworkloadidentitytemplate": {
+   "conditionKeys": [
+    "iam:PassedToService"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "PassWorkloadIdentityTemplate",
+   "resources": [
+    "workload-identity-template"
    ]
   },
   "putaccountproperties": {
@@ -1257,6 +1567,34 @@
    "name": "PutUserPolicy",
    "resources": [
     "user"
+   ]
+  },
+  "putworkloadidentityproviderresourcepolicy": {
+   "conditionKeys": [
+    "iam:WorkloadIdentityProviderDomain",
+    "iam:WorkloadIdentityProviderScope"
+   ],
+   "flags": [
+    "IsPermissionManagement",
+    "IsWrite"
+   ],
+   "name": "PutWorkloadIdentityProviderResourcePolicy",
+   "resources": [
+    "workload-identity-provider"
+   ]
+  },
+  "putworkloadidentitytemplateattestationpolicy": {
+   "conditionKeys": [
+    "iam:WorkloadIdentityPathPrefix",
+    "iam:WorkloadIdentityResourceScope"
+   ],
+   "flags": [
+    "IsPermissionManagement",
+    "IsWrite"
+   ],
+   "name": "PutWorkloadIdentityTemplateAttestationPolicy",
+   "resources": [
+    "workload-identity-template"
    ]
   },
   "rejectdelegationrequest": {
@@ -1474,6 +1812,38 @@
     "user"
    ]
   },
+  "tagworkloadidentityprovider": {
+   "conditionKeys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys",
+    "iam:WorkloadIdentityProviderDomain",
+    "iam:WorkloadIdentityProviderScope"
+   ],
+   "flags": [
+    "IsTaggingOnly",
+    "IsWrite"
+   ],
+   "name": "TagWorkloadIdentityProvider",
+   "resources": [
+    "workload-identity-provider"
+   ]
+  },
+  "tagworkloadidentitytemplate": {
+   "conditionKeys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys",
+    "iam:WorkloadIdentityPathPrefix",
+    "iam:WorkloadIdentityResourceScope"
+   ],
+   "flags": [
+    "IsTaggingOnly",
+    "IsWrite"
+   ],
+   "name": "TagWorkloadIdentityTemplate",
+   "resources": [
+    "workload-identity-template"
+   ]
+  },
   "untaginstanceprofile": {
    "conditionKeys": [
     "aws:TagKeys"
@@ -1578,6 +1948,36 @@
     "user"
    ]
   },
+  "untagworkloadidentityprovider": {
+   "conditionKeys": [
+    "aws:TagKeys",
+    "iam:WorkloadIdentityProviderDomain",
+    "iam:WorkloadIdentityProviderScope"
+   ],
+   "flags": [
+    "IsTaggingOnly",
+    "IsWrite"
+   ],
+   "name": "UntagWorkloadIdentityProvider",
+   "resources": [
+    "workload-identity-provider"
+   ]
+  },
+  "untagworkloadidentitytemplate": {
+   "conditionKeys": [
+    "aws:TagKeys",
+    "iam:WorkloadIdentityPathPrefix",
+    "iam:WorkloadIdentityResourceScope"
+   ],
+   "flags": [
+    "IsTaggingOnly",
+    "IsWrite"
+   ],
+   "name": "UntagWorkloadIdentityTemplate",
+   "resources": [
+    "workload-identity-template"
+   ]
+  },
   "updateaccesskey": {
    "flags": [
     "IsWrite"
@@ -1638,6 +2038,9 @@
    ]
   },
   "updateloginprofile": {
+   "conditionKeys": [
+    "iam:RequestSigninSessionDuration"
+   ],
    "flags": [
     "IsWrite"
    ],
@@ -1673,7 +2076,8 @@
   },
   "updaterole": {
    "conditionKeys": [
-    "iam:PermissionsBoundary"
+    "iam:PermissionsBoundary",
+    "iam:RequestSigninSessionDuration"
    ],
    "flags": [
     "IsWrite"
@@ -1760,6 +2164,20 @@
     "user"
    ]
   },
+  "updateworkloadidentityprovideroutboundsigner": {
+   "conditionKeys": [
+    "iam:CertificateAuthorityAccount",
+    "iam:WorkloadIdentityProviderDomain",
+    "iam:WorkloadIdentityProviderScope"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "UpdateWorkloadIdentityProviderOutboundSigner",
+   "resources": [
+    "workload-identity-provider"
+   ]
+  },
   "uploadcloudfrontpublickey": {
    "flags": [
     "IsWrite"
@@ -1818,6 +2236,9 @@
   "iam:AssociatedResourceArn": [
    "ARN"
   ],
+  "iam:CertificateAuthorityAccount": [
+   "String"
+  ],
   "iam:DelegationDuration": [
    "String"
   ],
@@ -1863,6 +2284,9 @@
   "iam:RequestIdentityProviderIssuers": [
    "ArrayOfString"
   ],
+  "iam:RequestSigninSessionDuration": [
+   "Numeric"
+  ],
   "iam:ResourceIdentityCenterInstanceArn": [
    "ARN"
   ],
@@ -1883,6 +2307,21 @@
   ],
   "iam:TemplateArn": [
    "ARN"
+  ],
+  "iam:WorkloadIdentityPathPattern": [
+   "String"
+  ],
+  "iam:WorkloadIdentityPathPrefix": [
+   "String"
+  ],
+  "iam:WorkloadIdentityProviderDomain": [
+   "String"
+  ],
+  "iam:WorkloadIdentityProviderScope": [
+   "String"
+  ],
+  "iam:WorkloadIdentityResourceScope": [
+   "String"
   ]
  },
  "resources": {
@@ -1988,6 +2427,22 @@
    "conditionKeys": [
     "aws:ResourceTag/${TagKey}",
     "iam:ResourceTag/${TagKey}"
+   ]
+  },
+  "workload-identity-provider": {
+   "arnFormats": [
+    "arn:${Partition}:iam::${AccountOrOrganizationId}:workload-identity-provider/${WorkloadIdentityProviderName}"
+   ],
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}"
+   ]
+  },
+  "workload-identity-template": {
+   "arnFormats": [
+    "arn:${Partition}:iam::${AccountOrOrganizationId}:workload-identity-template/${WorkloadIdentityTemplateName}"
+   ],
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}"
    ]
   }
  },

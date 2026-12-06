@@ -120,6 +120,19 @@
     "legalHold"
    ]
   },
+  "createlocalbackupvault": {
+   "conditionKeys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CreateLocalBackupVault",
+   "resources": [
+    "backupVault"
+   ]
+  },
   "createlogicallyairgappedbackupvault": {
    "conditionKeys": [
     "aws:RequestTag/${TagKey}",
