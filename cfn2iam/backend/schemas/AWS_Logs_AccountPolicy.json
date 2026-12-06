@@ -13,6 +13,7 @@
         "logs:DeleteSubscriptionFilter",
         "logs:PutTransformer",
         "logs:PutMetricExtractionPolicy",
+        "logs:PutRetentionPolicy",
         "iam:PassRole"
       ]
     },
@@ -25,6 +26,7 @@
         "logs:DeleteSubscriptionFilter",
         "logs:DeleteTransformer",
         "logs:DeleteMetricExtractionPolicy",
+        "logs:DeleteRetentionPolicy",
         "iam:PassRole"
       ]
     },
@@ -70,6 +72,8 @@
         "logs:DeleteMetricExtractionPolicy",
         "s3:REST.PUT.OBJECT",
         "firehose:TagDeliveryStream",
+        "logs:PutRetentionPolicy",
+        "logs:DeleteRetentionPolicy",
         "iam:PassRole"
       ]
     }

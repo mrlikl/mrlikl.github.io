@@ -1,0 +1,74 @@
+{
+  "handlers": {
+    "create": {
+      "permissions": [
+        "redshift-serverless:GetExpressConfiguration",
+        "redshift-serverless:UpdateExpressConfiguration",
+        "iam:CreateServiceLinkedRole",
+        "s3tables:CreateTableBucket",
+        "s3tables:GetTableBucket",
+        "s3tables:ListTableBuckets",
+        "s3tables:GetTableBucketPolicy",
+        "s3tables:PutTableBucketPolicy",
+        "s3tables:GetTableBucketEncryption",
+        "s3tables:PutTableBucketEncryption",
+        "s3tables:CreateNamespace",
+        "s3tables:GetNamespace",
+        "s3tables:ListNamespaces",
+        "s3tables:DeleteNamespace",
+        "s3tables:CreateTable",
+        "s3tables:GetTable",
+        "s3tables:ListTables",
+        "s3tables:DeleteTable",
+        "s3tables:GetTableData",
+        "s3tables:PutTableData",
+        "s3tables:GetTableMetadataLocation",
+        "s3tables:UpdateTableMetadataLocation",
+        "kms:DescribeKey"
+      ]
+    },
+    "delete": {
+      "permissions": [
+        "redshift-serverless:GetExpressConfiguration",
+        "redshift-serverless:UpdateExpressConfiguration"
+      ]
+    },
+    "list": {
+      "permissions": [
+        "redshift-serverless:GetExpressConfiguration"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "redshift-serverless:GetExpressConfiguration"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "redshift-serverless:GetExpressConfiguration",
+        "redshift-serverless:UpdateExpressConfiguration",
+        "s3tables:CreateTableBucket",
+        "s3tables:GetTableBucket",
+        "s3tables:ListTableBuckets",
+        "s3tables:GetTableBucketPolicy",
+        "s3tables:PutTableBucketPolicy",
+        "s3tables:GetTableBucketEncryption",
+        "s3tables:PutTableBucketEncryption",
+        "s3tables:CreateNamespace",
+        "s3tables:GetNamespace",
+        "s3tables:ListNamespaces",
+        "s3tables:DeleteNamespace",
+        "s3tables:CreateTable",
+        "s3tables:GetTable",
+        "s3tables:ListTables",
+        "s3tables:DeleteTable",
+        "s3tables:GetTableData",
+        "s3tables:PutTableData",
+        "s3tables:GetTableMetadataLocation",
+        "s3tables:UpdateTableMetadataLocation",
+        "kms:DescribeKey"
+      ]
+    }
+  },
+  "typeName": "AWS::RedshiftServerless::ExpressConfiguration"
+}

@@ -1,0 +1,40 @@
+{
+  "handlers": {
+    "create": {
+      "permissions": [
+        "iam:CreateServiceLinkedRole",
+        "networkmanager:CreateSseConnect",
+        "networkmanager:GetSseConnect",
+        "networkmanager:TagResource"
+      ]
+    },
+    "delete": {
+      "permissions": [
+        "networkmanager:DeleteSseConnect",
+        "networkmanager:GetSseConnect",
+        "networkmanager:ListTagsForResource"
+      ]
+    },
+    "list": {
+      "permissions": [
+        "networkmanager:ListSseConnects"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "networkmanager:GetSseConnect",
+        "networkmanager:ListTagsForResource"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "networkmanager:GetSseConnect",
+        "networkmanager:ListTagsForResource",
+        "networkmanager:TagResource",
+        "networkmanager:UntagResource",
+        "networkmanager:UpdateSseConnect"
+      ]
+    }
+  },
+  "typeName": "AWS::NetworkManager::SseConnect"
+}
