@@ -5,7 +5,12 @@
         "cognito-idp:CreateUserPoolClient",
         "iam:PassRole",
         "iam:PutRolePolicy",
-        "iam:CreateServiceLinkedRole"
+        "iam:CreateServiceLinkedRole",
+        "secretsmanager:CreateSecret",
+        "secretsmanager:RotateSecret",
+        "secretsmanager:DescribeSecret",
+        "secretsmanager:ReplicateSecretToRegions",
+        "secretsmanager:DeleteSecret"
       ],
       "timeoutInMinutes": 2
     },
@@ -13,7 +18,10 @@
       "permissions": [
         "cognito-idp:DeleteUserPoolClient",
         "iam:PutRolePolicy",
-        "iam:DeleteRolePolicy"
+        "iam:DeleteRolePolicy",
+        "secretsmanager:DescribeSecret",
+        "secretsmanager:RemoveRegionsFromReplication",
+        "secretsmanager:DeleteSecret"
       ],
       "timeoutInMinutes": 2
     },
@@ -42,7 +50,15 @@
       "permissions": [
         "cognito-idp:UpdateUserPoolClient",
         "iam:PassRole",
-        "iam:PutRolePolicy"
+        "iam:PutRolePolicy",
+        "iam:CreateServiceLinkedRole",
+        "secretsmanager:CreateSecret",
+        "secretsmanager:RotateSecret",
+        "secretsmanager:PutSecretValue",
+        "secretsmanager:DescribeSecret",
+        "secretsmanager:ReplicateSecretToRegions",
+        "secretsmanager:RemoveRegionsFromReplication",
+        "secretsmanager:DeleteSecret"
       ],
       "timeoutInMinutes": 2
     }

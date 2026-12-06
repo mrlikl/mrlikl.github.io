@@ -8,7 +8,13 @@
         "kms:DescribeKey",
         "kms:GenerateDataKey",
         "kms:CreateGrant",
-        "kms:Decrypt"
+        "kms:Decrypt",
+        "bedrock-agentcore:GetApiKeyCredentialProvider",
+        "bedrock-agentcore:CreateWorkloadIdentity",
+        "bedrock-agentcore:GetWorkloadIdentity",
+        "bedrock-agentcore:GetWorkloadAccessToken",
+        "bedrock-agentcore:GetResourceApiKey",
+        "secretsmanager:GetSecretValue"
       ]
     },
     "delete": {
@@ -16,7 +22,8 @@
         "bedrock-agentcore:DeletePolicyEngine",
         "bedrock-agentcore:GetPolicyEngine",
         "kms:Decrypt",
-        "kms:GenerateDataKey"
+        "kms:GenerateDataKey",
+        "bedrock-agentcore:DeleteWorkloadIdentity"
       ]
     },
     "list": {
@@ -35,12 +42,19 @@
     "update": {
       "permissions": [
         "bedrock-agentcore:UpdatePolicyEngine",
+        "bedrock-agentcore:DeleteWorkloadIdentity",
         "bedrock-agentcore:GetPolicyEngine",
         "bedrock-agentcore:TagResource",
         "bedrock-agentcore:UntagResource",
         "bedrock-agentcore:ListTagsForResource",
         "kms:Decrypt",
-        "kms:GenerateDataKey"
+        "kms:GenerateDataKey",
+        "bedrock-agentcore:GetApiKeyCredentialProvider",
+        "bedrock-agentcore:CreateWorkloadIdentity",
+        "bedrock-agentcore:GetWorkloadIdentity",
+        "bedrock-agentcore:GetWorkloadAccessToken",
+        "bedrock-agentcore:GetResourceApiKey",
+        "secretsmanager:GetSecretValue"
       ]
     }
   },

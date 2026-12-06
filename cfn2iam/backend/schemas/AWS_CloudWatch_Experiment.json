@@ -1,0 +1,38 @@
+{
+  "handlers": {
+    "create": {
+      "permissions": [
+        "cloudwatch:CreateExperiment",
+        "cloudwatch:TagResource",
+        "iam:PassRole"
+      ]
+    },
+    "delete": {
+      "permissions": [
+        "cloudwatch:DeleteExperiment",
+        "cloudwatch:GetExperiment",
+        "cloudwatch:ListTagsForResource"
+      ]
+    },
+    "list": {
+      "permissions": [
+        "cloudwatch:ListExperiments"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "cloudwatch:GetExperiment",
+        "cloudwatch:ListTagsForResource"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "cloudwatch:TagResource",
+        "cloudwatch:UntagResource",
+        "cloudwatch:UpdateExperiment",
+        "iam:PassRole"
+      ]
+    }
+  },
+  "typeName": "AWS::CloudWatch::Experiment"
+}

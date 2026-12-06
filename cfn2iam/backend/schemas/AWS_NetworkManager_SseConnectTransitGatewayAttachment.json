@@ -1,0 +1,48 @@
+{
+  "handlers": {
+    "create": {
+      "permissions": [
+        "networkmanager:CreateSseConnectTransitGatewayAttachment",
+        "networkmanager:GetSseConnectTransitGatewayAttachment",
+        "networkmanager:TagResource"
+      ]
+    },
+    "delete": {
+      "permissions": [
+        "networkmanager:DeleteSseConnectTransitGatewayAttachment",
+        "networkmanager:GetSseConnectTransitGatewayAttachment",
+        "networkmanager:ListTagsForResource"
+      ]
+    },
+    "list": {
+      "handlerSchema": {
+        "properties": {
+          "SseConnectId": {
+            "maxLength": 50,
+            "minLength": 1,
+            "pattern": "^sse-connect-[0-9a-f]{8,17}$",
+            "type": "string"
+          }
+        }
+      },
+      "permissions": [
+        "networkmanager:ListSseConnectTransitGatewayAttachments"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "networkmanager:GetSseConnectTransitGatewayAttachment",
+        "networkmanager:ListTagsForResource"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "networkmanager:TagResource",
+        "networkmanager:UntagResource",
+        "networkmanager:GetSseConnectTransitGatewayAttachment",
+        "networkmanager:ListTagsForResource"
+      ]
+    }
+  },
+  "typeName": "AWS::NetworkManager::SseConnectTransitGatewayAttachment"
+}

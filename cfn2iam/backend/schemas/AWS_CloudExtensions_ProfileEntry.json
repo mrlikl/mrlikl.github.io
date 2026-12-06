@@ -1,0 +1,48 @@
+{
+  "handlers": {
+    "create": {
+      "permissions": [
+        "cloudextensions:CreateProfileEntry",
+        "cloudextensions:TagResource",
+        "iam:PassRole"
+      ]
+    },
+    "delete": {
+      "permissions": [
+        "cloudextensions:DeleteProfileEntry"
+      ]
+    },
+    "list": {
+      "handlerSchema": {
+        "properties": {
+          "ProfileId": {
+            "pattern": "^[a-z0-9]{10,63}$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ProfileId"
+        ]
+      },
+      "permissions": [
+        "cloudextensions:ListProfileEntries"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "cloudextensions:GetProfileEntry",
+        "cloudextensions:ListTagsForResource"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "cloudextensions:UpdateProfileEntry",
+        "cloudextensions:TagResource",
+        "cloudextensions:UntagResource",
+        "cloudextensions:ListTagsForResource",
+        "iam:PassRole"
+      ]
+    }
+  },
+  "typeName": "AWS::CloudExtensions::ProfileEntry"
+}

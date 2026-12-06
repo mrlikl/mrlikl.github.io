@@ -1,0 +1,52 @@
+{
+  "handlers": {
+    "create": {
+      "permissions": [
+        "s3tables:PutStorageLensConfiguration",
+        "s3tables:GetStorageLensConfiguration",
+        "s3tables:TagResource",
+        "s3tables:ListTagsForResource",
+        "s3tables:CreateTableBucket",
+        "s3tables:PutTableBucketPolicy",
+        "kms:DescribeKey",
+        "organizations:DescribeOrganization",
+        "organizations:ListAWSServiceAccessForOrganization",
+        "organizations:ListDelegatedAdministrators",
+        "iam:CreateServiceLinkedRole"
+      ]
+    },
+    "delete": {
+      "permissions": [
+        "s3tables:DeleteStorageLensConfiguration"
+      ]
+    },
+    "list": {
+      "permissions": [
+        "s3tables:ListStorageLensConfigurations"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "s3tables:GetStorageLensConfiguration",
+        "s3tables:ListTagsForResource"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "s3tables:PutStorageLensConfiguration",
+        "s3tables:GetStorageLensConfiguration",
+        "s3tables:TagResource",
+        "s3tables:UntagResource",
+        "s3tables:ListTagsForResource",
+        "s3tables:CreateTableBucket",
+        "s3tables:PutTableBucketPolicy",
+        "kms:DescribeKey",
+        "organizations:DescribeOrganization",
+        "organizations:ListAWSServiceAccessForOrganization",
+        "organizations:ListDelegatedAdministrators",
+        "iam:CreateServiceLinkedRole"
+      ]
+    }
+  },
+  "typeName": "AWS::S3Tables::StorageLens"
+}
