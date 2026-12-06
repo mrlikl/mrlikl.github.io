@@ -4,6 +4,13 @@
    "name": "AccessDataQualityRuntimeConfiguration",
    "resources": []
   },
+  "associateglossaryterms": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "AssociateGlossaryTerms",
+   "resources": []
+  },
   "authorizeinboundintegration": {
    "flags": [
     "IsWrite"
@@ -107,6 +114,10 @@
    "resources": [
     "devendpoint"
    ]
+  },
+  "batchgetiterableforms": {
+   "name": "BatchGetIterableForms",
+   "resources": []
   },
   "batchgetjobs": {
    "name": "BatchGetJobs",
@@ -355,6 +366,20 @@
     "IsWrite"
    ],
    "name": "CreateDevEndpoint",
+   "resources": []
+  },
+  "createglossary": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CreateGlossary",
+   "resources": []
+  },
+  "createglossaryterm": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CreateGlossaryTerm",
    "resources": []
   },
   "createglueidentitycenterconfiguration": {
@@ -608,6 +633,20 @@
     "workflow"
    ]
   },
+  "deleteasset": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DeleteAsset",
+   "resources": []
+  },
+  "deleteattachment": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DeleteAttachment",
+   "resources": []
+  },
   "deleteblueprint": {
    "flags": [
     "IsWrite"
@@ -760,6 +799,27 @@
    "resources": [
     "devendpoint"
    ]
+  },
+  "deleteformtype": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DeleteFormType",
+   "resources": []
+  },
+  "deleteglossary": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DeleteGlossary",
+   "resources": []
+  },
+  "deleteglossaryterm": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DeleteGlossaryTerm",
+   "resources": []
   },
   "deleteglueidentitycenterconfiguration": {
    "flags": [
@@ -1042,6 +1102,13 @@
     "integration"
    ]
   },
+  "disassociateglossaryterms": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DisassociateGlossaryTerms",
+   "resources": []
+  },
   "federateauthorization": {
    "conditionKeys": [
     "glue:EnabledForRedshiftAutoDiscovery",
@@ -1055,6 +1122,14 @@
     "catalog",
     "rootcatalog"
    ]
+  },
+  "getasset": {
+   "name": "GetAsset",
+   "resources": []
+  },
+  "getassettype": {
+   "name": "GetAssetType",
+   "resources": []
   },
   "getblueprint": {
    "name": "GetBlueprint",
@@ -1231,6 +1306,10 @@
     "rootcatalog"
    ]
   },
+  "getdatacatalogexportconfiguration": {
+   "name": "GetDataCatalogExportConfiguration",
+   "resources": []
+  },
   "getdataflowgraph": {
    "name": "GetDataflowGraph",
    "resources": []
@@ -1329,8 +1408,20 @@
    "name": "GetExecutorsThreads",
    "resources": []
   },
+  "getformtype": {
+   "name": "GetFormType",
+   "resources": []
+  },
   "getgeneratedcode": {
    "name": "GetGeneratedCode",
+   "resources": []
+  },
+  "getglossary": {
+   "name": "GetGlossary",
+   "resources": []
+  },
+  "getglossaryterm": {
+   "name": "GetGlossaryTerm",
    "resources": []
   },
   "getglueidentitycenterconfiguration": {
@@ -1386,6 +1477,10 @@
     "job"
    ]
   },
+  "getlineagenode": {
+   "name": "GetLineageNode",
+   "resources": []
+  },
   "getlogparsingstatus": {
    "flags": [
     "IsPermissionManagement",
@@ -1396,6 +1491,10 @@
   },
   "getmapping": {
    "name": "GetMapping",
+   "resources": []
+  },
+  "getmaterializedviewrefreshtaskrun": {
+   "name": "GetMaterializedViewRefreshTaskRun",
    "resources": []
   },
   "getmltaskrun": {
@@ -1651,6 +1750,10 @@
     "session"
    ]
   },
+  "getsystemtable": {
+   "name": "GetSystemTable",
+   "resources": []
+  },
   "gettable": {
    "conditionKeys": [
     "glue:FederatedAuthorizationSource",
@@ -1820,6 +1923,13 @@
     "rootcatalog"
    ]
   },
+  "listassettypes": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListAssetTypes",
+   "resources": []
+  },
   "listblueprints": {
    "flags": [
     "IsList"
@@ -1926,6 +2036,27 @@
     "rootcatalog"
    ]
   },
+  "listformtypes": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListFormTypes",
+   "resources": []
+  },
+  "listglossaries": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListGlossaries",
+   "resources": []
+  },
+  "listglossaryterms": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListGlossaryTerms",
+   "resources": []
+  },
   "listintegrationresourceproperties": {
    "flags": [
     "IsList"
@@ -1945,6 +2076,13 @@
    "name": "ListIntegrationTableProperties",
    "resources": []
   },
+  "listiterableforms": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListIterableForms",
+   "resources": []
+  },
   "listjobs": {
    "flags": [
     "IsList"
@@ -1960,6 +2098,13 @@
    "resources": [
     "job"
    ]
+  },
+  "listmaterializedviewrefreshtaskruns": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListMaterializedViewRefreshTaskRuns",
+   "resources": []
   },
   "listmltransforms": {
    "flags": [
@@ -2082,6 +2227,13 @@
     "connection"
    ]
   },
+  "postlineageevent": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "PostLineageEvent",
+   "resources": []
+  },
   "publishdataquality": {
    "flags": [
     "IsWrite"
@@ -2091,6 +2243,20 @@
     "dataQualityRuleset"
    ]
   },
+  "putasset": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "PutAsset",
+   "resources": []
+  },
+  "putattachment": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "PutAttachment",
+   "resources": []
+  },
   "putdatacatalogencryptionsettings": {
    "flags": [
     "IsWrite"
@@ -2099,6 +2265,13 @@
    "resources": [
     "rootcatalog"
    ]
+  },
+  "putdatacatalogexportconfiguration": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "PutDataCatalogExportConfiguration",
+   "resources": []
   },
   "putdataqualityprofileannotation": {
    "flags": [
@@ -2119,6 +2292,13 @@
     "dataQualityRuleset",
     "job"
    ]
+  },
+  "putformtype": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "PutFormType",
+   "resources": []
   },
   "putresourcepolicy": {
    "flags": [
@@ -2265,6 +2445,10 @@
     "session"
    ]
   },
+  "searchassets": {
+   "name": "SearchAssets",
+   "resources": []
+  },
   "searchtables": {
    "conditionKeys": [
     "glue:LakeFormationPermissions"
@@ -2400,6 +2584,13 @@
     "job"
    ]
   },
+  "startmaterializedviewrefreshtaskrun": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "StartMaterializedViewRefreshTaskRun",
+   "resources": []
+  },
   "startmlevaluationtaskrun": {
    "flags": [
     "IsWrite"
@@ -2490,6 +2681,13 @@
    "resources": [
     "job"
    ]
+  },
+  "stopmaterializedviewrefreshtaskrun": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "StopMaterializedViewRefreshTaskRun",
+   "resources": []
   },
   "stopsession": {
    "flags": [
@@ -2603,6 +2801,13 @@
     "usageProfile",
     "workflow"
    ]
+  },
+  "updateasset": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "UpdateAsset",
+   "resources": []
   },
   "updateblueprint": {
    "flags": [
@@ -2750,6 +2955,20 @@
     "devendpoint"
    ]
   },
+  "updateglossary": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "UpdateGlossary",
+   "resources": []
+  },
+  "updateglossaryterm": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "UpdateGlossaryTerm",
+   "resources": []
+  },
   "updateglueidentitycenterconfiguration": {
    "flags": [
     "IsWrite"
@@ -2854,6 +3073,13 @@
    "resources": [
     "job"
    ]
+  },
+  "updatesystemtable": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "UpdateSystemTable",
+   "resources": []
   },
   "updatetable": {
    "conditionKeys": [

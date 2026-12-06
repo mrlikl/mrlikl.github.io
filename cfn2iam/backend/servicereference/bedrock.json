@@ -28,6 +28,42 @@
     "guardrail-profile"
    ]
   },
+  "archiveanthropicagent": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "ArchiveAnthropicAgent",
+   "resources": [
+    "anthropic-agent"
+   ]
+  },
+  "archiveanthropicmemorystore": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "ArchiveAnthropicMemoryStore",
+   "resources": [
+    "anthropic-memory-store"
+   ]
+  },
+  "archiveanthropicsession": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "ArchiveAnthropicSession",
+   "resources": [
+    "anthropic-session"
+   ]
+  },
+  "archiveanthropicsessionthread": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "ArchiveAnthropicSessionThread",
+   "resources": [
+    "anthropic-session"
+   ]
+  },
   "archiveproject": {
    "flags": [
     "IsWrite"
@@ -187,6 +223,94 @@
    "name": "CreateAgentAlias",
    "resources": [
     "agent"
+   ]
+  },
+  "createanthropicagent": {
+   "conditionKeys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CreateAnthropicAgent",
+   "resources": [
+    "agentcore-gateway",
+    "anthropic-agent",
+    "inference-profile",
+    "s3-object"
+   ]
+  },
+  "createanthropicmemory": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CreateAnthropicMemory",
+   "resources": [
+    "anthropic-memory-store"
+   ]
+  },
+  "createanthropicmemorystore": {
+   "conditionKeys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CreateAnthropicMemoryStore",
+   "resources": [
+    "anthropic-memory-store"
+   ]
+  },
+  "createanthropicsession": {
+   "conditionKeys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CreateAnthropicSession",
+   "resourceConditionKeys": {
+    "anthropic-agent": [
+     "bedrock:AnthropicAgentsOverrideMcpServers",
+     "bedrock:AnthropicAgentsOverrideModel",
+     "bedrock:AnthropicAgentsOverrideSkills",
+     "bedrock:AnthropicAgentsOverrideSystem",
+     "bedrock:AnthropicAgentsOverrideTools"
+    ],
+    "anthropic-memory-store": [
+     "bedrock:AnthropicMemoryStoreAccess"
+    ]
+   },
+   "resources": [
+    "agentcore-gateway",
+    "agentcore-runtime",
+    "anthropic-agent",
+    "anthropic-memory-store",
+    "anthropic-self-hosted",
+    "anthropic-session",
+    "inference-profile",
+    "s3-object"
+   ]
+  },
+  "createanthropicsessionattachment": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CreateAnthropicSessionAttachment",
+   "resources": [
+    "anthropic-session"
+   ]
+  },
+  "createanthropicsessionconnection": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CreateAnthropicSessionConnection",
+   "resources": [
+    "anthropic-session"
    ]
   },
   "createautomatedreasoningpolicy": {
@@ -596,6 +720,22 @@
    "name": "CreateSession",
    "resources": []
   },
+  "createsmartrouter": {
+   "conditionKeys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CreateSmartRouter",
+   "resources": [
+    "application-inference-profile",
+    "foundation-model",
+    "inference-profile",
+    "smart-router"
+   ]
+  },
   "deleteaccountdataretentionstorage": {
    "flags": [
     "IsWrite"
@@ -647,6 +787,33 @@
    "name": "DeleteAgentVersion",
    "resources": [
     "agent"
+   ]
+  },
+  "deleteanthropicmemory": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DeleteAnthropicMemory",
+   "resources": [
+    "anthropic-memory-store"
+   ]
+  },
+  "deleteanthropicmemorystore": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DeleteAnthropicMemoryStore",
+   "resources": [
+    "anthropic-memory-store"
+   ]
+  },
+  "deleteanthropicsession": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DeleteAnthropicSession",
+   "resources": [
+    "anthropic-session"
    ]
   },
   "deleteautomatedreasoningpolicy": {
@@ -924,6 +1091,15 @@
     "session"
    ]
   },
+  "deletesmartrouter": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DeleteSmartRouter",
+   "resources": [
+    "smart-router"
+   ]
+  },
   "deregistermarketplacemodelendpoint": {
    "flags": [
     "IsWrite"
@@ -1040,6 +1216,90 @@
    "name": "GetAgentVersion",
    "resources": [
     "agent"
+   ]
+  },
+  "getanthropicagent": {
+   "name": "GetAnthropicAgent",
+   "resources": [
+    "anthropic-agent"
+   ]
+  },
+  "getanthropicencryptionconfiguration": {
+   "name": "GetAnthropicEncryptionConfiguration",
+   "resources": [
+    "anthropic-encryption-configuration"
+   ]
+  },
+  "getanthropicmemories": {
+   "name": "GetAnthropicMemories",
+   "resources": [
+    "anthropic-memory-store"
+   ]
+  },
+  "getanthropicmemory": {
+   "name": "GetAnthropicMemory",
+   "resources": [
+    "anthropic-memory-store"
+   ]
+  },
+  "getanthropicmemorystore": {
+   "name": "GetAnthropicMemoryStore",
+   "resources": [
+    "anthropic-memory-store"
+   ]
+  },
+  "getanthropicmemoryversion": {
+   "name": "GetAnthropicMemoryVersion",
+   "resources": [
+    "anthropic-memory-store"
+   ]
+  },
+  "getanthropicmemoryversions": {
+   "name": "GetAnthropicMemoryVersions",
+   "resources": [
+    "anthropic-memory-store"
+   ]
+  },
+  "getanthropicsession": {
+   "name": "GetAnthropicSession",
+   "resources": [
+    "anthropic-session"
+   ]
+  },
+  "getanthropicsessionevents": {
+   "name": "GetAnthropicSessionEvents",
+   "resources": [
+    "anthropic-session"
+   ]
+  },
+  "getanthropicsessioneventswithresponsestream": {
+   "name": "GetAnthropicSessionEventsWithResponseStream",
+   "resources": [
+    "anthropic-session"
+   ]
+  },
+  "getanthropicsessionthread": {
+   "name": "GetAnthropicSessionThread",
+   "resources": [
+    "anthropic-session"
+   ]
+  },
+  "getanthropicsessionthreadevents": {
+   "name": "GetAnthropicSessionThreadEvents",
+   "resources": [
+    "anthropic-session"
+   ]
+  },
+  "getanthropicsessionthreadeventswithresponsestream": {
+   "name": "GetAnthropicSessionThreadEventsWithResponseStream",
+   "resources": [
+    "anthropic-session"
+   ]
+  },
+  "getanthropicsessionthreads": {
+   "name": "GetAnthropicSessionThreads",
+   "resources": [
+    "anthropic-session"
    ]
   },
   "getasyncinvoke": {
@@ -1388,6 +1648,12 @@
     "session"
    ]
   },
+  "getsmartrouter": {
+   "name": "GetSmartRouter",
+   "resources": [
+    "smart-router"
+   ]
+  },
   "gettrustedaccessprogram": {
    "conditionKeys": [
     "bedrock:Provider"
@@ -1564,7 +1830,8 @@
     "bedrock:ModelArn",
     "bedrock:ProjectArn",
     "bedrock:PromptRouterArn",
-    "bedrock:ServiceTier"
+    "bedrock:ServiceTier",
+    "bedrock:SmartRouterArn"
    ],
    "flags": [
     "IsDataPlane"
@@ -1582,6 +1849,7 @@
     "project",
     "prompt-router",
     "provisioned-model",
+    "smart-router",
     "system-tool"
    ]
   },
@@ -1592,7 +1860,8 @@
     "bedrock:ModelArn",
     "bedrock:ProjectArn",
     "bedrock:PromptRouterArn",
-    "bedrock:ServiceTier"
+    "bedrock:ServiceTier",
+    "bedrock:SmartRouterArn"
    ],
    "flags": [
     "IsDataPlane"
@@ -1609,6 +1878,7 @@
     "project",
     "prompt-router",
     "provisioned-model",
+    "smart-router",
     "system-tool"
    ]
   },
@@ -1678,6 +1948,42 @@
    "name": "ListAgentVersions",
    "resources": [
     "agent"
+   ]
+  },
+  "listanthropicagents": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListAnthropicAgents",
+   "resources": [
+    "project"
+   ]
+  },
+  "listanthropicagentversions": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListAnthropicAgentVersions",
+   "resources": [
+    "anthropic-agent"
+   ]
+  },
+  "listanthropicmemorystores": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListAnthropicMemoryStores",
+   "resources": [
+    "project"
+   ]
+  },
+  "listanthropicsessions": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListAnthropicSessions",
+   "resources": [
+    "project"
    ]
   },
   "listasyncinvokes": {
@@ -2038,12 +2344,22 @@
    "name": "ListSessions",
    "resources": []
   },
+  "listsmartrouters": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListSmartRouters",
+   "resources": []
+  },
   "listtagsforresource": {
    "name": "ListTagsForResource",
    "resources": [
     "advanced-prompt-optimization-job",
     "agent",
     "agent-alias",
+    "anthropic-agent",
+    "anthropic-memory-store",
+    "anthropic-session",
     "application-inference-profile",
     "async-invoke",
     "automated-reasoning-policy",
@@ -2073,7 +2389,8 @@
     "prompt-version",
     "provisioned-model",
     "retrieval-instruction",
-    "session"
+    "session",
+    "smart-router"
    ]
   },
   "listtrustedaccessprograms": {
@@ -2127,6 +2444,15 @@
    ],
    "name": "PutAccountDataRetentionStorage",
    "resources": []
+  },
+  "putanthropicencryptionconfiguration": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "PutAnthropicEncryptionConfiguration",
+   "resources": [
+    "anthropic-encryption-configuration"
+   ]
   },
   "putenforcedguardrailconfiguration": {
    "flags": [
@@ -2238,6 +2564,15 @@
    "name": "PutUseCaseForModelAccess",
    "resources": []
   },
+  "redactanthropicmemoryversion": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "RedactAnthropicMemoryVersion",
+   "resources": [
+    "anthropic-memory-store"
+   ]
+  },
   "registermarketplacemodelendpoint": {
    "flags": [
     "IsWrite"
@@ -2278,6 +2613,30 @@
    ],
    "name": "RetrieveAndGenerate",
    "resources": []
+  },
+  "selectmodel": {
+   "name": "SelectModel",
+   "resources": [
+    "smart-router"
+   ]
+  },
+  "sendanthropicsessionevents": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "SendAnthropicSessionEvents",
+   "resources": [
+    "anthropic-session"
+   ]
+  },
+  "sendknowledgebaseentities": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "SendKnowledgeBaseEntities",
+   "resources": [
+    "knowledge-base"
+   ]
   },
   "startautomatedreasoningpolicybuildworkflow": {
    "flags": [
@@ -2424,6 +2783,9 @@
     "advanced-prompt-optimization-job",
     "agent",
     "agent-alias",
+    "anthropic-agent",
+    "anthropic-memory-store",
+    "anthropic-session",
     "application-inference-profile",
     "async-invoke",
     "automated-reasoning-policy",
@@ -2453,7 +2815,8 @@
     "prompt-version",
     "provisioned-model",
     "retrieval-instruction",
-    "session"
+    "session",
+    "smart-router"
    ]
   },
   "untagresource": {
@@ -2469,6 +2832,9 @@
     "advanced-prompt-optimization-job",
     "agent",
     "agent-alias",
+    "anthropic-agent",
+    "anthropic-memory-store",
+    "anthropic-session",
     "application-inference-profile",
     "async-invoke",
     "automated-reasoning-policy",
@@ -2498,7 +2864,8 @@
     "prompt-version",
     "provisioned-model",
     "retrieval-instruction",
-    "session"
+    "session",
+    "smart-router"
    ]
   },
   "updateagent": {
@@ -2545,6 +2912,57 @@
    "resources": [
     "agent",
     "knowledge-base"
+   ]
+  },
+  "updateanthropicagent": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "UpdateAnthropicAgent",
+   "resources": [
+    "agentcore-gateway",
+    "anthropic-agent",
+    "inference-profile",
+    "s3-object"
+   ]
+  },
+  "updateanthropicmemory": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "UpdateAnthropicMemory",
+   "resources": [
+    "anthropic-memory-store"
+   ]
+  },
+  "updateanthropicmemorystore": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "UpdateAnthropicMemoryStore",
+   "resources": [
+    "anthropic-memory-store"
+   ]
+  },
+  "updateanthropicsession": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "UpdateAnthropicSession",
+   "resourceConditionKeys": {
+    "anthropic-agent": [
+     "bedrock:AnthropicAgentsOverrideMcpServers",
+     "bedrock:AnthropicAgentsOverrideSkills",
+     "bedrock:AnthropicAgentsOverrideTools"
+    ],
+    "anthropic-session": [
+     "bedrock:AnthropicAgentsCreatorRoleArn"
+    ]
+   },
+   "resources": [
+    "agentcore-gateway",
+    "anthropic-agent",
+    "anthropic-session"
    ]
   },
   "updateautomatedreasoningpolicy": {
@@ -2720,6 +3138,18 @@
     "session"
    ]
   },
+  "updatesmartrouter": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "UpdateSmartRouter",
+   "resources": [
+    "application-inference-profile",
+    "foundation-model",
+    "inference-profile",
+    "smart-router"
+   ]
+  },
   "validateflowdefinition": {
    "name": "ValidateFlowDefinition",
    "resources": []
@@ -2734,6 +3164,27 @@
   ],
   "aws:TagKeys": [
    "ArrayOfString"
+  ],
+  "bedrock:AnthropicAgentsCreatorRoleArn": [
+   "ARN"
+  ],
+  "bedrock:AnthropicAgentsOverrideMcpServers": [
+   "Bool"
+  ],
+  "bedrock:AnthropicAgentsOverrideModel": [
+   "Bool"
+  ],
+  "bedrock:AnthropicAgentsOverrideSkills": [
+   "Bool"
+  ],
+  "bedrock:AnthropicAgentsOverrideSystem": [
+   "Bool"
+  ],
+  "bedrock:AnthropicAgentsOverrideTools": [
+   "Bool"
+  ],
+  "bedrock:AnthropicMemoryStoreAccess": [
+   "String"
   ],
   "bedrock:BearerTokenType": [
    "String"
@@ -2765,6 +3216,9 @@
   "bedrock:ServiceTier": [
    "String"
   ],
+  "bedrock:SmartRouterArn": [
+   "ARN"
+  ],
   "bedrock:ThirdPartyKnowledgeBaseCredentialsSecretArn": [
    "ARN"
   ],
@@ -2795,6 +3249,51 @@
    ],
    "conditionKeys": [
     "aws:ResourceTag/${TagKey}"
+   ]
+  },
+  "agentcore-gateway": {
+   "arnFormats": [
+    "arn:${Partition}:bedrock-agentcore:${Region}:${Account}:gateway/${GatewayId}"
+   ]
+  },
+  "agentcore-runtime": {
+   "arnFormats": [
+    "arn:${Partition}:bedrock-agentcore:${Region}:${Account}:runtime/${RuntimeId}"
+   ]
+  },
+  "anthropic-agent": {
+   "arnFormats": [
+    "arn:${Partition}:bedrock:${Region}:${Account}:project/${ProjectId}/anthropic-agent/${AgentId}"
+   ],
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}"
+   ]
+  },
+  "anthropic-encryption-configuration": {
+   "arnFormats": [
+    "arn:${Partition}:bedrock:${Region}:${Account}:project/${ProjectId}/anthropic-encryption-configuration/default"
+   ]
+  },
+  "anthropic-memory-store": {
+   "arnFormats": [
+    "arn:${Partition}:bedrock:${Region}:${Account}:project/${ProjectId}/anthropic-memory-store/${MemoryStoreId}"
+   ],
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}"
+   ]
+  },
+  "anthropic-self-hosted": {
+   "arnFormats": [
+    "arn:${Partition}:bedrock:${Region}:${Account}:project/${ProjectId}/anthropic-self-hosted"
+   ]
+  },
+  "anthropic-session": {
+   "arnFormats": [
+    "arn:${Partition}:bedrock:${Region}:${Account}:project/${ProjectId}/anthropic-session/${SessionId}"
+   ],
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}",
+    "bedrock:AnthropicAgentsCreatorRoleArn"
    ]
   },
   "application-inference-profile": {
@@ -3064,9 +3563,22 @@
     "aws:ResourceTag/${TagKey}"
    ]
   },
+  "s3-object": {
+   "arnFormats": [
+    "arn:${Partition}:s3:::${BucketName}/${ObjectName}"
+   ]
+  },
   "session": {
    "arnFormats": [
     "arn:${Partition}:bedrock:${Region}:${Account}:session/${SessionId}"
+   ],
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}"
+   ]
+  },
+  "smart-router": {
+   "arnFormats": [
+    "arn:${Partition}:bedrock:${Region}:${Account}:smart-router/${ResourceId}"
    ],
    "conditionKeys": [
     "aws:ResourceTag/${TagKey}"

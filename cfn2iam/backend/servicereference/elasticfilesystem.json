@@ -12,7 +12,8 @@
   "clientmount": {
    "conditionKeys": [
     "elasticfilesystem:AccessPointArn",
-    "elasticfilesystem:AccessedViaMountTarget"
+    "elasticfilesystem:AccessedViaMountTarget",
+    "elasticfilesystem:AccessedViaRegionalEndpoint"
    ],
    "name": "ClientMount",
    "resources": [
@@ -22,7 +23,8 @@
   "clientrootaccess": {
    "conditionKeys": [
     "elasticfilesystem:AccessPointArn",
-    "elasticfilesystem:AccessedViaMountTarget"
+    "elasticfilesystem:AccessedViaMountTarget",
+    "elasticfilesystem:AccessedViaRegionalEndpoint"
    ],
    "flags": [
     "IsWrite"
@@ -35,7 +37,8 @@
   "clientwrite": {
    "conditionKeys": [
     "elasticfilesystem:AccessPointArn",
-    "elasticfilesystem:AccessedViaMountTarget"
+    "elasticfilesystem:AccessedViaMountTarget",
+    "elasticfilesystem:AccessedViaRegionalEndpoint"
    ],
    "flags": [
     "IsWrite"
@@ -69,6 +72,12 @@
    ],
    "name": "CreateFileSystem",
    "resources": []
+  },
+  "createmountsession": {
+   "name": "CreateMountSession",
+   "resources": [
+    "file-system"
+   ]
   },
   "createmounttarget": {
    "flags": [
@@ -371,6 +380,9 @@
    "ARN"
   ],
   "elasticfilesystem:AccessedViaMountTarget": [
+   "Bool"
+  ],
+  "elasticfilesystem:AccessedViaRegionalEndpoint": [
    "Bool"
   ],
   "elasticfilesystem:CreateAction": [

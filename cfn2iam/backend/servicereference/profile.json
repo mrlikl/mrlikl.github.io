@@ -24,6 +24,12 @@
     "calculated-attributes"
    ]
   },
+  "batchgetintentforprofile": {
+   "name": "BatchGetIntentForProfile",
+   "resources": [
+    "intents"
+   ]
+  },
   "batchgetprofile": {
    "name": "BatchGetProfile",
    "resources": [
@@ -73,6 +79,15 @@
    },
    "resources": [
     "layouts"
+   ]
+  },
+  "createdomainreplicadefinition": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CreateDomainReplicaDefinition",
+   "resources": [
+    "domains"
    ]
   },
   "createeventstream": {
@@ -285,6 +300,15 @@
     "integrations"
    ]
   },
+  "deleteintentdefinition": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DeleteIntentDefinition",
+   "resources": [
+    "intents"
+   ]
+  },
   "deleteprofile": {
    "flags": [
     "IsWrite"
@@ -427,6 +451,12 @@
     "domain-object-types"
    ]
   },
+  "getdomainreplicadefinition": {
+   "name": "GetDomainReplicaDefinition",
+   "resources": [
+    "domains"
+   ]
+  },
   "geteventstream": {
    "name": "GetEventStream",
    "resources": [
@@ -449,6 +479,12 @@
    "name": "GetIntegration",
    "resources": [
     "integrations"
+   ]
+  },
+  "getintentdefinition": {
+   "name": "GetIntentDefinition",
+   "resources": [
+    "intents"
    ]
   },
   "getmatches": {
@@ -641,6 +677,15 @@
     "domains"
    ]
   },
+  "listdomainreplicadefinitions": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListDomainReplicaDefinitions",
+   "resources": [
+    "domains"
+   ]
+  },
   "listdomains": {
    "flags": [
     "IsList"
@@ -683,6 +728,13 @@
    "resources": [
     "domains"
    ]
+  },
+  "listintenttypes": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListIntentTypes",
+   "resources": []
   },
   "listobjecttypeattributes": {
    "flags": [
@@ -813,6 +865,7 @@
     "event-streams",
     "event-triggers",
     "integrations",
+    "intents",
     "layouts",
     "object-types",
     "recommender-filters",
@@ -876,6 +929,21 @@
    },
    "resources": [
     "integrations"
+   ]
+  },
+  "putintentdefinition": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "PutIntentDefinition",
+   "resourceConditionKeys": {
+    "intents": [
+     "aws:RequestTag/${TagKey}",
+     "aws:TagKeys"
+    ]
+   },
+   "resources": [
+    "intents"
    ]
   },
   "putprofileobject": {
@@ -971,6 +1039,7 @@
     "event-streams",
     "event-triggers",
     "integrations",
+    "intents",
     "layouts",
     "object-types",
     "recommender-filters",
@@ -995,6 +1064,7 @@
     "event-streams",
     "event-triggers",
     "integrations",
+    "intents",
     "layouts",
     "object-types",
     "recommender-filters",
@@ -1028,6 +1098,15 @@
    "name": "UpdateDomainLayout",
    "resources": [
     "layouts"
+   ]
+  },
+  "updatedomainreplicadefinition": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "UpdateDomainReplicaDefinition",
+   "resources": [
+    "domains"
    ]
   },
   "updateeventtrigger": {
@@ -1113,6 +1192,14 @@
   "integrations": {
    "arnFormats": [
     "arn:${Partition}:profile:${Region}:${Account}:domains/${DomainName}/integrations/${Uri}"
+   ],
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}"
+   ]
+  },
+  "intents": {
+   "arnFormats": [
+    "arn:${Partition}:profile:${Region}:${Account}:domains/${DomainName}/intents/${IntentDomain}"
    ],
    "conditionKeys": [
     "aws:ResourceTag/${TagKey}"

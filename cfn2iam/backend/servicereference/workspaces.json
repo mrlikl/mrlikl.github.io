@@ -7,6 +7,39 @@
    "name": "AcceptAccountLinkInvitation",
    "resources": []
   },
+  "allowvendedlogdeliveryforresource": {
+   "flags": [
+    "IsPermissionManagement",
+    "IsWrite"
+   ],
+   "name": "AllowVendedLogDeliveryForResource",
+   "resources": [
+    "account",
+    "workspaceimage"
+   ]
+  },
+  "associateaccountmodels": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "AssociateAccountModels",
+   "resources": []
+  },
+  "associateagentenforcedpolicy": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "AssociateAgentEnforcedPolicy",
+   "resourceConditionKeys": {
+    "agentenforcedpolicy": [
+     "aws:ResourceTag/${TagKey}"
+    ]
+   },
+   "resources": [
+    "agentenforcedpolicy",
+    "workspaceid"
+   ]
+  },
   "associateconnectionalias": {
    "flags": [
     "IsWrite"
@@ -27,6 +60,30 @@
     "workspaceipgroup"
    ]
   },
+  "associateworkspaceagenticconnectors": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "AssociateWorkspaceAgenticConnectors",
+   "resources": [
+    "workspaceid"
+   ]
+  },
+  "associateworkspaceagenticcontexts": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "AssociateWorkspaceAgenticContexts",
+   "resourceConditionKeys": {
+    "agenticcontext": [
+     "aws:ResourceTag/${TagKey}"
+    ]
+   },
+   "resources": [
+    "agenticcontext",
+    "workspaceid"
+   ]
+  },
   "associateworkspaceapplication": {
    "conditionKeys": [
     "aws:ResourceTag/${TagKey}"
@@ -40,6 +97,30 @@
     "workspaceid"
    ]
   },
+  "associateworkspaceenforcedpolicy": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "AssociateWorkspaceEnforcedPolicy",
+   "resourceConditionKeys": {
+    "workspaceenforcedpolicy": [
+     "aws:ResourceTag/${TagKey}"
+    ]
+   },
+   "resources": [
+    "workspaceenforcedpolicy",
+    "workspaceid"
+   ]
+  },
+  "associateworkspacemodels": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "AssociateWorkspaceModels",
+   "resources": [
+    "workspaceid"
+   ]
+  },
   "authorizeiprules": {
    "flags": [
     "IsWrite"
@@ -47,6 +128,42 @@
    "name": "AuthorizeIpRules",
    "resources": [
     "workspaceipgroup"
+   ]
+  },
+  "batchgetagentenforcedpolicy": {
+   "name": "BatchGetAgentEnforcedPolicy",
+   "resources": [
+    "agentenforcedpolicy"
+   ]
+  },
+  "batchgetagenticconnector": {
+   "name": "BatchGetAgenticConnector",
+   "resources": []
+  },
+  "batchgetagenticcontextmetadata": {
+   "name": "BatchGetAgenticContextMetadata",
+   "resources": [
+    "agenticcontext"
+   ]
+  },
+  "batchgetagenticpersonaconfiguration": {
+   "name": "BatchGetAgenticPersonaConfiguration",
+   "resources": [
+    "agenticpersonaconfiguration"
+   ]
+  },
+  "batchgetagentruntime": {
+   "name": "BatchGetAgentRuntime",
+   "resources": []
+  },
+  "batchgetmodel": {
+   "name": "BatchGetModel",
+   "resources": []
+  },
+  "batchgetworkspaceenforcedpolicy": {
+   "name": "BatchGetWorkspaceEnforcedPolicy",
+   "resources": [
+    "workspaceenforcedpolicy"
    ]
   },
   "copyworkspaceimage": {
@@ -71,6 +188,59 @@
    ],
    "name": "CreateAccountLinkInvitation",
    "resources": []
+  },
+  "createagentenforcedpolicy": {
+   "conditionKeys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CreateAgentEnforcedPolicy",
+   "resources": [
+    "agentenforcedpolicy"
+   ]
+  },
+  "createagenticcontext": {
+   "conditionKeys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CreateAgenticContext",
+   "resources": [
+    "agenticcontext"
+   ]
+  },
+  "createagenticpersonaconfiguration": {
+   "conditionKeys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CreateAgenticPersonaConfiguration",
+   "resourceConditionKeys": {
+    "agentenforcedpolicy": [
+     "aws:ResourceTag/${TagKey}"
+    ],
+    "agenticcontext": [
+     "aws:ResourceTag/${TagKey}"
+    ],
+    "workspaceenforcedpolicy": [
+     "aws:ResourceTag/${TagKey}"
+    ]
+   },
+   "resources": [
+    "agentenforcedpolicy",
+    "agenticcontext",
+    "agenticpersonaconfiguration",
+    "workspaceenforcedpolicy"
+   ]
   },
   "createconnectclientaddin": {
    "flags": [
@@ -141,7 +311,19 @@
     "IsWrite"
    ],
    "name": "CreateTags",
-   "resources": []
+   "resources": [
+    "agentenforcedpolicy",
+    "agenticcontext",
+    "agenticpersonaconfiguration",
+    "connectionalias",
+    "directoryid",
+    "workspacebundle",
+    "workspaceenforcedpolicy",
+    "workspaceid",
+    "workspaceimage",
+    "workspaceipgroup",
+    "workspacespool"
+   ]
   },
   "createupdatedworkspaceimage": {
    "flags": [
@@ -178,6 +360,19 @@
     "workspaceimage"
    ]
   },
+  "createworkspaceenforcedpolicy": {
+   "conditionKeys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CreateWorkspaceEnforcedPolicy",
+   "resources": [
+    "workspaceenforcedpolicy"
+   ]
+  },
   "createworkspaceimage": {
    "flags": [
     "IsWrite"
@@ -203,6 +398,9 @@
    ],
    "name": "CreateWorkspaces",
    "resourceConditionKeys": {
+    "agenticpersonaconfiguration": [
+     "aws:ResourceTag/${TagKey}"
+    ],
     "directoryid": [
      "aws:ResourceTag/${TagKey}"
     ],
@@ -215,6 +413,7 @@
     ]
    },
    "resources": [
+    "agenticpersonaconfiguration",
     "directoryid",
     "workspacebundle",
     "workspaceid"
@@ -249,6 +448,33 @@
    ],
    "name": "DeleteAccountLinkInvitation",
    "resources": []
+  },
+  "deleteagentenforcedpolicy": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DeleteAgentEnforcedPolicy",
+   "resources": [
+    "agentenforcedpolicy"
+   ]
+  },
+  "deleteagenticcontext": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DeleteAgenticContext",
+   "resources": [
+    "agenticcontext"
+   ]
+  },
+  "deleteagenticpersonaconfiguration": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DeleteAgenticPersonaConfiguration",
+   "resources": [
+    "agenticpersonaconfiguration"
+   ]
   },
   "deleteclientbranding": {
    "flags": [
@@ -305,7 +531,19 @@
     "IsWrite"
    ],
    "name": "DeleteTags",
-   "resources": []
+   "resources": [
+    "agentenforcedpolicy",
+    "agenticcontext",
+    "agenticpersonaconfiguration",
+    "connectionalias",
+    "directoryid",
+    "workspacebundle",
+    "workspaceenforcedpolicy",
+    "workspaceid",
+    "workspaceimage",
+    "workspaceipgroup",
+    "workspacespool"
+   ]
   },
   "deleteworkspacebundle": {
    "flags": [
@@ -314,6 +552,15 @@
    "name": "DeleteWorkspaceBundle",
    "resources": [
     "workspacebundle"
+   ]
+  },
+  "deleteworkspaceenforcedpolicy": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DeleteWorkspaceEnforcedPolicy",
+   "resources": [
+    "workspaceenforcedpolicy"
    ]
   },
   "deleteworkspaceimage": {
@@ -447,7 +694,19 @@
   },
   "describetags": {
    "name": "DescribeTags",
-   "resources": []
+   "resources": [
+    "agentenforcedpolicy",
+    "agenticcontext",
+    "agenticpersonaconfiguration",
+    "connectionalias",
+    "directoryid",
+    "workspacebundle",
+    "workspaceenforcedpolicy",
+    "workspaceid",
+    "workspaceimage",
+    "workspaceipgroup",
+    "workspacespool"
+   ]
   },
   "describeworkspaceassociations": {
    "conditionKeys": [
@@ -530,6 +789,13 @@
     "directoryid"
    ]
   },
+  "disassociateaccountmodels": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DisassociateAccountModels",
+   "resources": []
+  },
   "disassociateconnectionalias": {
    "flags": [
     "IsWrite"
@@ -549,6 +815,30 @@
     "workspaceipgroup"
    ]
   },
+  "disassociateworkspaceagenticconnectors": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DisassociateWorkspaceAgenticConnectors",
+   "resources": [
+    "workspaceid"
+   ]
+  },
+  "disassociateworkspaceagenticcontexts": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DisassociateWorkspaceAgenticContexts",
+   "resourceConditionKeys": {
+    "agenticcontext": [
+     "aws:ResourceTag/${TagKey}"
+    ]
+   },
+   "resources": [
+    "agenticcontext",
+    "workspaceid"
+   ]
+  },
   "disassociateworkspaceapplication": {
    "conditionKeys": [
     "aws:ResourceTag/${TagKey}"
@@ -562,9 +852,34 @@
     "workspaceid"
    ]
   },
+  "disassociateworkspacemodels": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DisassociateWorkspaceModels",
+   "resources": [
+    "workspaceid"
+   ]
+  },
   "getaccountlink": {
    "name": "GetAccountLink",
    "resources": []
+  },
+  "getagenticaccountsetup": {
+   "name": "GetAgenticAccountSetup",
+   "resources": []
+  },
+  "getagenticcontext": {
+   "name": "GetAgenticContext",
+   "resources": [
+    "agenticcontext"
+   ]
+  },
+  "getagenticworkspaceconfiguration": {
+   "name": "GetAgenticWorkspaceConfiguration",
+   "resources": [
+    "workspaceid"
+   ]
   },
   "gettroubleshootingrecommendation": {
    "name": "GetTroubleshootingRecommendation",
@@ -627,6 +942,41 @@
    "name": "ListAccountLinks",
    "resources": []
   },
+  "listaccountmodels": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListAccountModels",
+   "resources": []
+  },
+  "listagentenforcedpolicies": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListAgentEnforcedPolicies",
+   "resources": []
+  },
+  "listagenticconnectors": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListAgenticConnectors",
+   "resources": []
+  },
+  "listagenticcontexts": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListAgenticContexts",
+   "resources": []
+  },
+  "listagenticpersonaconfigurations": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListAgenticPersonaConfigurations",
+   "resources": []
+  },
   "listavailablemanagementcidrranges": {
    "flags": [
     "IsList"
@@ -634,11 +984,25 @@
    "name": "ListAvailableManagementCidrRanges",
    "resources": []
   },
+  "listsupportedmodels": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListSupportedModels",
+   "resources": []
+  },
   "listtroubleshootingrecommendations": {
    "name": "ListTroubleshootingRecommendations",
    "resources": [
     "workspaceid"
    ]
+  },
+  "listworkspaceenforcedpolicies": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListWorkspaceEnforcedPolicies",
+   "resources": []
   },
   "listworkspaceproactiverecommendationresources": {
    "name": "ListWorkspaceProactiveRecommendationResources",
@@ -819,6 +1183,13 @@
     "workspaceipgroup"
    ]
   },
+  "startagenticaccountsetup": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "StartAgenticAccountSetup",
+   "resources": []
+  },
   "startworkspaces": {
    "flags": [
     "IsWrite"
@@ -890,6 +1261,13 @@
     "IsWrite"
    ],
    "name": "TerminateWorkspacesPoolSession",
+   "resources": []
+  },
+  "updateagenticconnectoractivationstatus": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "UpdateAgenticConnectorActivationStatus",
    "resources": []
   },
   "updateconnectclientaddin": {
@@ -981,6 +1359,35 @@
   ]
  },
  "resources": {
+  "account": {
+   "arnFormats": [
+    "arn:${Partition}:workspaces:${Region}:${Account}:account/${AccountId}"
+   ]
+  },
+  "agentenforcedpolicy": {
+   "arnFormats": [
+    "arn:${Partition}:workspaces:${Region}:${Account}:agent-enforced-policy/${AgentEnforcedPolicyId}"
+   ],
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}"
+   ]
+  },
+  "agenticcontext": {
+   "arnFormats": [
+    "arn:${Partition}:workspaces:${Region}:${Account}:agenticcontext/${AgenticContextId}"
+   ],
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}"
+   ]
+  },
+  "agenticpersonaconfiguration": {
+   "arnFormats": [
+    "arn:${Partition}:workspaces:${Region}:${Account}:agenticpersonaconfiguration/${AgenticPersonaConfigurationId}"
+   ],
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}"
+   ]
+  },
   "certificateid": {
    "arnFormats": [
     "arn:${Partition}:workspaces:${Region}:${Account}:workspacecertificate/${CertificateId}"
@@ -1016,6 +1423,14 @@
   "workspacebundle": {
    "arnFormats": [
     "arn:${Partition}:workspaces:${Region}:${Account}:workspacebundle/${BundleId}"
+   ],
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}"
+   ]
+  },
+  "workspaceenforcedpolicy": {
+   "arnFormats": [
+    "arn:${Partition}:workspaces:${Region}:${Account}:workspace-enforced-policy/${WorkspaceEnforcedPolicyId}"
    ],
    "conditionKeys": [
     "aws:ResourceTag/${TagKey}"

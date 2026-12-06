@@ -31,6 +31,37 @@
    "name": "CreateFeed",
    "resources": []
   },
+  "createfunction": {
+   "conditionKeys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CreateFunction",
+   "resources": []
+  },
+  "createquestionset": {
+   "conditionKeys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CreateQuestionSet",
+   "resources": []
+  },
+  "createquestionsetversion": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CreateQuestionSetVersion",
+   "resources": [
+    "question-set"
+   ]
+  },
   "createscheduleaction": {
    "flags": [
     "IsWrite"
@@ -65,6 +96,33 @@
    "name": "DeleteFeedPolicy",
    "resources": [
     "feed"
+   ]
+  },
+  "deletefunction": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DeleteFunction",
+   "resources": [
+    "function"
+   ]
+  },
+  "deletequestionset": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DeleteQuestionSet",
+   "resources": [
+    "question-set"
+   ]
+  },
+  "deletequestionsetversion": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DeleteQuestionSetVersion",
+   "resources": [
+    "question-set"
    ]
   },
   "deletescheduleaction": {
@@ -109,10 +167,22 @@
     "feed"
    ]
   },
+  "getfunction": {
+   "name": "GetFunction",
+   "resources": [
+    "function"
+   ]
+  },
   "getmetadata": {
    "name": "GetMetadata",
    "resources": [
     "feed"
+   ]
+  },
+  "getquestionset": {
+   "name": "GetQuestionSet",
+   "resources": [
+    "question-set"
    ]
   },
   "listdictionaries": {
@@ -128,6 +198,26 @@
    ],
    "name": "ListFeeds",
    "resources": []
+  },
+  "listfunctions": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListFunctions",
+   "resources": []
+  },
+  "listquestionsets": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListQuestionSets",
+   "resources": []
+  },
+  "listquestionsetversions": {
+   "name": "ListQuestionSetVersions",
+   "resources": [
+    "question-set"
+   ]
   },
   "listscheduleactions": {
    "name": "ListScheduleActions",
@@ -169,7 +259,9 @@
    "name": "TagResource",
    "resources": [
     "dictionary",
-    "feed"
+    "feed",
+    "function",
+    "question-set"
    ]
   },
   "untagresource": {
@@ -183,7 +275,9 @@
    "name": "UntagResource",
    "resources": [
     "dictionary",
-    "feed"
+    "feed",
+    "function",
+    "question-set"
    ]
   },
   "updatedictionary": {
@@ -202,6 +296,24 @@
    "name": "UpdateFeed",
    "resources": [
     "feed"
+   ]
+  },
+  "updatefunction": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "UpdateFunction",
+   "resources": [
+    "function"
+   ]
+  },
+  "updatequestionset": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "UpdateQuestionSet",
+   "resources": [
+    "question-set"
    ]
   }
  },
@@ -228,6 +340,22 @@
   "feed": {
    "arnFormats": [
     "arn:${Partition}:elemental-inference:${Region}:${Account}:feed/${Id}"
+   ],
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}"
+   ]
+  },
+  "function": {
+   "arnFormats": [
+    "arn:${Partition}:elemental-inference:${Region}:${Account}:function/${Id}"
+   ],
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}"
+   ]
+  },
+  "question-set": {
+   "arnFormats": [
+    "arn:${Partition}:elemental-inference:${Region}:${Account}:question-set/${Id}"
    ],
    "conditionKeys": [
     "aws:ResourceTag/${TagKey}"

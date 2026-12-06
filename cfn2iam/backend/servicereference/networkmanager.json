@@ -57,6 +57,19 @@
     "link"
    ]
   },
+  "associatenetworkscopeprincipal": {
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}",
+    "networkmanager:ManagedBy"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "AssociateNetworkScopePrincipal",
+   "resources": [
+    "network-scope"
+   ]
+  },
   "associatetransitgatewayconnectpeer": {
    "conditionKeys": [
     "networkmanager:tgwConnectPeerArn"
@@ -199,6 +212,17 @@
     "site"
    ]
   },
+  "createnetworkscope": {
+   "conditionKeys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CreateNetworkScope",
+   "resources": []
+  },
   "createsite": {
    "conditionKeys": [
     "aws:RequestTag/${TagKey}",
@@ -224,6 +248,45 @@
    "name": "CreateSiteToSiteVpnAttachment",
    "resources": [
     "core-network"
+   ]
+  },
+  "createsseconnect": {
+   "conditionKeys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CreateSseConnect",
+   "resources": []
+  },
+  "createsseconnectattachment": {
+   "conditionKeys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CreateSseConnectAttachment",
+   "resources": [
+    "core-network",
+    "sse-connect"
+   ]
+  },
+  "createsseconnecttransitgatewayattachment": {
+   "conditionKeys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys",
+    "networkmanager:tgwArn"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CreateSseConnectTransitGatewayAttachment",
+   "resources": [
+    "sse-connect"
    ]
   },
   "createtransitgatewaypeering": {
@@ -365,6 +428,19 @@
     "link"
    ]
   },
+  "deletenetworkscope": {
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}",
+    "networkmanager:ManagedBy"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DeleteNetworkScope",
+   "resources": [
+    "network-scope"
+   ]
+  },
   "deletepeering": {
    "flags": [
     "IsWrite"
@@ -392,6 +468,24 @@
    "resources": [
     "global-network",
     "site"
+   ]
+  },
+  "deletesseconnect": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DeleteSseConnect",
+   "resources": [
+    "sse-connect"
+   ]
+  },
+  "deletesseconnecttransitgatewayattachment": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DeleteSseConnectTransitGatewayAttachment",
+   "resources": [
+    "sse-connect-tgw-attachment"
    ]
   },
   "deregistertransitgateway": {
@@ -458,6 +552,19 @@
     "device",
     "global-network",
     "link"
+   ]
+  },
+  "disassociatenetworkscopeprincipal": {
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}",
+    "networkmanager:ManagedBy"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DisassociateNetworkScopePrincipal",
+   "resources": [
+    "network-scope"
    ]
   },
   "disassociatetransitgatewayconnectpeer": {
@@ -631,6 +738,16 @@
     "global-network"
    ]
   },
+  "getnetworkscope": {
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}",
+    "networkmanager:ManagedBy"
+   ],
+   "name": "GetNetworkScope",
+   "resources": [
+    "network-scope"
+   ]
+  },
   "getnetworktelemetry": {
    "name": "GetNetworkTelemetry",
    "resources": [
@@ -663,6 +780,30 @@
    "name": "GetSiteToSiteVpnAttachment",
    "resources": [
     "attachment"
+   ]
+  },
+  "getsseconnect": {
+   "name": "GetSseConnect",
+   "resources": [
+    "sse-connect"
+   ]
+  },
+  "getsseconnectattachment": {
+   "name": "GetSseConnectAttachment",
+   "resources": [
+    "attachment"
+   ]
+  },
+  "getsseconnectroutes": {
+   "name": "GetSseConnectRoutes",
+   "resources": [
+    "sse-connect"
+   ]
+  },
+  "getsseconnecttransitgatewayattachment": {
+   "name": "GetSseConnectTransitGatewayAttachment",
+   "resources": [
+    "sse-connect-tgw-attachment"
    ]
   },
   "gettransitgatewayconnectpeerassociations": {
@@ -776,6 +917,13 @@
     "context-store"
    ]
   },
+  "listcorenetworkdryrunroutes": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListCoreNetworkDryRunRoutes",
+   "resources": []
+  },
   "listcorenetworkpolicyversions": {
    "flags": [
     "IsList"
@@ -810,6 +958,37 @@
    "name": "ListCoreNetworks",
    "resources": []
   },
+  "listfindings": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListFindings",
+   "resources": [
+    "network-scope"
+   ]
+  },
+  "listnetworkscopeprincipals": {
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}",
+    "networkmanager:ManagedBy"
+   ],
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListNetworkScopePrincipals",
+   "resources": [
+    "network-scope"
+   ]
+  },
+  "listnetworkscopes": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListNetworkScopes",
+   "resources": [
+    "network-scope"
+   ]
+  },
   "listorganizationserviceaccessstatus": {
    "flags": [
     "IsList"
@@ -822,6 +1001,27 @@
     "IsList"
    ],
    "name": "ListPeerings",
+   "resources": []
+  },
+  "listsseconnects": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListSseConnects",
+   "resources": []
+  },
+  "listsseconnecttransitgatewayattachments": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListSseConnectTransitGatewayAttachments",
+   "resources": []
+  },
+  "listsseregions": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListSSERegions",
    "resources": []
   },
   "listtagsforresource": {
@@ -872,6 +1072,12 @@
     "core-network"
    ]
   },
+  "querytopology": {
+   "name": "QueryTopology",
+   "resources": [
+    "network-scope"
+   ]
+  },
   "registertransitgateway": {
    "conditionKeys": [
     "networkmanager:tgwArn"
@@ -908,6 +1114,15 @@
     "IsWrite"
    ],
    "name": "RestoreCoreNetworkPolicyVersion",
+   "resources": [
+    "core-network"
+   ]
+  },
+  "startcorenetworkpolicydryrun": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "StartCoreNetworkPolicyDryRun",
    "resources": [
     "core-network"
    ]
@@ -951,7 +1166,9 @@
     "link",
     "network-scope",
     "peering",
-    "site"
+    "site",
+    "sse-connect",
+    "sse-connect-tgw-attachment"
    ]
   },
   "untagresource": {
@@ -974,7 +1191,9 @@
     "link",
     "network-scope",
     "peering",
-    "site"
+    "site",
+    "sse-connect",
+    "sse-connect-tgw-attachment"
    ]
   },
   "updateattachmentnatconfiguration": {
@@ -1069,6 +1288,19 @@
     "global-network"
    ]
   },
+  "updatenetworkscope": {
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}",
+    "networkmanager:ManagedBy"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "UpdateNetworkScope",
+   "resources": [
+    "network-scope"
+   ]
+  },
   "updatesite": {
    "flags": [
     "IsWrite"
@@ -1077,6 +1309,15 @@
    "resources": [
     "global-network",
     "site"
+   ]
+  },
+  "updatesseconnect": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "UpdateSseConnect",
+   "resources": [
+    "sse-connect"
    ]
   },
   "updatevpcattachment": {
@@ -1220,6 +1461,22 @@
   "site": {
    "arnFormats": [
     "arn:${Partition}:networkmanager::${Account}:site/${GlobalNetworkId}/${ResourceId}"
+   ],
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}"
+   ]
+  },
+  "sse-connect": {
+   "arnFormats": [
+    "arn:${Partition}:networkmanager::${Account}:sse-connect/${ResourceId}"
+   ],
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}"
+   ]
+  },
+  "sse-connect-tgw-attachment": {
+   "arnFormats": [
+    "arn:${Partition}:networkmanager::${Account}:sse-connect-tgw-attachment/${ResourceId}"
    ],
    "conditionKeys": [
     "aws:ResourceTag/${TagKey}"

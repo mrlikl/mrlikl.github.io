@@ -2,7 +2,9 @@
  "actions": {
   "clientmount": {
    "conditionKeys": [
-    "s3files:AccessPointArn"
+    "s3files:AccessPointArn",
+    "s3files:AccessedViaMountTarget",
+    "s3files:AccessedViaRegionalEndpoint"
    ],
    "name": "ClientMount",
    "resources": [
@@ -11,7 +13,9 @@
   },
   "clientrootaccess": {
    "conditionKeys": [
-    "s3files:AccessPointArn"
+    "s3files:AccessPointArn",
+    "s3files:AccessedViaMountTarget",
+    "s3files:AccessedViaRegionalEndpoint"
    ],
    "flags": [
     "IsWrite"
@@ -23,7 +27,9 @@
   },
   "clientwrite": {
    "conditionKeys": [
-    "s3files:AccessPointArn"
+    "s3files:AccessPointArn",
+    "s3files:AccessedViaMountTarget",
+    "s3files:AccessedViaRegionalEndpoint"
    ],
    "flags": [
     "IsWrite"
@@ -56,6 +62,12 @@
    ],
    "name": "CreateFileSystem",
    "resources": []
+  },
+  "createmountsession": {
+   "name": "CreateMountSession",
+   "resources": [
+    "file-system"
+   ]
   },
   "createmounttarget": {
    "flags": [
@@ -238,6 +250,12 @@
   ],
   "s3files:AccessPointArn": [
    "ARN"
+  ],
+  "s3files:AccessedViaMountTarget": [
+   "Bool"
+  ],
+  "s3files:AccessedViaRegionalEndpoint": [
+   "Bool"
   ],
   "s3files:CreateAction": [
    "String"

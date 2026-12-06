@@ -1,0 +1,35 @@
+{
+ "actions": {
+  "analyzepolicies": {
+   "name": "AnalyzePolicies",
+   "resources": []
+  },
+  "checkaction": {
+   "name": "CheckAction",
+   "resources": []
+  },
+  "simulatepolicies": {
+   "conditionKeys": [
+    "greenlight:SimulationEventSourceBucket",
+    "greenlight:SimulationResultsBucket"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "SimulatePolicies",
+   "resources": []
+  }
+ },
+ "conditionKeys": {
+  "greenlight:SimulationEventSourceBucket": [
+   "String"
+  ],
+  "greenlight:SimulationResultsBucket": [
+   "String"
+  ]
+ },
+ "resources": {},
+ "service": "greenlight",
+ "serviceName": "Greenlight",
+ "version": "v1.5"
+}

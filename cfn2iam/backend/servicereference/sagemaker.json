@@ -19,6 +19,15 @@
     "experiment-trial-component"
    ]
   },
+  "addcandidate": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "AddCandidate",
+   "resources": [
+    "leaderboard"
+   ]
+  },
   "addinferencegateway": {
    "flags": [
     "IsWrite"
@@ -87,12 +96,14 @@
     "inference-router",
     "job",
     "labeling-job",
+    "leaderboard",
     "mlflow-app",
     "mlflow-tracking-server",
     "model",
     "model-bias-job-definition",
     "model-card",
     "model-explainability-job-definition",
+    "model-monitor-config",
     "model-package",
     "model-package-group",
     "model-quality-job-definition",
@@ -511,6 +522,18 @@
     "context"
    ]
   },
+  "createconversation": {
+   "conditionKeys": [
+    "sagemaker:AgentType"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CreateConversation",
+   "resources": [
+    "user-profile"
+   ]
+  },
   "createdataqualityjobdefinition": {
    "conditionKeys": [
     "aws:RequestTag/${TagKey}",
@@ -884,6 +907,19 @@
     "labeling-job"
    ]
   },
+  "createleaderboard": {
+   "conditionKeys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CreateLeaderboard",
+   "resources": [
+    "leaderboard"
+   ]
+  },
   "createlineagegrouppolicy": {
    "flags": [
     "IsWrite"
@@ -1002,6 +1038,19 @@
    "name": "CreateModelExplainabilityJobDefinition",
    "resources": [
     "model-explainability-job-definition"
+   ]
+  },
+  "createmodelmonitorconfig": {
+   "conditionKeys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CreateModelMonitorConfig",
+   "resources": [
+    "model-monitor-config"
    ]
   },
   "createmodelpackage": {
@@ -1534,6 +1583,15 @@
     "experiment-trial-component"
    ]
   },
+  "deletecandidate": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DeleteCandidate",
+   "resources": [
+    "leaderboard"
+   ]
+  },
   "deletecluster": {
    "flags": [
     "IsWrite"
@@ -1596,6 +1654,18 @@
    "name": "DeleteContext",
    "resources": [
     "context"
+   ]
+  },
+  "deleteconversation": {
+   "conditionKeys": [
+    "sagemaker:AgentType"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DeleteConversation",
+   "resources": [
+    "user-profile"
    ]
   },
   "deletedataqualityjobdefinition": {
@@ -1817,6 +1887,15 @@
     "job"
    ]
   },
+  "deleteleaderboard": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DeleteLeaderboard",
+   "resources": [
+    "leaderboard"
+   ]
+  },
   "deletelineagegrouppolicy": {
    "flags": [
     "IsWrite"
@@ -1882,6 +1961,15 @@
    "name": "DeleteModelExplainabilityJobDefinition",
    "resources": [
     "model-explainability-job-definition"
+   ]
+  },
+  "deletemodelmonitorconfig": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DeleteModelMonitorConfig",
+   "resources": [
+    "model-monitor-config"
    ]
   },
   "deletemodelpackage": {
@@ -2095,12 +2183,14 @@
     "inference-router",
     "job",
     "labeling-job",
+    "leaderboard",
     "mlflow-app",
     "mlflow-tracking-server",
     "model",
     "model-bias-job-definition",
     "model-card",
     "model-explainability-job-definition",
+    "model-monitor-config",
     "model-package",
     "model-package-group",
     "model-quality-job-definition",
@@ -2795,10 +2885,34 @@
    "name": "ExtendTrainingPlan",
    "resources": []
   },
+  "getagentsession": {
+   "conditionKeys": [
+    "sagemaker:AgentType"
+   ],
+   "name": "GetAgentSession",
+   "resources": [
+    "user-profile"
+   ]
+  },
+  "getcandidate": {
+   "name": "GetCandidate",
+   "resources": [
+    "leaderboard"
+   ]
+  },
   "getcapacityreservationusage": {
    "name": "GetCapacityReservationUsage",
    "resources": [
     "sm-capacity-reservation"
+   ]
+  },
+  "getconversation": {
+   "conditionKeys": [
+    "sagemaker:AgentType"
+   ],
+   "name": "GetConversation",
+   "resources": [
+    "user-profile"
    ]
   },
   "getdeployments": {
@@ -2825,9 +2939,27 @@
     "endpoint"
    ]
   },
+  "getleaderboard": {
+   "name": "GetLeaderboard",
+   "resources": [
+    "leaderboard"
+   ]
+  },
   "getlineagegrouppolicy": {
    "name": "GetLineageGroupPolicy",
    "resources": []
+  },
+  "getmodelmonitorconfig": {
+   "name": "GetModelMonitorConfig",
+   "resources": [
+    "model-monitor-config"
+   ]
+  },
+  "getmodelmonitorexecution": {
+   "name": "GetModelMonitorExecution",
+   "resources": [
+    "model-monitor-config"
+   ]
   },
   "getmodelpackagegrouppolicy": {
    "name": "GetModelPackageGroupPolicy",
@@ -2892,6 +3024,18 @@
    "resources": [
     "hub",
     "hub-content"
+   ]
+  },
+  "invokeagent": {
+   "conditionKeys": [
+    "sagemaker:AgentType"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "InvokeAgent",
+   "resources": [
+    "user-profile"
    ]
   },
   "invokeendpoint": {
@@ -3031,6 +3175,15 @@
    "name": "ListAutoMLJobs",
    "resources": []
   },
+  "listcandidates": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListCandidates",
+   "resources": [
+    "leaderboard"
+   ]
+  },
   "listcandidatesforautomljob": {
    "flags": [
     "IsList"
@@ -3119,6 +3272,13 @@
     "IsList"
    ],
    "name": "ListContexts",
+   "resources": []
+  },
+  "listconversations": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListConversations",
    "resources": []
   },
   "listdataqualityjobdefinitions": {
@@ -3342,6 +3502,13 @@
     "workteam"
    ]
   },
+  "listleaderboards": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListLeaderboards",
+   "resources": []
+  },
   "listlineagegroups": {
    "flags": [
     "IsList"
@@ -3408,6 +3575,22 @@
    ],
    "name": "ListModelMetadata",
    "resources": []
+  },
+  "listmodelmonitorconfigs": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListModelMonitorConfigs",
+   "resources": []
+  },
+  "listmodelmonitorexecutions": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListModelMonitorExecutions",
+   "resources": [
+    "model-monitor-config"
+   ]
   },
   "listmodelpackagegroups": {
    "flags": [
@@ -3677,12 +3860,14 @@
     "inference-router",
     "job",
     "labeling-job",
+    "leaderboard",
     "mlflow-app",
     "mlflow-tracking-server",
     "model",
     "model-bias-job-definition",
     "model-card",
     "model-explainability-job-definition",
+    "model-monitor-config",
     "model-package",
     "model-package-group",
     "model-quality-job-definition",
@@ -3786,6 +3971,24 @@
    ],
    "name": "ListWorkteams",
    "resources": []
+  },
+  "moveclusternodesfrom": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "MoveClusterNodesFrom",
+   "resources": [
+    "cluster"
+   ]
+  },
+  "moveclusternodesto": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "MoveClusterNodesTo",
+   "resources": [
+    "cluster"
+   ]
   },
   "putendpointpolicy": {
    "flags": [
@@ -3961,6 +4164,30 @@
    "name": "SendSharedModelEvent",
    "resources": [
     "shared-model-event"
+   ]
+  },
+  "sendturnaction": {
+   "conditionKeys": [
+    "sagemaker:AgentType"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "SendTurnAction",
+   "resources": [
+    "user-profile"
+   ]
+  },
+  "startagentsession": {
+   "conditionKeys": [
+    "sagemaker:AgentType"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "StartAgentSession",
+   "resources": [
+    "user-profile"
    ]
   },
   "startclusterhealthcheck": {
@@ -4272,6 +4499,18 @@
     "action"
    ]
   },
+  "updateagentsession": {
+   "conditionKeys": [
+    "sagemaker:AgentType"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "UpdateAgentSession",
+   "resources": [
+    "user-profile"
+   ]
+  },
   "updateappimageconfig": {
    "flags": [
     "IsWrite"
@@ -4368,6 +4607,18 @@
    "name": "UpdateContext",
    "resources": [
     "context"
+   ]
+  },
+  "updateconversation": {
+   "conditionKeys": [
+    "sagemaker:AgentType"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "UpdateConversation",
+   "resources": [
+    "user-profile"
    ]
   },
   "updatedevicefleet": {
@@ -4576,6 +4827,15 @@
    "name": "UpdateModelCard",
    "resources": [
     "model-card"
+   ]
+  },
+  "updatemodelmonitorconfig": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "UpdateModelMonitorConfig",
+   "resources": [
+    "model-monitor-config"
    ]
   },
   "updatemodelpackage": {
@@ -4827,6 +5087,9 @@
   ],
   "sagemaker:AcceleratorTypes": [
    "ArrayOfString"
+  ],
+  "sagemaker:AgentType": [
+   "String"
   ],
   "sagemaker:AppNetworkAccessType": [
    "String"
@@ -5411,6 +5674,15 @@
     "sagemaker:ResourceTag/${TagKey}"
    ]
   },
+  "leaderboard": {
+   "arnFormats": [
+    "arn:${Partition}:sagemaker:${Region}:${Account}:leaderboard/${LeaderboardName}"
+   ],
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}",
+    "sagemaker:ResourceTag/${TagKey}"
+   ]
+  },
   "lineage-group": {
    "arnFormats": [
     "arn:${Partition}:sagemaker:${Region}:${Account}:lineage-group/${LineageGroupName}"
@@ -5473,6 +5745,15 @@
   "model-explainability-job-definition": {
    "arnFormats": [
     "arn:${Partition}:sagemaker:${Region}:${Account}:model-explainability-job-definition/${ModelExplainabilityJobDefinitionName}"
+   ],
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}",
+    "sagemaker:ResourceTag/${TagKey}"
+   ]
+  },
+  "model-monitor-config": {
+   "arnFormats": [
+    "arn:${Partition}:sagemaker:${Region}:${Account}:model-monitor-config/${ModelMonitorConfigName}"
    ],
    "conditionKeys": [
     "aws:ResourceTag/${TagKey}",
