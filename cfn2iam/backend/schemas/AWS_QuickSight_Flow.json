@@ -3,7 +3,9 @@
     "create": {
       "permissions": [
         "quicksight:CreateFlow",
-        "quicksight:DescribeFlow"
+        "quicksight:DescribeFlow",
+        "quicksight:TagResource",
+        "quicksight:ListTagsForResource"
       ]
     },
     "delete": {
@@ -20,14 +22,18 @@
     "read": {
       "permissions": [
         "quicksight:DescribeFlow",
-        "quicksight:GetFlowPermissions"
+        "quicksight:GetFlowPermissions",
+        "quicksight:ListTagsForResource"
       ]
     },
     "update": {
       "permissions": [
         "quicksight:UpdateFlow",
         "quicksight:UpdateFlowPermissions",
-        "quicksight:DescribeFlow"
+        "quicksight:DescribeFlow",
+        "quicksight:TagResource",
+        "quicksight:UntagResource",
+        "quicksight:ListTagsForResource"
       ]
     }
   },

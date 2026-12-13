@@ -1,0 +1,42 @@
+{
+  "handlers": {
+    "create": {
+      "permissions": [
+        "backup-external:CreateAppliance",
+        "backup-external:GetAppliance",
+        "backup-external:ListTags",
+        "backup-external:TagResource",
+        "iam:PassRole"
+      ]
+    },
+    "delete": {
+      "permissions": [
+        "backup-external:GetAppliance",
+        "backup-external:DeleteAppliance",
+        "backup-external:ListTags"
+      ]
+    },
+    "list": {
+      "permissions": [
+        "backup-external:ListAppliances"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "backup-external:GetAppliance",
+        "backup-external:ListTags"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "backup-external:GetAppliance",
+        "backup-external:UpdateAppliance",
+        "backup-external:ListTags",
+        "backup-external:TagResource",
+        "backup-external:UntagResource",
+        "iam:PassRole"
+      ]
+    }
+  },
+  "typeName": "AWS::BackupExternal::Appliance"
+}

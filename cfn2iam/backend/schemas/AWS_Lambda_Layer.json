@@ -1,0 +1,39 @@
+{
+  "handlers": {
+    "create": {
+      "permissions": [
+        "lambda:CreateLayer",
+        "lambda:GetLayer",
+        "lambda:TagResource",
+        "lambda:ListTags"
+      ]
+    },
+    "delete": {
+      "permissions": [
+        "lambda:DeleteLayer",
+        "lambda:GetLayer",
+        "cloudformation:DescribeStacks"
+      ]
+    },
+    "list": {
+      "permissions": [
+        "lambda:ListLayers"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "lambda:GetLayer",
+        "lambda:ListTags"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "lambda:UpdateLayer",
+        "lambda:GetLayer",
+        "lambda:TagResource",
+        "lambda:UntagResource"
+      ]
+    }
+  },
+  "typeName": "AWS::Lambda::Layer"
+}

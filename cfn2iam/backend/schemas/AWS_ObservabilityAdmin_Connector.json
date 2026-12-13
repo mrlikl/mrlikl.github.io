@@ -1,0 +1,48 @@
+{
+  "handlers": {
+    "create": {
+      "permissions": [
+        "observabilityadmin:CreateConnector",
+        "observabilityadmin:GetConnector",
+        "observabilityadmin:DeleteConnector",
+        "observabilityadmin:PutConnectorTelemetryManifest",
+        "observabilityadmin:GetConnectorTelemetryManifest",
+        "observabilityadmin:TagResource",
+        "observabilityadmin:ListTagsForResource",
+        "iam:PassRole"
+      ]
+    },
+    "delete": {
+      "permissions": [
+        "observabilityadmin:DeleteConnector",
+        "observabilityadmin:GetConnector",
+        "observabilityadmin:ListConnectors"
+      ]
+    },
+    "list": {
+      "permissions": [
+        "observabilityadmin:ListConnectors"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "observabilityadmin:GetConnector",
+        "observabilityadmin:GetConnectorTelemetryManifest",
+        "observabilityadmin:ListTagsForResource",
+        "observabilityadmin:ListConnectors"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "observabilityadmin:GetConnector",
+        "observabilityadmin:PutConnectorTelemetryManifest",
+        "observabilityadmin:GetConnectorTelemetryManifest",
+        "observabilityadmin:TagResource",
+        "observabilityadmin:UntagResource",
+        "observabilityadmin:ListTagsForResource",
+        "observabilityadmin:ListConnectors"
+      ]
+    }
+  },
+  "typeName": "AWS::ObservabilityAdmin::Connector"
+}

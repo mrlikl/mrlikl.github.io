@@ -1,0 +1,40 @@
+{
+  "handlers": {
+    "create": {
+      "permissions": [
+        "backup-external:CreateResourceProvider",
+        "backup-external:GetResourceProvider",
+        "backup-external:ListTags",
+        "backup-external:TagResource"
+      ]
+    },
+    "delete": {
+      "permissions": [
+        "backup-external:GetResourceProvider",
+        "backup-external:DeleteResourceProvider",
+        "backup-external:ListTags"
+      ]
+    },
+    "list": {
+      "permissions": [
+        "backup-external:ListResourceProviders"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "backup-external:GetResourceProvider",
+        "backup-external:ListTags"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "backup-external:GetResourceProvider",
+        "backup-external:UpdateResourceProvider",
+        "backup-external:ListTags",
+        "backup-external:TagResource",
+        "backup-external:UntagResource"
+      ]
+    }
+  },
+  "typeName": "AWS::BackupExternal::ResourceProvider"
+}

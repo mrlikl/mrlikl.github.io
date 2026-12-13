@@ -1,0 +1,61 @@
+{
+  "handlers": {
+    "create": {
+      "permissions": [
+        "connect-campaigns:PutConnectInstanceIntegration",
+        "connect-campaigns:ListConnectInstanceIntegrations",
+        "lambda:AddPermission",
+        "profile:GetDomain",
+        "profile:GetProfileObjectType",
+        "profile:GetProfileObjectTypeTemplate",
+        "wisdom:GetKnowledgeBase",
+        "wisdom:TagResource",
+        "iam:PutRolePolicy"
+      ],
+      "timeoutInMinutes": 15
+    },
+    "delete": {
+      "permissions": [
+        "connect-campaigns:DeleteConnectInstanceIntegration",
+        "connect-campaigns:ListConnectInstanceIntegrations",
+        "lambda:RemovePermission",
+        "wisdom:UntagResource",
+        "iam:DeleteRolePolicy"
+      ],
+      "timeoutInMinutes": 15
+    },
+    "list": {
+      "handlerSchema": {
+        "properties": {
+          "ConnectInstanceId": {
+            "$ref": "resource-schema.json#/properties/ConnectInstanceId"
+          }
+        },
+        "required": [
+          "ConnectInstanceId"
+        ]
+      },
+      "permissions": [
+        "connect-campaigns:ListConnectInstanceIntegrations"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "connect-campaigns:ListConnectInstanceIntegrations",
+        "lambda:GetPolicy"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "connect-campaigns:PutConnectInstanceIntegration",
+        "connect-campaigns:ListConnectInstanceIntegrations",
+        "profile:GetDomain",
+        "profile:GetProfileObjectType",
+        "profile:GetProfileObjectTypeTemplate",
+        "iam:PutRolePolicy"
+      ],
+      "timeoutInMinutes": 15
+    }
+  },
+  "typeName": "AWS::ConnectCampaignsV2::InstanceIntegration"
+}

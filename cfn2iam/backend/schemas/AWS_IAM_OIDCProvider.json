@@ -4,7 +4,8 @@
       "permissions": [
         "iam:CreateOpenIDConnectProvider",
         "iam:TagOpenIDConnectProvider",
-        "iam:GetOpenIDConnectProvider"
+        "iam:GetOpenIDConnectProvider",
+        "sso:ListInstances"
       ]
     },
     "delete": {
@@ -26,12 +27,14 @@
     "update": {
       "permissions": [
         "iam:UpdateOpenIDConnectProviderThumbprint",
+        "iam:UpdateOpenIDConnectProvider",
         "iam:RemoveClientIDFromOpenIDConnectProvider",
         "iam:AddClientIDToOpenIDConnectProvider",
         "iam:GetOpenIDConnectProvider",
         "iam:TagOpenIDConnectProvider",
         "iam:UntagOpenIDConnectProvider",
-        "iam:ListOpenIDConnectProviderTags"
+        "iam:ListOpenIDConnectProviderTags",
+        "sso:ListInstances"
       ]
     }
   },

@@ -1,0 +1,51 @@
+{
+  "handlers": {
+    "create": {
+      "permissions": [
+        "profile:PutIntentDefinition",
+        "profile:GetIntentDefinition",
+        "profile:DeleteIntentDefinition",
+        "profile:TagResource",
+        "profile:ListTagsForResource"
+      ]
+    },
+    "delete": {
+      "permissions": [
+        "profile:DeleteIntentDefinition",
+        "profile:GetIntentDefinition"
+      ]
+    },
+    "list": {
+      "handlerSchema": {
+        "properties": {
+          "DomainName": {
+            "$ref": "resource-schema.json#/properties/DomainName"
+          }
+        },
+        "required": [
+          "DomainName"
+        ]
+      },
+      "permissions": [
+        "profile:GetIntentDefinition",
+        "profile:ListTagsForResource"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "profile:GetIntentDefinition",
+        "profile:ListTagsForResource"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "profile:PutIntentDefinition",
+        "profile:GetIntentDefinition",
+        "profile:TagResource",
+        "profile:UntagResource",
+        "profile:ListTagsForResource"
+      ]
+    }
+  },
+  "typeName": "AWS::CustomerProfiles::IntentDefinition"
+}

@@ -1,0 +1,51 @@
+{
+  "handlers": {
+    "create": {
+      "permissions": [
+        "dsql:CreateStream",
+        "dsql:GetStream",
+        "iam:PassRole",
+        "kms:Decrypt",
+        "dsql:TagResource",
+        "dsql:ListTagsForResource"
+      ]
+    },
+    "delete": {
+      "permissions": [
+        "dsql:DeleteStream",
+        "dsql:GetStream"
+      ]
+    },
+    "list": {
+      "handlerSchema": {
+        "properties": {
+          "ClusterIdentifier": {
+            "pattern": "^[a-z0-9]{26}$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ClusterIdentifier"
+        ]
+      },
+      "permissions": [
+        "dsql:ListStreams"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "dsql:GetStream",
+        "dsql:ListTagsForResource"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "dsql:GetStream",
+        "dsql:TagResource",
+        "dsql:UntagResource",
+        "dsql:ListTagsForResource"
+      ]
+    }
+  },
+  "typeName": "AWS::DSQL::Stream"
+}

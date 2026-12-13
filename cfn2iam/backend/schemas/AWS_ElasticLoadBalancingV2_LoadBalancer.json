@@ -8,7 +8,9 @@
         "elasticloadbalancing:ModifyCapacityReservation",
         "elasticloadbalancing:AddTags",
         "elasticloadbalancing:SetSecurityGroups",
-        "ec2:DescribeIpamPools"
+        "ec2:DescribeIpamPools",
+        "ec2:GetSecurityGroupsForVpc",
+        "ec2:ValidateSecurityGroupQuotasForInterface"
       ],
       "timeoutInMinutes": 2160
     },
@@ -40,7 +42,9 @@
         "elasticloadbalancing:ModifyIpPools",
         "elasticloadbalancing:SetSecurityGroups",
         "elasticloadbalancing:AddTags",
-        "elasticloadbalancing:RemoveTags"
+        "elasticloadbalancing:RemoveTags",
+        "ec2:GetSecurityGroupsForVpc",
+        "ec2:ValidateSecurityGroupQuotasForInterface"
       ],
       "timeoutInMinutes": 2160
     }
