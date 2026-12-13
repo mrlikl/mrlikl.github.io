@@ -1,0 +1,408 @@
+{
+ "actions": {
+  "acceptdelegation": {
+   "flags": [
+    "IsPermissionManagement",
+    "IsWrite"
+   ],
+   "name": "AcceptDelegation",
+   "resources": [
+    "delegation"
+   ]
+  },
+  "acceptdelegationrenewal": {
+   "flags": [
+    "IsPermissionManagement",
+    "IsWrite"
+   ],
+   "name": "AcceptDelegationRenewal",
+   "resources": [
+    "delegation"
+   ]
+  },
+  "associatecapabilitygrant": {
+   "flags": [
+    "IsPermissionManagement",
+    "IsWrite"
+   ],
+   "name": "AssociateCapabilityGrant",
+   "resources": [
+    "access-group"
+   ]
+  },
+  "canceldelegation": {
+   "flags": [
+    "IsPermissionManagement",
+    "IsWrite"
+   ],
+   "name": "CancelDelegation",
+   "resources": [
+    "delegation"
+   ]
+  },
+  "createaccessgroup": {
+   "conditionKeys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CreateAccessGroup",
+   "resources": [
+    "access-group"
+   ]
+  },
+  "createcapability": {
+   "conditionKeys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CreateCapability",
+   "resources": [
+    "capability"
+   ]
+  },
+  "createdelegation": {
+   "conditionKeys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CreateDelegation",
+   "resources": [
+    "delegation"
+   ]
+  },
+  "createdelegationrenewal": {
+   "flags": [
+    "IsPermissionManagement",
+    "IsWrite"
+   ],
+   "name": "CreateDelegationRenewal",
+   "resources": [
+    "delegation"
+   ]
+  },
+  "createpackage": {
+   "conditionKeys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CreatePackage",
+   "resources": [
+    "package"
+   ]
+  },
+  "deleteaccessgroup": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DeleteAccessGroup",
+   "resources": [
+    "access-group"
+   ]
+  },
+  "deletecapability": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DeleteCapability",
+   "resources": [
+    "capability"
+   ]
+  },
+  "deletepackage": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DeletePackage",
+   "resources": [
+    "package"
+   ]
+  },
+  "disassociatecapabilitygrant": {
+   "flags": [
+    "IsPermissionManagement",
+    "IsWrite"
+   ],
+   "name": "DisassociateCapabilityGrant",
+   "resources": [
+    "access-group"
+   ]
+  },
+  "getaccessgroup": {
+   "name": "GetAccessGroup",
+   "resources": [
+    "access-group"
+   ]
+  },
+  "getaccessgrouppolicy": {
+   "name": "GetAccessGroupPolicy",
+   "resources": [
+    "access-group"
+   ]
+  },
+  "getcapability": {
+   "name": "GetCapability",
+   "resources": [
+    "capability"
+   ]
+  },
+  "getcapabilitygrant": {
+   "name": "GetCapabilityGrant",
+   "resources": [
+    "capability-grant"
+   ]
+  },
+  "getdelegation": {
+   "name": "GetDelegation",
+   "resources": [
+    "delegation"
+   ]
+  },
+  "getlinkedaccount": {
+   "name": "GetLinkedAccount",
+   "resources": [
+    "linked-account"
+   ]
+  },
+  "getpackage": {
+   "name": "GetPackage",
+   "resources": [
+    "package"
+   ]
+  },
+  "getsettings": {
+   "name": "GetSettings",
+   "resources": []
+  },
+  "listaccessgroups": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListAccessGroups",
+   "resources": []
+  },
+  "listcapabilities": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListCapabilities",
+   "resources": []
+  },
+  "listcapabilitygrants": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListCapabilityGrants",
+   "resources": []
+  },
+  "listdelegations": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListDelegations",
+   "resources": []
+  },
+  "listlinkedaccounts": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListLinkedAccounts",
+   "resources": []
+  },
+  "listpackages": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListPackages",
+   "resources": []
+  },
+  "listtagsforresource": {
+   "name": "ListTagsForResource",
+   "resources": [
+    "access-group",
+    "capability",
+    "capability-grant",
+    "delegation",
+    "linked-account",
+    "package"
+   ]
+  },
+  "putaccessgrouppolicy": {
+   "flags": [
+    "IsPermissionManagement",
+    "IsWrite"
+   ],
+   "name": "PutAccessGroupPolicy",
+   "resources": [
+    "access-group"
+   ]
+  },
+  "rejectdelegation": {
+   "flags": [
+    "IsPermissionManagement",
+    "IsWrite"
+   ],
+   "name": "RejectDelegation",
+   "resources": [
+    "delegation"
+   ]
+  },
+  "rejectdelegationrenewal": {
+   "flags": [
+    "IsPermissionManagement",
+    "IsWrite"
+   ],
+   "name": "RejectDelegationRenewal",
+   "resources": [
+    "delegation"
+   ]
+  },
+  "revokedelegation": {
+   "flags": [
+    "IsPermissionManagement",
+    "IsWrite"
+   ],
+   "name": "RevokeDelegation",
+   "resources": [
+    "delegation"
+   ]
+  },
+  "tagresource": {
+   "conditionKeys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
+   "flags": [
+    "IsTaggingOnly",
+    "IsWrite"
+   ],
+   "name": "TagResource",
+   "resources": [
+    "access-group",
+    "capability",
+    "capability-grant",
+    "delegation",
+    "linked-account",
+    "package"
+   ]
+  },
+  "untagresource": {
+   "conditionKeys": [
+    "aws:TagKeys"
+   ],
+   "flags": [
+    "IsTaggingOnly",
+    "IsWrite"
+   ],
+   "name": "UntagResource",
+   "resources": [
+    "access-group",
+    "capability",
+    "capability-grant",
+    "delegation",
+    "linked-account",
+    "package"
+   ]
+  },
+  "updateaccessgroup": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "UpdateAccessGroup",
+   "resources": [
+    "access-group"
+   ]
+  },
+  "updatelinkedaccount": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "UpdateLinkedAccount",
+   "resources": [
+    "linked-account"
+   ]
+  },
+  "updatesettings": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "UpdateSettings",
+   "resources": []
+  }
+ },
+ "conditionKeys": {
+  "aws:RequestTag/${TagKey}": [
+   "String"
+  ],
+  "aws:ResourceTag/${TagKey}": [
+   "String"
+  ],
+  "aws:TagKeys": [
+   "ArrayOfString"
+  ]
+ },
+ "resources": {
+  "access-group": {
+   "arnFormats": [
+    "arn:${Partition}:coda::${Account}:access-group/${AccessGroupId}"
+   ],
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}"
+   ]
+  },
+  "capability": {
+   "arnFormats": [
+    "arn:${Partition}:coda::${Account}:capability/${CapabilityId}"
+   ],
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}"
+   ]
+  },
+  "capability-grant": {
+   "arnFormats": [
+    "arn:${Partition}:coda::${Account}:capability-grant/${CapabilityGrantId}"
+   ],
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}"
+   ]
+  },
+  "delegation": {
+   "arnFormats": [
+    "arn:${Partition}:coda::${Account}:delegation/${DelegationId}"
+   ],
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}"
+   ]
+  },
+  "linked-account": {
+   "arnFormats": [
+    "arn:${Partition}:coda::${Account}:linked-account/${LinkedAccountId}"
+   ],
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}"
+   ]
+  },
+  "package": {
+   "arnFormats": [
+    "arn:${Partition}:coda::${Account}:package/${PackageId}"
+   ],
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}"
+   ]
+  }
+ },
+ "service": "coda",
+ "serviceName": "CODA",
+ "version": "v1.5"
+}

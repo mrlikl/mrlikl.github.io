@@ -1,5 +1,23 @@
 {
  "actions": {
+  "cancelexportjob": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CancelExportJob",
+   "resources": [
+    "database"
+   ]
+  },
+  "cancelindexrebuild": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CancelIndexRebuild",
+   "resources": [
+    "database"
+   ]
+  },
   "cancelloaderjob": {
    "flags": [
     "IsWrite"
@@ -99,8 +117,20 @@
     "database"
    ]
   },
+  "getexportjobstatus": {
+   "name": "GetExportJobStatus",
+   "resources": [
+    "database"
+   ]
+  },
   "getgraphsummary": {
    "name": "GetGraphSummary",
+   "resources": [
+    "database"
+   ]
+  },
+  "getindexrebuildstatus": {
+   "name": "GetIndexRebuildStatus",
    "resources": [
     "database"
    ]
@@ -150,11 +180,35 @@
     "database"
    ]
   },
+  "getstorageinfo": {
+   "name": "GetStorageInfo",
+   "resources": [
+    "database"
+   ]
+  },
   "getstreamrecords": {
    "conditionKeys": [
     "neptune-db:QueryLanguage"
    ],
    "name": "GetStreamRecords",
+   "resources": [
+    "database"
+   ]
+  },
+  "listexportjobs": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListExportJobs",
+   "resources": [
+    "database"
+   ]
+  },
+  "listindexrebuilds": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListIndexRebuilds",
    "resources": [
     "database"
    ]
@@ -227,6 +281,24 @@
     "IsWrite"
    ],
    "name": "ResetDatabase",
+   "resources": [
+    "database"
+   ]
+  },
+  "startexportjob": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "StartExportJob",
+   "resources": [
+    "database"
+   ]
+  },
+  "startindexrebuild": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "StartIndexRebuild",
    "resources": [
     "database"
    ]

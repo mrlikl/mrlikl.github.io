@@ -1,0 +1,200 @@
+{
+ "actions": {
+  "createprofile": {
+   "conditionKeys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CreateProfile",
+   "resources": [
+    "profile"
+   ]
+  },
+  "createprofileentry": {
+   "conditionKeys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CreateProfileEntry",
+   "resources": [
+    "extension",
+    "profileentry"
+   ]
+  },
+  "deleteprofile": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DeleteProfile",
+   "resources": [
+    "profile"
+   ]
+  },
+  "deleteprofileentry": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DeleteProfileEntry",
+   "resources": [
+    "profileentry"
+   ]
+  },
+  "getextension": {
+   "name": "GetExtension",
+   "resources": [
+    "extension"
+   ]
+  },
+  "getprofile": {
+   "name": "GetProfile",
+   "resources": [
+    "profile"
+   ]
+  },
+  "getprofileentry": {
+   "name": "GetProfileEntry",
+   "resources": [
+    "profileentry"
+   ]
+  },
+  "listextensions": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListExtensions",
+   "resources": []
+  },
+  "listextensionversions": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListExtensionVersions",
+   "resources": [
+    "extension"
+   ]
+  },
+  "listprofileentries": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListProfileEntries",
+   "resources": [
+    "profile"
+   ]
+  },
+  "listprofiles": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListProfiles",
+   "resources": []
+  },
+  "listtagsforresource": {
+   "name": "ListTagsForResource",
+   "resources": [
+    "profile",
+    "profileentry"
+   ]
+  },
+  "syncstate": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "SyncState",
+   "resources": [
+    "profile"
+   ]
+  },
+  "tagresource": {
+   "conditionKeys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
+   "flags": [
+    "IsTaggingOnly",
+    "IsWrite"
+   ],
+   "name": "TagResource",
+   "resources": [
+    "profile",
+    "profileentry"
+   ]
+  },
+  "untagresource": {
+   "conditionKeys": [
+    "aws:TagKeys"
+   ],
+   "flags": [
+    "IsTaggingOnly",
+    "IsWrite"
+   ],
+   "name": "UntagResource",
+   "resources": [
+    "profile",
+    "profileentry"
+   ]
+  },
+  "updateprofile": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "UpdateProfile",
+   "resources": [
+    "profile"
+   ]
+  },
+  "updateprofileentry": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "UpdateProfileEntry",
+   "resources": [
+    "extension",
+    "profileentry"
+   ]
+  }
+ },
+ "conditionKeys": {
+  "aws:RequestTag/${TagKey}": [
+   "String"
+  ],
+  "aws:ResourceTag/${TagKey}": [
+   "String"
+  ],
+  "aws:TagKeys": [
+   "ArrayOfString"
+  ]
+ },
+ "resources": {
+  "extension": {
+   "arnFormats": [
+    "arn:${Partition}:cloudextensions::aws:extensions/${ExtensionId}"
+   ]
+  },
+  "profile": {
+   "arnFormats": [
+    "arn:${Partition}:cloudextensions:${Region}:${Account}:profiles/${ProfileId}"
+   ],
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}"
+   ]
+  },
+  "profileentry": {
+   "arnFormats": [
+    "arn:${Partition}:cloudextensions:${Region}:${Account}:profiles/${ProfileId}/entries/${ProfileEntryId}"
+   ],
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}"
+   ]
+  }
+ },
+ "service": "cloudextensions",
+ "serviceName": "Cloud Extensions",
+ "version": "v1.5"
+}

@@ -118,13 +118,6 @@
    "name": "CreateExperiment",
    "resources": []
   },
-  "createingestionendpoint": {
-   "flags": [
-    "IsWrite"
-   ],
-   "name": "CreateIngestionEndpoint",
-   "resources": []
-  },
   "createintegration": {
    "conditionKeys": [
     "cloudwatch:HasAccessGrant"
@@ -368,15 +361,6 @@
    "name": "DeleteExperimentRun",
    "resources": [
     "experiment"
-   ]
-  },
-  "deleteingestionendpoint": {
-   "flags": [
-    "IsWrite"
-   ],
-   "name": "DeleteIngestionEndpoint",
-   "resources": [
-    "ingestion-endpoint"
    ]
   },
   "deleteinsightrules": {
@@ -703,12 +687,6 @@
    "name": "GetExperimentRun",
    "resources": [
     "experiment"
-   ]
-  },
-  "getingestionendpoint": {
-   "name": "GetIngestionEndpoint",
-   "resources": [
-    "ingestion-endpoint"
    ]
   },
   "getinsightrulereport": {
@@ -1055,13 +1033,6 @@
     "IsList"
    ],
    "name": "ListExperiments",
-   "resources": []
-  },
-  "listingestionendpoints": {
-   "flags": [
-    "IsList"
-   ],
-   "name": "ListIngestionEndpoints",
    "resources": []
   },
   "listintegrations": {
@@ -1881,15 +1852,6 @@
     "experiment"
    ]
   },
-  "updateingestionendpoint": {
-   "flags": [
-    "IsWrite"
-   ],
-   "name": "UpdateIngestionEndpoint",
-   "resources": [
-    "ingestion-endpoint"
-   ]
-  },
   "updateintegration": {
    "conditionKeys": [
     "cloudwatch:HasAccessGrant"
@@ -2121,14 +2083,6 @@
   "experiment": {
    "arnFormats": [
     "arn:${Partition}:cloudwatch:${Region}:${Account}:experiment/${ExperimentId}"
-   ],
-   "conditionKeys": [
-    "aws:ResourceTag/${TagKey}"
-   ]
-  },
-  "ingestion-endpoint": {
-   "arnFormats": [
-    "arn:${Partition}:cloudwatch:${Region}:${Account}:ingestion-endpoint/${IngestionEndpointName}/${IngestionEndpointId}"
    ],
    "conditionKeys": [
     "aws:ResourceTag/${TagKey}"

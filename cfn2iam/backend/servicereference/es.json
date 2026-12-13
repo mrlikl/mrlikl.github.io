@@ -58,7 +58,9 @@
    "resources": [
     "application",
     "datasource",
-    "domain"
+    "domain",
+    "ingestion-job",
+    "ingestion-stream"
    ]
   },
   "associatepackage": {
@@ -111,6 +113,15 @@
    "name": "CancelElasticsearchServiceSoftwareUpdate",
    "resources": [
     "domain"
+   ]
+  },
+  "cancelingestionjob": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CancelIngestionJob",
+   "resources": [
+    "ingestion-job"
    ]
   },
   "cancelservicesoftwareupdate": {
@@ -181,6 +192,32 @@
     "IsWrite"
    ],
    "name": "CreateIndex",
+   "resources": [
+    "domain"
+   ]
+  },
+  "createingestionjob": {
+   "conditionKeys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CreateIngestionJob",
+   "resources": [
+    "domain"
+   ]
+  },
+  "createingestionstream": {
+   "conditionKeys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CreateIngestionStream",
    "resources": [
     "domain"
    ]
@@ -297,6 +334,15 @@
    "name": "DeleteIndex",
    "resources": [
     "domain"
+   ]
+  },
+  "deleteingestionstream": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DeleteIngestionStream",
+   "resources": [
+    "ingestion-stream"
    ]
   },
   "deleteoutboundconnection": {
@@ -657,6 +703,18 @@
     "domain"
    ]
   },
+  "getingestionjob": {
+   "name": "GetIngestionJob",
+   "resources": [
+    "ingestion-job"
+   ]
+  },
+  "getingestionstream": {
+   "name": "GetIngestionStream",
+   "resources": [
+    "ingestion-stream"
+   ]
+  },
   "getmigration": {
    "name": "GetMigration",
    "resources": [
@@ -768,6 +826,24 @@
    "name": "ListElasticsearchVersions",
    "resources": []
   },
+  "listingestionjobs": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListIngestionJobs",
+   "resources": [
+    "domain"
+   ]
+  },
+  "listingestionstreams": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListIngestionStreams",
+   "resources": [
+    "domain"
+   ]
+  },
   "listinsights": {
    "flags": [
     "IsList"
@@ -816,7 +892,9 @@
    "resources": [
     "application",
     "datasource",
-    "domain"
+    "domain",
+    "ingestion-job",
+    "ingestion-stream"
    ]
   },
   "listversions": {
@@ -914,7 +992,9 @@
    "resources": [
     "application",
     "datasource",
-    "domain"
+    "domain",
+    "ingestion-job",
+    "ingestion-stream"
    ]
   },
   "revokevpcendpointaccess": {
@@ -1144,6 +1224,22 @@
   "es_role": {
    "arnFormats": [
     "arn:${Partition}:iam::${Account}:role/aws-service-role/es.amazonaws.com/AWSServiceRoleForAmazonOpenSearchService"
+   ],
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}"
+   ]
+  },
+  "ingestion-job": {
+   "arnFormats": [
+    "arn:${Partition}:es:${Region}:${Account}:domain/${DomainName}/ingestion-job/${IngestionJobId}"
+   ],
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}"
+   ]
+  },
+  "ingestion-stream": {
+   "arnFormats": [
+    "arn:${Partition}:es:${Region}:${Account}:domain/${DomainName}/ingestion-stream/${IngestionStreamId}"
    ],
    "conditionKeys": [
     "aws:ResourceTag/${TagKey}"

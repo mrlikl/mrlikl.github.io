@@ -137,6 +137,19 @@
     "function"
    ]
   },
+  "createlayer": {
+   "conditionKeys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CreateLayer",
+   "resources": [
+    "layer"
+   ]
+  },
   "createmicrovmauthtoken": {
    "flags": [
     "IsDataPlane",
@@ -278,6 +291,7 @@
   },
   "deletedurableexecution": {
    "flags": [
+    "IsDataPlane",
     "IsWrite"
    ],
    "name": "DeleteDurableExecution",
@@ -344,6 +358,15 @@
    "name": "DeleteFunctionUrlConfig",
    "resources": [
     "function"
+   ]
+  },
+  "deletelayer": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DeleteLayer",
+   "resources": [
+    "layer"
    ]
   },
   "deletelayerversion": {
@@ -586,6 +609,12 @@
    "name": "GetFunctionUrlConfig",
    "resources": [
     "function"
+   ]
+  },
+  "getlayer": {
+   "name": "GetLayer",
+   "resources": [
+    "layer"
    ]
   },
   "getlayerversion": {
@@ -846,7 +875,9 @@
     "IsList"
    ],
    "name": "ListLayerVersions",
-   "resources": []
+   "resources": [
+    "layer"
+   ]
   },
   "listmanagedmicrovmimages": {
    "flags": [
@@ -953,6 +984,7 @@
     "code signing config",
     "eventSourceMapping",
     "function",
+    "layer",
     "microvmImage",
     "networkConnector",
     "runtime",
@@ -1012,6 +1044,7 @@
   },
   "pausedurableexecution": {
    "flags": [
+    "IsDataPlane",
     "IsWrite"
    ],
    "name": "PauseDurableExecution",
@@ -1155,6 +1188,7 @@
   },
   "resumedurableexecution": {
    "flags": [
+    "IsDataPlane",
     "IsWrite"
    ],
    "name": "ResumeDurableExecution",
@@ -1247,6 +1281,7 @@
     "code signing config",
     "eventSourceMapping",
     "function",
+    "layer",
     "microvmImage",
     "networkConnector",
     "runtime",
@@ -1277,6 +1312,7 @@
     "code signing config",
     "eventSourceMapping",
     "function",
+    "layer",
     "microvmImage",
     "networkConnector",
     "runtime",
@@ -1376,6 +1412,15 @@
    "name": "UpdateFunctionUrlConfig",
    "resources": [
     "function"
+   ]
+  },
+  "updatelayer": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "UpdateLayer",
+   "resources": [
+    "layer"
    ]
   },
   "updatemicrovmimage": {
@@ -1556,11 +1601,17 @@
   "layer": {
    "arnFormats": [
     "arn:${Partition}:lambda:${Region}:${Account}:layer:${LayerName}"
+   ],
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}"
    ]
   },
   "layerVersion": {
    "arnFormats": [
     "arn:${Partition}:lambda:${Region}:${Account}:layer:${LayerName}:${LayerVersion}"
+   ],
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}"
    ]
   },
   "microvmImage": {

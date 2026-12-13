@@ -805,6 +805,18 @@
     "BenefitApplication"
    ]
   },
+  "getbenefitqualification": {
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}",
+    "partnercentral:Catalog",
+    "partnercentral:FulfillmentTypes",
+    "partnercentral:Programs"
+   ],
+   "name": "GetBenefitQualification",
+   "resources": [
+    "Benefit"
+   ]
+  },
   "getbusinessplan": {
    "conditionKeys": [
     "aws:ResourceTag/${TagKey}",

@@ -46,7 +46,8 @@
    "name": "CreateCaseRule",
    "resources": [
     "CaseRule",
-    "Domain"
+    "Domain",
+    "Field"
    ]
   },
   "createdomain": {
@@ -73,11 +74,13 @@
    "name": "CreateLayout",
    "resources": [
     "Domain",
+    "Field",
     "Layout"
    ]
   },
   "createrelateditem": {
    "conditionKeys": [
+    "cases:IsBatchAction",
     "connect:UserArn"
    ],
    "flags": [
@@ -87,6 +90,7 @@
    "resources": [
     "Case",
     "Domain",
+    "Field",
     "RelatedItem"
    ]
   },
@@ -96,7 +100,9 @@
    ],
    "name": "CreateTemplate",
    "resources": [
+    "CaseRule",
     "Domain",
+    "Field",
     "Layout",
     "Template"
    ]
@@ -205,6 +211,13 @@
     "Layout"
    ]
   },
+  "getmergecasesstatus": {
+   "name": "GetMergeCasesStatus",
+   "resources": [
+    "Case",
+    "Domain"
+   ]
+  },
   "gettemplate": {
    "name": "GetTemplate",
    "resources": [
@@ -284,7 +297,8 @@
    ],
    "name": "PutCaseEventConfiguration",
    "resources": [
-    "Domain"
+    "Domain",
+    "Field"
    ]
   },
   "searchallrelateditems": {
@@ -294,9 +308,13 @@
    ]
   },
   "searchcases": {
+   "conditionKeys": [
+    "cases:SearchTag/${TagKey}"
+   ],
    "name": "SearchCases",
    "resources": [
-    "Domain"
+    "Domain",
+    "Field"
    ]
   },
   "searchrelateditems": {
@@ -304,6 +322,20 @@
    "resources": [
     "Case",
     "Domain"
+   ]
+  },
+  "startmergecases": {
+   "conditionKeys": [
+    "connect:UserArn"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "StartMergeCases",
+   "resources": [
+    "Case",
+    "Domain",
+    "RelatedItem"
    ]
   },
   "tagresource": {
@@ -347,6 +379,7 @@
   },
   "updatecase": {
    "conditionKeys": [
+    "cases:IsBatchAction",
     "connect:UserArn"
    ],
    "flags": [
@@ -366,7 +399,8 @@
    "name": "UpdateCaseRule",
    "resources": [
     "CaseRule",
-    "Domain"
+    "Domain",
+    "Field"
    ]
   },
   "updatefield": {
@@ -386,6 +420,7 @@
    "name": "UpdateLayout",
    "resources": [
     "Domain",
+    "Field",
     "Layout"
    ]
   },
@@ -397,6 +432,7 @@
    "resources": [
     "Case",
     "Domain",
+    "Field",
     "RelatedItem"
    ]
   },
@@ -406,7 +442,10 @@
    ],
    "name": "UpdateTemplate",
    "resources": [
+    "CaseRule",
     "Domain",
+    "Field",
+    "Layout",
     "Template"
    ]
   }
@@ -424,7 +463,13 @@
   "cases:CreatedBy": [
    "String"
   ],
+  "cases:IsBatchAction": [
+   "Bool"
+  ],
   "cases:RelatedItemType": [
+   "String"
+  ],
+  "cases:SearchTag/${TagKey}": [
    "String"
   ],
   "connect:UserArn": [
