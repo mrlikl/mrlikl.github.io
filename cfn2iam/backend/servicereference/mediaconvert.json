@@ -135,6 +135,13 @@
     "Job"
    ]
   },
+  "getjobsqueryresults": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "GetJobsQueryResults",
+   "resources": []
+  },
   "getjobtemplate": {
    "name": "GetJobTemplate",
    "resources": [
@@ -219,6 +226,15 @@
     "IsList"
    ],
    "name": "SearchJobs",
+   "resources": [
+    "Queue"
+   ]
+  },
+  "startjobsquery": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "StartJobsQuery",
    "resources": [
     "Queue"
    ]

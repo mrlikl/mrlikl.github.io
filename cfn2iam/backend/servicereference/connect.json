@@ -134,6 +134,20 @@
     "wildcard-phone-number"
    ]
   },
+  "associatehoursofoperations": {
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}",
+    "connect:InstanceId"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "AssociateHoursOfOperations",
+   "resources": [
+    "hours-of-operation",
+    "instance"
+   ]
+  },
   "associateinstancestorageconfig": {
    "conditionKeys": [
     "connect:InstanceId",
@@ -1955,6 +1969,20 @@
     "wildcard-phone-number"
    ]
   },
+  "disassociatehoursofoperations": {
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}",
+    "connect:InstanceId"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DisassociateHoursOfOperations",
+   "resources": [
+    "hours-of-operation",
+    "instance"
+   ]
+  },
   "disassociateinstancestorageconfig": {
    "conditionKeys": [
     "connect:InstanceId",
@@ -2142,6 +2170,7 @@
     "aws:RequestTag/${TagKey}",
     "aws:ResourceTag/${TagKey}",
     "aws:TagKeys",
+    "connect:FileUseCaseType",
     "connect:InstanceId"
    ],
    "name": "GetAttachedFile",
@@ -2430,6 +2459,20 @@
     "instance"
    ]
   },
+  "listchildhoursofoperations": {
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}",
+    "connect:InstanceId"
+   ],
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListChildHoursOfOperations",
+   "resources": [
+    "hours-of-operation",
+    "instance"
+   ]
+  },
   "listcontactevaluations": {
    "conditionKeys": [
     "aws:ResourceTag/${TagKey}",
@@ -2510,6 +2553,7 @@
     "connect:Channel",
     "connect:ContactAssociationId",
     "connect:InstanceId",
+    "connect:ReferenceType",
     "connect:UserArn"
    ],
    "flags": [
@@ -3578,12 +3622,12 @@
   },
   "searchworkspaceassociations": {
    "conditionKeys": [
-    "aws:ResourceTag/${TagKey}",
-    "connect:InstanceId"
+    "connect:InstanceId",
+    "connect:SearchTag/${TagKey}"
    ],
    "name": "SearchWorkspaceAssociations",
    "resources": [
-    "workspace"
+    "instance"
    ]
   },
   "searchworkspaces": {
@@ -3632,9 +3676,7 @@
     "IsWrite"
    ],
    "name": "SendOutboundEmail",
-   "resources": [
-    "instance"
-   ]
+   "resources": []
   },
   "sendoutboundwebnotification": {
    "conditionKeys": [
@@ -5015,6 +5057,9 @@
   "connect:ExpressionValue": [
    "String"
   ],
+  "connect:FileUseCaseType": [
+   "ArrayOfString"
+  ],
   "connect:FlowType": [
    "ArrayOfString"
   ],
@@ -5035,6 +5080,9 @@
   ],
   "connect:PrimaryAttribute/${PrimaryAttribute}": [
    "String"
+  ],
+  "connect:ReferenceType": [
+   "ArrayOfString"
   ],
   "connect:SearchContactsByContactAnalysis": [
    "ArrayOfString"

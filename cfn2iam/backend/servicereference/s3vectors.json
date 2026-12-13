@@ -107,6 +107,16 @@
     "VectorBucket"
    ]
   },
+  "getvectorbucketlogging": {
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}",
+    "s3vectors:VectorBucketTag/${TagKey}"
+   ],
+   "name": "GetVectorBucketLogging",
+   "resources": [
+    "VectorBucket"
+   ]
+  },
   "getvectorbucketpolicy": {
    "conditionKeys": [
     "aws:ResourceTag/${TagKey}",
@@ -183,6 +193,19 @@
     "IsWrite"
    ],
    "name": "PutVectorBucketDefaultIndexMode",
+   "resources": [
+    "VectorBucket"
+   ]
+  },
+  "putvectorbucketlogging": {
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}",
+    "s3vectors:VectorBucketTag/${TagKey}"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "PutVectorBucketLogging",
    "resources": [
     "VectorBucket"
    ]

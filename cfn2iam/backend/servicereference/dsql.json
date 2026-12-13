@@ -33,6 +33,15 @@
     "Cluster"
    ]
   },
+  "createclusterfromsource": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CreateClusterFromSource",
+   "resources": [
+    "Cluster"
+   ]
+  },
   "createstream": {
    "conditionKeys": [
     "aws:RequestTag/${TagKey}",
@@ -273,6 +282,15 @@
     "IsWrite"
    ],
    "name": "UpdateCluster",
+   "resources": [
+    "Cluster"
+   ]
+  },
+  "updateclusterrecoveryconfiguration": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "UpdateClusterRecoveryConfiguration",
    "resources": [
     "Cluster"
    ]

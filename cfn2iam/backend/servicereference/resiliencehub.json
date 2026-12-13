@@ -539,6 +539,21 @@
     "policy"
    ]
   },
+  "getresiliencescore": {
+   "name": "GetResilienceScore",
+   "resourceConditionKeys": {
+    "service": [
+     "aws:ResourceTag/${TagKey}"
+    ]
+   },
+   "resources": [
+    "service"
+   ]
+  },
+  "getscoringconfiguration": {
+   "name": "GetScoringConfiguration",
+   "resources": []
+  },
   "getservice": {
    "name": "GetService",
    "resourceConditionKeys": {
@@ -903,6 +918,17 @@
    "name": "ListServices",
    "resources": []
   },
+  "listservicescoreevents": {
+   "name": "ListServiceScoreEvents",
+   "resourceConditionKeys": {
+    "service": [
+     "aws:ResourceTag/${TagKey}"
+    ]
+   },
+   "resources": [
+    "service"
+   ]
+  },
   "listservicetopologyedges": {
    "name": "ListServiceTopologyEdges",
    "resourceConditionKeys": {
@@ -1084,6 +1110,13 @@
    "resources": [
     "application"
    ]
+  },
+  "putscoringconfiguration": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "PutScoringConfiguration",
+   "resources": []
   },
   "puttestsources": {
    "flags": [

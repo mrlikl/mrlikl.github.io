@@ -1,6 +1,9 @@
 {
  "actions": {
   "acceptdelegationrequest": {
+   "conditionKeys": [
+    "iam:DelegationRequestOwner"
+   ],
    "flags": [
     "IsWrite"
    ],
@@ -37,6 +40,9 @@
    ]
   },
   "associatedelegationrequest": {
+   "conditionKeys": [
+    "iam:DelegationRequestOwner"
+   ],
    "flags": [
     "IsWrite"
    ],
@@ -428,6 +434,10 @@
    ]
   },
   "deleteopenidconnectprovider": {
+   "conditionKeys": [
+    "iam:ResourceIdentityCenterInstanceArn",
+    "iam:ResourceIdentityProviderIssuers"
+   ],
    "flags": [
     "IsWrite"
    ],
@@ -495,6 +505,10 @@
    ]
   },
   "deletesamlprovider": {
+   "conditionKeys": [
+    "iam:ResourceIdentityCenterInstanceArn",
+    "iam:ResourceIdentityProviderIssuers"
+   ],
    "flags": [
     "IsWrite"
    ],
@@ -896,6 +910,9 @@
    "resources": []
   },
   "getdelegationrequest": {
+   "conditionKeys": [
+    "iam:DelegationRequestOwner"
+   ],
    "name": "GetDelegationRequest",
    "resources": [
     "delegation-request"
@@ -1598,6 +1615,9 @@
    ]
   },
   "rejectdelegationrequest": {
+   "conditionKeys": [
+    "iam:DelegationRequestOwner"
+   ],
    "flags": [
     "IsWrite"
    ],
@@ -1655,6 +1675,9 @@
    ]
   },
   "senddelegationtoken": {
+   "conditionKeys": [
+    "iam:DelegationRequestOwner"
+   ],
    "flags": [
     "IsWrite"
    ],
@@ -2028,6 +2051,18 @@
    "name": "UpdateCloudFrontPublicKey",
    "resources": []
   },
+  "updatedelegationrequest": {
+   "conditionKeys": [
+    "iam:DelegationRequestOwner"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "UpdateDelegationRequest",
+   "resources": [
+    "delegation-request"
+   ]
+  },
   "updategroup": {
    "flags": [
     "IsWrite"
@@ -2338,9 +2373,6 @@
   "delegation-request": {
    "arnFormats": [
     "arn:${Partition}:iam::${Account}:delegation-request/${DelegationRequestId}"
-   ],
-   "conditionKeys": [
-    "iam:DelegationRequestOwner"
    ]
   },
   "federated-user": {

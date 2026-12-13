@@ -100,7 +100,6 @@
   },
   "createstackinstances": {
    "conditionKeys": [
-    "aws:TagKeys",
     "cloudformation:TargetRegion"
    ],
    "flags": [
@@ -215,6 +214,16 @@
    "name": "DeleteStackSet",
    "resources": [
     "stackset"
+   ]
+  },
+  "deletetypepolicy": {
+   "flags": [
+    "IsPermissionManagement",
+    "IsWrite"
+   ],
+   "name": "DeleteTypePolicy",
+   "resources": [
+    "type"
    ]
   },
   "deregistertype": {
@@ -425,6 +434,12 @@
     "stackset"
    ]
   },
+  "gettypepolicy": {
+   "name": "GetTypePolicy",
+   "resources": [
+    "type"
+   ]
+  },
   "importstackstostackset": {
    "flags": [
     "IsWrite"
@@ -628,6 +643,16 @@
    ],
    "name": "PublishType",
    "resources": []
+  },
+  "puttypepolicy": {
+   "flags": [
+    "IsPermissionManagement",
+    "IsWrite"
+   ],
+   "name": "PutTypePolicy",
+   "resources": [
+    "type"
+   ]
   },
   "recordhandlerprogress": {
    "flags": [

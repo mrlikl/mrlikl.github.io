@@ -512,6 +512,9 @@
    "resources": []
   },
   "listassessments": {
+   "conditionKeys": [
+    "aws-marketplace:Catalog"
+   ],
    "flags": [
     "IsList"
    ],
@@ -534,6 +537,9 @@
    "resources": []
   },
   "listchangesets": {
+   "conditionKeys": [
+    "aws-marketplace:Catalog"
+   ],
    "flags": [
     "IsList"
    ],
@@ -565,6 +571,9 @@
    ]
   },
   "listentities": {
+   "conditionKeys": [
+    "aws-marketplace:Catalog"
+   ],
    "flags": [
     "IsList"
    ],
@@ -694,6 +703,13 @@
    "name": "MeterUsage",
    "resources": []
   },
+  "preparepunchoutorder": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "PreparePunchoutOrder",
+   "resources": []
+  },
   "putdeploymentparameter": {
    "conditionKeys": [
     "aws:RequestTag/${TagKey}",
@@ -783,6 +799,13 @@
     "IsWrite"
    ],
    "name": "ResolveCustomer",
+   "resources": []
+  },
+  "resolvepunchoutconnection": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "ResolvePunchoutConnection",
    "resources": []
   },
   "searchagreements": {
@@ -1062,6 +1085,9 @@
  "conditionKeys": {
   "aws-marketplace:AgreementType": [
    "ArrayOfString"
+  ],
+  "aws-marketplace:Catalog": [
+   "String"
   ],
   "aws-marketplace:Intent": [
    "String"

@@ -12,6 +12,69 @@
     "environments"
    ]
   },
+  "batchdeletepentests": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "BatchDeletePentests",
+   "resources": [
+    "environments"
+   ]
+  },
+  "batchgetpentestfindings": {
+   "name": "BatchGetPentestFindings",
+   "resources": [
+    "environments"
+   ]
+  },
+  "batchgetpentestjobcontentmetadata": {
+   "name": "BatchGetPentestJobContentMetadata",
+   "resources": [
+    "environments"
+   ]
+  },
+  "batchgetpentestjobs": {
+   "name": "BatchGetPentestJobs",
+   "resources": [
+    "environments"
+   ]
+  },
+  "batchgetpentestjobtasks": {
+   "name": "BatchGetPentestJobTasks",
+   "resources": [
+    "environments"
+   ]
+  },
+  "batchgetpentestloginvalidationruns": {
+   "name": "BatchGetPentestLoginValidationRuns",
+   "resources": [
+    "environments"
+   ]
+  },
+  "batchgetpentests": {
+   "name": "BatchGetPentests",
+   "resources": [
+    "environments"
+   ]
+  },
+  "batchgetpentestthreatmodelruns": {
+   "name": "BatchGetPentestThreatModelRuns",
+   "resources": [
+    "environments"
+   ]
+  },
+  "batchgetpentestthreats": {
+   "name": "BatchGetPentestThreats",
+   "resources": [
+    "environments"
+   ]
+  },
+  "batchgettargetdomains": {
+   "name": "BatchGetTargetDomains",
+   "resources": [
+    "target-domain"
+   ]
+  },
   "createcodefinding": {
    "flags": [
     "IsWrite"
@@ -56,6 +119,8 @@
   },
   "createintegration": {
    "conditionKeys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys",
     "continuum:S3BucketName"
    ],
    "flags": [
@@ -72,6 +137,15 @@
    ],
    "name": "CreatePackageDecision",
    "resources": []
+  },
+  "createpentest": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CreatePentest",
+   "resources": [
+    "environments"
+   ]
   },
   "createsupplychainpolicy": {
    "conditionKeys": [
@@ -97,6 +171,19 @@
    "name": "CreateSupplyChainPolicyException",
    "resources": [
     "supply-chain-policy-exception"
+   ]
+  },
+  "createtargetdomain": {
+   "conditionKeys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CreateTargetDomain",
+   "resources": [
+    "target-domain"
    ]
   },
   "deletecollector": {
@@ -142,6 +229,15 @@
    "name": "DeleteSupplyChainPolicyException",
    "resources": [
     "supply-chain-policy-exception"
+   ]
+  },
+  "deletetargetdomain": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DeleteTargetDomain",
+   "resources": [
+    "target-domain"
    ]
   },
   "disassociatecollector": {
@@ -328,6 +424,105 @@
    "name": "ListPackageDecisions",
    "resources": []
   },
+  "listpentestactormessages": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListPentestActorMessages",
+   "resources": [
+    "environments"
+   ]
+  },
+  "listpentestdiscovereddomains": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListPentestDiscoveredDomains",
+   "resources": [
+    "environments"
+   ]
+  },
+  "listpentestdiscoveredendpoints": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListPentestDiscoveredEndpoints",
+   "resources": [
+    "environments"
+   ]
+  },
+  "listpentestfindings": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListPentestFindings",
+   "resources": [
+    "environments"
+   ]
+  },
+  "listpentestintegratedresources": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListPentestIntegratedResources",
+   "resources": [
+    "environments"
+   ]
+  },
+  "listpentestjobs": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListPentestJobs",
+   "resources": [
+    "environments"
+   ]
+  },
+  "listpentestjobtasks": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListPentestJobTasks",
+   "resources": [
+    "environments"
+   ]
+  },
+  "listpentestresourcesfromintegration": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListPentestResourcesFromIntegration",
+   "resources": [
+    "integrations"
+   ]
+  },
+  "listpentests": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListPentests",
+   "resources": [
+    "environments"
+   ]
+  },
+  "listpentestthreatmodelruns": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListPentestThreatModelRuns",
+   "resources": [
+    "environments"
+   ]
+  },
+  "listpentestthreats": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListPentestThreats",
+   "resources": [
+    "environments"
+   ]
+  },
   "listsupplychainpolicies": {
    "flags": [
     "IsList"
@@ -349,8 +544,19 @@
   "listtagsforresource": {
    "name": "ListTagsForResource",
    "resources": [
+    "integrations",
     "supply-chain-policy",
-    "supply-chain-policy-exception"
+    "supply-chain-policy-exception",
+    "target-domain"
+   ]
+  },
+  "listtargetdomains": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListTargetDomains",
+   "resources": [
+    "target-domain"
    ]
   },
   "putresourcepolicy": {
@@ -369,6 +575,60 @@
    "name": "StartIntegrationAuthorization",
    "resources": []
   },
+  "startpentestcoderemediation": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "StartPentestCodeRemediation",
+   "resources": [
+    "environments"
+   ]
+  },
+  "startpentestjob": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "StartPentestJob",
+   "resources": [
+    "environments"
+   ]
+  },
+  "startpentestloginvalidationrun": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "StartPentestLoginValidationRun",
+   "resources": [
+    "environments"
+   ]
+  },
+  "startpentestthreatmodelrun": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "StartPentestThreatModelRun",
+   "resources": [
+    "environments"
+   ]
+  },
+  "stoppentestjob": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "StopPentestJob",
+   "resources": [
+    "environments"
+   ]
+  },
+  "stoppentestthreatmodelrun": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "StopPentestThreatModelRun",
+   "resources": [
+    "environments"
+   ]
+  },
   "tagresource": {
    "conditionKeys": [
     "aws:RequestTag/${TagKey}",
@@ -380,8 +640,10 @@
    ],
    "name": "TagResource",
    "resources": [
+    "integrations",
     "supply-chain-policy",
-    "supply-chain-policy-exception"
+    "supply-chain-policy-exception",
+    "target-domain"
    ]
   },
   "untagresource": {
@@ -394,8 +656,10 @@
    ],
    "name": "UntagResource",
    "resources": [
+    "integrations",
     "supply-chain-policy",
-    "supply-chain-policy-exception"
+    "supply-chain-policy-exception",
+    "target-domain"
    ]
   },
   "updatecollector": {
@@ -429,6 +693,43 @@
     "integrations"
    ]
   },
+  "updatepentest": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "UpdatePentest",
+   "resources": [
+    "environments"
+   ]
+  },
+  "updatepentestdiscovereddomains": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "UpdatePentestDiscoveredDomains",
+   "resources": [
+    "environments"
+   ]
+  },
+  "updatepentestfinding": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "UpdatePentestFinding",
+   "resources": [
+    "environments"
+   ]
+  },
+  "updatepentestintegratedresources": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "UpdatePentestIntegratedResources",
+   "resources": [
+    "environments",
+    "integrations"
+   ]
+  },
   "updatesupplychainpolicy": {
    "flags": [
     "IsWrite"
@@ -445,6 +746,24 @@
    "name": "UpdateSupplyChainPolicyException",
    "resources": [
     "supply-chain-policy-exception"
+   ]
+  },
+  "updatetargetdomain": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "UpdateTargetDomain",
+   "resources": [
+    "target-domain"
+   ]
+  },
+  "verifytargetdomain": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "VerifyTargetDomain",
+   "resources": [
+    "target-domain"
    ]
   }
  },
@@ -500,6 +819,9 @@
   "integrations": {
    "arnFormats": [
     "arn:${Partition}:continuum:${Region}:${Account}:integrations/${IntegrationId}"
+   ],
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}"
    ]
   },
   "supply-chain-managed-policy": {
@@ -518,6 +840,14 @@
   "supply-chain-policy-exception": {
    "arnFormats": [
     "arn:${Partition}:continuum:${Region}:${Account}:supply-chain-policy-exception/${PolicyExceptionId}"
+   ],
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}"
+   ]
+  },
+  "target-domain": {
+   "arnFormats": [
+    "arn:${Partition}:continuum:${Region}:${Account}:target-domain/${TargetDomainId}"
    ],
    "conditionKeys": [
     "aws:ResourceTag/${TagKey}"

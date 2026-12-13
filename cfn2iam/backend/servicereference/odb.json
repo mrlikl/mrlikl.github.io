@@ -464,6 +464,15 @@
     "autonomous-database"
    ]
   },
+  "listautonomousdatabaserefreshableclones": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListAutonomousDatabaseRefreshableClones",
+   "resources": [
+    "autonomous-database"
+   ]
+  },
   "listautonomousdatabases": {
    "flags": [
     "IsList"
@@ -670,6 +679,15 @@
     "IsWrite"
    ],
    "name": "StartAutonomousDatabase",
+   "resources": [
+    "autonomous-database"
+   ]
+  },
+  "startautonomousdatabaserefresh": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "StartAutonomousDatabaseRefresh",
    "resources": [
     "autonomous-database"
    ]

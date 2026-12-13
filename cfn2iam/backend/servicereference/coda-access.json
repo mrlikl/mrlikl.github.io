@@ -1,0 +1,47 @@
+{
+ "actions": {
+  "issuegrantcontext": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "IssueGrantContext",
+   "resources": [
+    "capability-grant"
+   ]
+  }
+ },
+ "conditionKeys": {
+  "aws:ResourceTag/${TagKey}": [
+   "String"
+  ],
+  "coda:CapabilityArn": [
+   "ARN"
+  ],
+  "coda:DelegationArn": [
+   "ARN"
+  ],
+  "coda:GrantType": [
+   "String"
+  ],
+  "coda:LinkedAccountId": [
+   "String"
+  ]
+ },
+ "resources": {
+  "capability-grant": {
+   "arnFormats": [
+    "arn:${Partition}:coda::${Account}:capability-grant/${CapabilityGrantId}"
+   ],
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}",
+    "coda:CapabilityArn",
+    "coda:DelegationArn",
+    "coda:GrantType",
+    "coda:LinkedAccountId"
+   ]
+  }
+ },
+ "service": "coda-access",
+ "serviceName": "CODA Access",
+ "version": "v1.5"
+}
