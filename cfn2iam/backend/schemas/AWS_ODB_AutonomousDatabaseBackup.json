@@ -1,0 +1,55 @@
+{
+  "handlers": {
+    "create": {
+      "permissions": [
+        "odb:CreateAutonomousDatabaseBackup",
+        "odb:GetAutonomousDatabaseBackup",
+        "odb:TagResource",
+        "odb:ListTagsForResource",
+        "iam:CreateServiceLinkedRole"
+      ]
+    },
+    "delete": {
+      "permissions": [
+        "odb:DeleteAutonomousDatabaseBackup",
+        "odb:GetAutonomousDatabaseBackup",
+        "odb:ListTagsForResource"
+      ]
+    },
+    "list": {
+      "handlerSchema": {
+        "properties": {
+          "AutonomousDatabaseId": {
+            "description": "The unique identifier of the Autonomous Database whose backups you want to list.",
+            "maxLength": 64,
+            "minLength": 6,
+            "pattern": "^[a-zA-Z0-9_~.-]+$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "AutonomousDatabaseId"
+        ]
+      },
+      "permissions": [
+        "odb:ListAutonomousDatabaseBackups"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "odb:GetAutonomousDatabaseBackup",
+        "odb:ListTagsForResource"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "odb:UpdateAutonomousDatabaseBackup",
+        "odb:GetAutonomousDatabaseBackup",
+        "odb:TagResource",
+        "odb:UntagResource",
+        "odb:ListTagsForResource"
+      ]
+    }
+  },
+  "typeName": "AWS::ODB::AutonomousDatabaseBackup"
+}

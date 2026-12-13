@@ -1,0 +1,52 @@
+{
+  "handlers": {
+    "create": {
+      "permissions": [
+        "odb:CreateAutonomousDatabase",
+        "odb:GetAutonomousDatabase",
+        "odb:UpdateAutonomousDatabase",
+        "odb:GetAutonomousDatabaseBackup",
+        "odb:TagResource",
+        "odb:ListTagsForResource",
+        "iam:CreateServiceLinkedRole",
+        "iam:PassRole",
+        "kms:DescribeKey",
+        "secretsmanager:DescribeSecret"
+      ],
+      "timeoutInMinutes": 1140
+    },
+    "delete": {
+      "permissions": [
+        "odb:DeleteAutonomousDatabase",
+        "odb:GetAutonomousDatabase",
+        "odb:ListTagsForResource"
+      ],
+      "timeoutInMinutes": 180
+    },
+    "list": {
+      "permissions": [
+        "odb:ListAutonomousDatabases"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "odb:GetAutonomousDatabase",
+        "odb:ListTagsForResource"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "odb:UpdateAutonomousDatabase",
+        "odb:GetAutonomousDatabase",
+        "odb:TagResource",
+        "odb:UntagResource",
+        "odb:ListTagsForResource",
+        "iam:PassRole",
+        "kms:DescribeKey",
+        "secretsmanager:DescribeSecret"
+      ],
+      "timeoutInMinutes": 2160
+    }
+  },
+  "typeName": "AWS::ODB::AutonomousDatabase"
+}

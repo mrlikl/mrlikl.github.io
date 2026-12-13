@@ -7,7 +7,10 @@
         "ec2:DescribeSubnets",
         "ec2:DescribeVpcs",
         "ec2:DescribeNatGateways",
+        "ec2:CreateNatGateway",
+        "ec2:DescribeAddresses",
         "ec2:AttachApplianceToNatGateway",
+        "ec2:DetachApplianceFromNatGateway",
         "ec2:CreateNetworkInterfacePermission",
         "iam:CreateServiceLinkedRole",
         "network-firewall:CreateFirewall",
@@ -17,7 +20,9 @@
         "network-firewall:AssociateSubnets",
         "network-firewall:AssociateAvailabilityZones",
         "network-firewall:AssociateFirewallPolicy",
-        "network-firewall:DescribeFirewall"
+        "network-firewall:DescribeFirewall",
+        "route53:AssociateVPCWithHostedZone",
+        "route53:DisassociateVPCFromHostedZone"
       ]
     },
     "delete": {
@@ -25,6 +30,7 @@
         "ec2:DeleteVpcEndpoints",
         "ec2:DescribeRouteTables",
         "ec2:DetachApplianceFromNatGateway",
+        "ec2:DeleteNatGateway",
         "ec2:DeleteNetworkInterfacePermission",
         "logs:DescribeLogGroups",
         "logs:DescribeResourcePolicies",
@@ -32,7 +38,8 @@
         "logs:ListLogDeliveries",
         "network-firewall:DeleteFirewall",
         "network-firewall:UntagResource",
-        "network-firewall:DescribeFirewall"
+        "network-firewall:DescribeFirewall",
+        "route53:DisassociateVPCFromHostedZone"
       ]
     },
     "list": {
@@ -48,6 +55,13 @@
     },
     "update": {
       "permissions": [
+        "ec2:DescribeNatGateways",
+        "ec2:CreateNatGateway",
+        "ec2:DescribeAddresses",
+        "ec2:AttachApplianceToNatGateway",
+        "ec2:DetachApplianceFromNatGateway",
+        "ec2:CreateNetworkInterfacePermission",
+        "ec2:DeleteNetworkInterfacePermission",
         "network-firewall:AssociateSubnets",
         "network-firewall:DisassociateSubnets",
         "network-firewall:UpdateFirewallDescription",
@@ -62,7 +76,9 @@
         "network-firewall:DisassociateAvailabilityZones",
         "network-firewall:AssociateAvailabilityZones",
         "network-firewall:UpdateAvailabilityZoneChangeProtection",
-        "network-firewall:UpdateProxySettings"
+        "network-firewall:UpdateProxySettings",
+        "route53:AssociateVPCWithHostedZone",
+        "route53:DisassociateVPCFromHostedZone"
       ]
     }
   },

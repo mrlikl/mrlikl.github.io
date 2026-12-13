@@ -1,0 +1,40 @@
+{
+  "handlers": {
+    "create": {
+      "permissions": [
+        "backup-external:GetResourceTarget",
+        "backup-external:UpdateResourceTarget",
+        "backup-external:ListTags",
+        "backup-external:TagResource",
+        "backup-external:UntagResource"
+      ]
+    },
+    "delete": {
+      "permissions": [
+        "backup-external:GetResourceTarget",
+        "backup-external:DeleteResourceTarget"
+      ]
+    },
+    "list": {
+      "permissions": [
+        "backup-external:ListResourceTargets"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "backup-external:GetResourceTarget",
+        "backup-external:ListTags"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "backup-external:GetResourceTarget",
+        "backup-external:UpdateResourceTarget",
+        "backup-external:ListTags",
+        "backup-external:TagResource",
+        "backup-external:UntagResource"
+      ]
+    }
+  },
+  "typeName": "AWS::BackupExternal::ResourceTarget"
+}

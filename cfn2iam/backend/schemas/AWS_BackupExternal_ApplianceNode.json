@@ -1,0 +1,52 @@
+{
+  "handlers": {
+    "create": {
+      "permissions": [
+        "ec2:DescribeInstances",
+        "backup-external:ListNodes",
+        "backup-external:VerifyNodes",
+        "backup-external:GetNode",
+        "backup-external:ListTags",
+        "backup-external:TagResource"
+      ]
+    },
+    "delete": {
+      "permissions": [
+        "backup-external:GetNode",
+        "backup-external:DeleteNode"
+      ]
+    },
+    "list": {
+      "handlerSchema": {
+        "properties": {
+          "ApplianceArn": {
+            "maxLength": 256,
+            "pattern": "^arn:aws[a-z0-9-]{0,30}:backup-external:[a-z0-9-]{1,30}:[0-9]{12}:appliance:[a-zA-Z0-9-]{36}$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ApplianceArn"
+        ]
+      },
+      "permissions": [
+        "backup-external:ListNodes"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "backup-external:GetNode",
+        "backup-external:ListTags"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "backup-external:GetNode",
+        "backup-external:ListTags",
+        "backup-external:TagResource",
+        "backup-external:UntagResource"
+      ]
+    }
+  },
+  "typeName": "AWS::BackupExternal::ApplianceNode"
+}

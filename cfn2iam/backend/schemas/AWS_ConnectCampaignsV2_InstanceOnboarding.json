@@ -1,0 +1,56 @@
+{
+  "handlers": {
+    "create": {
+      "permissions": [
+        "connect-campaigns:StartInstanceOnboardingJob",
+        "connect-campaigns:GetInstanceOnboardingJobStatus",
+        "connect-campaigns:GetConnectInstanceConfig",
+        "connect-campaigns:DeleteInstanceOnboardingJob",
+        "connect:DescribeInstance",
+        "iam:CreateServiceLinkedRole",
+        "iam:PutRolePolicy",
+        "kms:DescribeKey",
+        "kms:CreateGrant",
+        "events:PutRule",
+        "events:PutTargets"
+      ],
+      "timeoutInMinutes": 30
+    },
+    "delete": {
+      "permissions": [
+        "connect-campaigns:GetInstanceOnboardingJobStatus",
+        "connect-campaigns:DeleteInstanceOnboardingJob",
+        "connect-campaigns:GetConnectInstanceConfig",
+        "connect-campaigns:DeleteConnectInstanceConfig",
+        "connect-campaigns:ListCampaigns",
+        "iam:DeleteServiceLinkedRole",
+        "iam:DeleteRolePolicy",
+        "events:DeleteRule",
+        "events:RemoveTargets",
+        "kms:RetireGrant"
+      ],
+      "timeoutInMinutes": 30
+    },
+    "list": {
+      "handlerSchema": {
+        "properties": {
+          "ConnectInstanceId": {
+            "$ref": "resource-schema.json#/properties/ConnectInstanceId"
+          }
+        },
+        "required": [
+          "ConnectInstanceId"
+        ]
+      },
+      "permissions": [
+        "connect-campaigns:GetConnectInstanceConfig"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "connect-campaigns:GetConnectInstanceConfig"
+      ]
+    }
+  },
+  "typeName": "AWS::ConnectCampaignsV2::InstanceOnboarding"
+}

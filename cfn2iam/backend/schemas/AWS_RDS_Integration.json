@@ -7,13 +7,18 @@
         "rds:AddTagsToResource",
         "kms:CreateGrant",
         "kms:DescribeKey",
-        "redshift:CreateInboundIntegration"
+        "redshift:CreateInboundIntegration",
+        "s3tables:GetTableBucket",
+        "s3tables:CreateNamespace",
+        "s3tables:DeleteNamespace"
       ]
     },
     "delete": {
       "permissions": [
         "rds:DeleteIntegration",
-        "rds:DescribeIntegrations"
+        "rds:DescribeIntegrations",
+        "s3tables:GetTableBucket",
+        "s3tables:DeleteNamespace"
       ]
     },
     "list": {
@@ -31,7 +36,10 @@
         "rds:DescribeIntegrations",
         "rds:AddTagsToResource",
         "rds:RemoveTagsFromResource",
-        "rds:ModifyIntegration"
+        "rds:ModifyIntegration",
+        "s3tables:GetTableBucket",
+        "s3tables:CreateNamespace",
+        "s3tables:DeleteNamespace"
       ]
     }
   },
