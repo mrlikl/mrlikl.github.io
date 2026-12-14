@@ -448,6 +448,73 @@ table.dataTable > tbody > tr > td.min-price {
   text-decoration: underline;
 }
 
+/* About: static explainer under the tool, for readers and search engines */
+.about {
+  margin-top: 32px;
+}
+
+.about h2 {
+  margin: 0 0 14px;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.about-grid > div {
+  padding: 16px 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.2s ease;
+}
+
+.about-grid > div:hover {
+  border-color: var(--border-strong);
+}
+
+.about h3 {
+  margin: 0 0 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.about p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+.about a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.about a:hover {
+  text-decoration: underline;
+}
+
+.footer-links {
+  margin-bottom: 6px;
+}
+
+.footer-links span {
+  margin: 0 6px;
+}
+
+@media (max-width: 720px) {
+  .about-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* Responsive */
 @media (max-width: 900px) {
   .brand-divider,

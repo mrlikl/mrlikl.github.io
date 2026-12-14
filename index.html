@@ -3,7 +3,19 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>mrlikl.github.io</title>
+    <title>Murali Krishnan · AWS platform engineering tools</title>
+    <meta
+      name="description"
+      content="AWS platform engineer. Builds cfn2iam, least-privilege IAM policies for CloudFormation before you deploy, and ec2prices, EC2 on-demand prices across regions."
+    />
+    <link rel="canonical" href="https://mrlikl.github.io/" />
+    <meta property="og:title" content="Murali Krishnan · AWS platform engineering tools" />
+    <meta
+      property="og:description"
+      content="cfn2iam: least-privilege IAM policies for CloudFormation, before you deploy. ec2prices: EC2 on-demand prices across regions."
+    />
+    <meta property="og:url" content="https://mrlikl.github.io/" />
+    <meta property="og:type" content="website" />
 
     <!-- Analytics -->
     <script
@@ -16,6 +28,14 @@
         dataLayer.push(arguments);
       }
       gtag("js", new Date());
+      // Open any page of this site once with ?ga=off to stop counting this browser in
+      // Analytics (it stays off until ?ga=on).
+      try {
+        var gaFlag = new URLSearchParams(location.search).get("ga");
+        if (gaFlag === "off") localStorage.setItem("ga-off", "1");
+        if (gaFlag === "on") localStorage.removeItem("ga-off");
+        if (localStorage.getItem("ga-off")) window["ga-disable-G-9M3S5VZ6C5"] = true;
+      } catch (e) {}
       gtag("config", "G-9M3S5VZ6C5");
     </script>
 
@@ -64,6 +84,10 @@
             about reverse engineering and automating things that makes sense to
             be automated. I travel at times and thrive on adventure.
           </p>
+          <nav class="hero-tools" aria-label="Tools">
+            <a class="tool-link" href="/cfn2iam/"><strong>cfn2iam</strong> Least-privilege IAM for CloudFormation</a>
+            <a class="tool-link" href="/ec2prices/"><strong>ec2prices</strong> EC2 prices across regions</a>
+          </nav>
           <div class="social-bar">
             <!-- Injected via JS -->
           </div>

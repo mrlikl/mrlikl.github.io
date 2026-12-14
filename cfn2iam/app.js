@@ -78,6 +78,8 @@ class CFNIAMGenerator {
     this.initialResourcesHTML = document.getElementById("resourcesOutput").innerHTML;
     // The core's wording for why an action stays on "*"; null until a core with scoping has loaded.
     this.scoping = null;
+    // Where the template came from, for Analytics: pasted, upload, example_cfn or example_sam.
+    this.templateSource = "pasted";
     this.runtime = new CoreRuntime((state, message) => this.setRuntimeStatus(state, message));
     this.initializeEventListeners();
   }
@@ -134,6 +136,9 @@ class CFNIAMGenerator {
       });
     });
 
+    document.getElementById("templateInput").addEventListener("input", () => {
+      this.templateSource = "pasted";
+    });
     document.getElementById("templateInput").addEventListener("keydown", (e) => {
       if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) this.generatePolicy();
     });
@@ -241,8 +246,10 @@ class CFNIAMGenerator {
       const result = await this.runAnalysis(() => this.runtime.analyzeResourceType(resourceType, allowDelete, scope));
       this.displaySingleResourcePolicyResult(resourceType, result);
       this.reportResult(`Generated the policy for ${resourceType}${result.sam ? ` (${result.resource_types.length} resource types)` : ""}`);
+      track("generate_policy", { mode: "single", scoped: yesNo(scope.account), allow_deletes: yesNo(allowDelete) });
     } catch (error) {
       this.showError(`Error: ${firstLine(error)}`);
+      track("generate_failed", { mode: "single", reason: "error" });
     }
   }
 
@@ -352,6 +359,7 @@ class CFNIAMGenerator {
     const reader = new FileReader();
     reader.onload = (e) => {
       document.getElementById("templateInput").value = e.target.result;
+      this.templateSource = "upload";
       this.showSuccess(`Loaded file: ${file.name}`);
     };
     reader.readAsText(file);
@@ -394,12 +402,22 @@ class CFNIAMGenerator {
       const result = await this.runAnalysis(() => this.runtime.analyzeTemplate(templateText, allowDelete, scope));
       if (result.resource_types.length === 0) {
         this.showError("No valid AWS resources found in template");
+        track("generate_failed", { mode: "template", reason: "no_resources", source: this.templateSource });
         return;
       }
       this.displayResults(result);
       this.reportResult(`Generated the policy for ${result.resource_types.length} resource types`);
+      track("generate_policy", {
+        mode: "template",
+        source: this.templateSource,
+        resource_types: result.resource_types.length,
+        sam: yesNo(result.sam_resources.length),
+        scoped: yesNo(scope.account),
+        allow_deletes: yesNo(allowDelete),
+      });
     } catch (error) {
       this.showError(`Error: ${firstLine(error)}`);
+      track("generate_failed", { mode: "template", reason: "error", source: this.templateSource });
     }
   }
 
@@ -436,6 +454,7 @@ class CFNIAMGenerator {
     };
 
     document.getElementById("templateInput").value = JSON.stringify(example, null, 2);
+    this.templateSource = "example_cfn";
     this.showSuccess("Loaded example template with an EC2 instance");
   }
 
@@ -529,6 +548,7 @@ class CFNIAMGenerator {
     };
 
     document.getElementById("templateInput").value = JSON.stringify(samExample, null, 2);
+    this.templateSource = "example_sam";
     this.showSuccess("Loaded SAM example with Function, API, SimpleTable, and StateMachine");
   }
 
@@ -606,6 +626,7 @@ function copyToClipboard(elementId) {
   let text;
 
   if (elementId === "policyOutput") {
+    track("copy_policy");
     // Look inside the code-block for the pre element
     const codeBlock = element.querySelector(".code-block");
     const preElement = codeBlock ? codeBlock.querySelector("#policyJson") : null;
@@ -659,6 +680,16 @@ function flashCopied(btn) {
   setTimeout(() => {
     btn.textContent = originalText;
   }, 2000);
+}
+
+// A Google Analytics event (gtag is set up in index.html). Only counts and yes/no flags:
+// never the template, resource or file names, the account ID or the region.
+function track(name, params = {}) {
+  if (typeof gtag === "function") gtag("event", name, params);
+}
+
+function yesNo(value) {
+  return value ? "yes" : "no";
 }
 
 function escapeHTML(value) {

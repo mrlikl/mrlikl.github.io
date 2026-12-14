@@ -29,7 +29,7 @@ Live at [mrlikl.github.io/cfn2iam](https://mrlikl.github.io/cfn2iam/). The same 
   - `pypi.org` and `files.pythonhosted.org`: the pinned cfn2iam release.
   - `cdn.jsdelivr.net`: the Pyodide runtime.
   - `fonts.googleapis.com` and `fonts.gstatic.com`: fonts.
-  - `www.googletagmanager.com`: Google Analytics (gtag, measurement ID `G-9M3S5VZ6C5`) is loaded on this page, and the site's other pages. The page's code does not pass it the template. What Google Analytics itself collects (page views, and whatever its default measurement settings include) is configured in the Analytics property, not in this repository.
+  - `www.googletagmanager.com`: Google Analytics (gtag, measurement ID `G-9M3S5VZ6C5`) is loaded on this page, and the site's other pages. The page's code sends it three events, with counts and yes/no flags only: `generate_policy` (template or single-resource mode; whether the template was pasted, uploaded or an example; how many resource types; whether it had SAM resources, was scoped or allowed deletes), `generate_failed` (mode, and whether the template had no resources or the core returned an error) and `copy_policy`. It never passes the template, resource or file names, the account ID or the region. What Google Analytics itself collects (page views, and whatever its default measurement settings include) is configured in the Analytics property, not in this repository. To stop Analytics in your browser for the whole site, open any page once with `?ga=off`; `?ga=on` turns it back on.
 
 ## How it compares
 

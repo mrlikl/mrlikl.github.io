@@ -12,7 +12,14 @@
         dataLayer.push(arguments);
       }
       gtag("js", new Date());
-
+      // Open any page of this site once with ?ga=off to stop counting this browser in
+      // Analytics (it stays off until ?ga=on).
+      try {
+        var gaFlag = new URLSearchParams(location.search).get("ga");
+        if (gaFlag === "off") localStorage.setItem("ga-off", "1");
+        if (gaFlag === "on") localStorage.removeItem("ga-off");
+        if (localStorage.getItem("ga-off")) window["ga-disable-G-9M3S5VZ6C5"] = true;
+      } catch (e) {}
       gtag("config", "G-9M3S5VZ6C5");
     </script>
     <meta charset="UTF-8" />
@@ -22,6 +29,14 @@
       name="description"
       content="Compare AWS EC2 Linux on-demand prices for every instance type across regions, per hour, per vCPU or per GiB, with the cheapest region highlighted. Updated weekly."
     />
+    <link rel="canonical" href="https://mrlikl.github.io/ec2prices/" />
+    <meta property="og:title" content="ec2prices · EC2 Linux on-demand prices across regions" />
+    <meta
+      property="og:description"
+      content="Every EC2 instance type's Linux on-demand price across regions, per hour, per vCPU or per GiB, with the cheapest region highlighted."
+    />
+    <meta property="og:url" content="https://mrlikl.github.io/ec2prices/" />
+    <meta property="og:type" content="website" />
     <link
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234f46e5' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='4' width='16' height='16' rx='2'/%3E%3Crect x='9' y='9' width='6' height='6'/%3E%3Cpath d='M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3'/%3E%3C/svg%3E"
@@ -95,9 +110,34 @@
           <tbody><tr><td class="loading-cell">Loading prices…</td></tr></tbody>
         </table>
       </div>
+
+      <section class="about" aria-labelledby="about-title">
+        <h2 id="about-title">About these prices</h2>
+        <div class="about-grid">
+          <div>
+            <h3>What the table shows</h3>
+            <p>The hourly on-demand price in USD of every EC2 instance type, for Linux on shared tenancy with no licence or pre-installed software, next to its vCPUs, memory, processor and architecture. The cheapest region for each instance type is highlighted. Spot, Savings Plans and Reserved Instance prices are not included.</p>
+          </div>
+          <div>
+            <h3>Comparing instance types</h3>
+            <p>Per vCPU and Per GiB divide the hourly price by the instance's vCPUs or memory, so sizes and families compare on cost per unit: Graviton (Arm) against x86 at the same size, or compute-optimised against general purpose.</p>
+          </div>
+          <div>
+            <h3>Regions and updates</h3>
+            <p>us-east-1 (N. Virginia), us-east-2 (Ohio), us-west-1 (N. California), us-west-2 (Oregon), ca-central-1 (Canada), eu-central-1 (Frankfurt), eu-west-1 (Ireland), ap-south-1 (Mumbai), ap-southeast-1 (Singapore) and ap-southeast-2 (Sydney). A GitHub Actions workflow reads the AWS Price List API weekly; the date at the top says when the data last changed.</p>
+          </div>
+          <div>
+            <h3>Use the data</h3>
+            <p>Prices and specs are plain JSON and free to use: <a href="data/instances.json">instances.json</a> for specs, and one price file per region in <a href="https://github.com/mrlikl/mrlikl.github.io/tree/main/ec2prices/data" target="_blank" rel="noopener">data/prices</a>.</p>
+          </div>
+        </div>
+      </section>
     </main>
 
     <footer class="footer">
+      <nav class="footer-links" aria-label="More tools">
+        <a href="/">mrlikl.github.io</a><span aria-hidden="true">·</span><a href="/cfn2iam/">cfn2iam: least-privilege IAM for CloudFormation</a>
+      </nav>
       Vibe coded by <a href="https://github.com/mrlikl" target="_blank" rel="noopener">mrlikl</a> with Claude ❤️
     </footer>
 

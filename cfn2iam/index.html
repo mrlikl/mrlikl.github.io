@@ -12,6 +12,14 @@
         dataLayer.push(arguments);
       }
       gtag("js", new Date());
+      // Open any page of this site once with ?ga=off to stop counting this browser in
+      // Analytics (it stays off until ?ga=on).
+      try {
+        var gaFlag = new URLSearchParams(location.search).get("ga");
+        if (gaFlag === "off") localStorage.setItem("ga-off", "1");
+        if (gaFlag === "on") localStorage.removeItem("ga-off");
+        if (localStorage.getItem("ga-off")) window["ga-disable-G-9M3S5VZ6C5"] = true;
+      } catch (e) {}
       gtag("config", "G-9M3S5VZ6C5");
     </script>
 
@@ -29,6 +37,7 @@
     />
     <meta property="og:url" content="https://mrlikl.github.io/cfn2iam/" />
     <meta property="og:type" content="website" />
+    <link rel="canonical" href="https://mrlikl.github.io/cfn2iam/" />
     <link
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234f46e5' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/%3E%3Cpath d='m9 12 2 2 4-4'/%3E%3C/svg%3E"
@@ -198,11 +207,36 @@
           </div>
         </div>
       </section>
+
+      <section class="about" aria-labelledby="about-title">
+        <h2 id="about-title">What IAM permissions does a CloudFormation stack need?</h2>
+        <div class="about-grid">
+          <div>
+            <h3>Why not AdministratorAccess</h3>
+            <p>Working out the minimum by hand means reading the docs for every resource type in the template, so most pipelines deploy with far more permission than they need. IAM Access Analyzer can generate a policy, but from CloudTrail: the role has to deploy with broad permissions first. cfn2iam reads the template instead, so you have the policy before the first deploy.</p>
+          </div>
+          <div>
+            <h3>What you get</h3>
+            <p>An Allow statement with the actions the create, read, update and list handlers need, from the resource schemas CloudFormation publishes, with SAM resources expanded to what they create. Actions only a delete needs go in an explicit Deny unless you turn on Allow deletes. Add an account ID, and optionally a region, to scope resource ARNs to them.</p>
+          </div>
+          <div>
+            <h3>Limits</h3>
+            <p>The policy is only as complete as AWS's schemas, so try it on a non-production stack first. Resource names are never scoped, and custom resources are skipped. The template is analysed in your browser and never sent to a server.</p>
+          </div>
+          <div>
+            <h3>Use it in CI</h3>
+            <p>The same logic ships as a CLI (<code>pip install cfn2iam</code>, then <code>cfn2iam template.yaml</code>) and as a <a href="https://github.com/marketplace/actions/cfn2iam-iam-permission-check" target="_blank" rel="noopener">GitHub Action</a> that checks the permissions your templates need against the deploy role's policy on every pull request. <a href="https://github.com/mrlikl/cfn2iam#use-it-in-ci" target="_blank" rel="noopener">Set it up</a>.</p>
+          </div>
+        </div>
+      </section>
     </main>
 
     <div class="toasts" id="toasts" aria-live="polite"></div>
 
     <footer class="footer">
+      <nav class="footer-links" aria-label="More tools">
+        <a href="/">mrlikl.github.io</a><span aria-hidden="true">·</span><a href="/ec2prices/">ec2prices: EC2 prices across regions</a>
+      </nav>
       Vibe coded by <a href="https://github.com/mrlikl" target="_blank" rel="noopener">mrlikl</a> with Claude ❤️
     </footer>
 
