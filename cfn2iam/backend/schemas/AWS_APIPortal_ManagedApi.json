@@ -1,0 +1,35 @@
+{
+  "handlers": {
+    "create": {
+      "permissions": [
+        "apiportal:CreateManagedApi",
+        "apiportal:GetManagedApi",
+        "apiportal:TagResource"
+      ]
+    },
+    "delete": {
+      "permissions": [
+        "apiportal:DeleteManagedApi",
+        "apiportal:GetManagedApi"
+      ]
+    },
+    "list": {
+      "permissions": [
+        "apiportal:ListManagedApis"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "apiportal:GetManagedApi"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "apiportal:GetManagedApi",
+        "apiportal:TagResource",
+        "apiportal:UntagResource"
+      ]
+    }
+  },
+  "typeName": "AWS::APIPortal::ManagedApi"
+}

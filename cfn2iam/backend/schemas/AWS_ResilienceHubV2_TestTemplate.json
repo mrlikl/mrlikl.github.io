@@ -1,0 +1,35 @@
+{
+  "handlers": {
+    "create": {
+      "permissions": [
+        "resiliencehub:CreateTestTemplate",
+        "resiliencehub:TagResource"
+      ]
+    },
+    "delete": {
+      "permissions": [
+        "resiliencehub:DeleteTestTemplate"
+      ]
+    },
+    "list": {
+      "permissions": [
+        "resiliencehub:ListTestTemplates"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "resiliencehub:GetTestTemplate"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "resiliencehub:UpdateTestTemplate",
+        "resiliencehub:CreateTestTemplateVersion",
+        "resiliencehub:GetTestTemplate",
+        "resiliencehub:TagResource",
+        "resiliencehub:UntagResource"
+      ]
+    }
+  },
+  "typeName": "AWS::ResilienceHubV2::TestTemplate"
+}

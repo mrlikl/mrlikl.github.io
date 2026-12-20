@@ -1,0 +1,37 @@
+{
+  "handlers": {
+    "create": {
+      "permissions": [
+        "apiportal:PutProductSharingPolicy",
+        "apiportal:GetProductSharingPolicy",
+        "apiportal:TagResource"
+      ]
+    },
+    "delete": {
+      "permissions": [
+        "apiportal:DeleteProductSharingPolicy",
+        "apiportal:GetProductSharingPolicy"
+      ]
+    },
+    "list": {
+      "permissions": [
+        "apiportal:ListProducts",
+        "apiportal:GetProductSharingPolicy"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "apiportal:GetProductSharingPolicy"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "apiportal:PutProductSharingPolicy",
+        "apiportal:GetProductSharingPolicy",
+        "apiportal:TagResource",
+        "apiportal:UntagResource"
+      ]
+    }
+  },
+  "typeName": "AWS::APIPortal::ProductSharingPolicy"
+}

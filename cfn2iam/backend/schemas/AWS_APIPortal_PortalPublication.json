@@ -1,0 +1,33 @@
+{
+  "handlers": {
+    "create": {
+      "permissions": [
+        "apiportal:GetPortal",
+        "apiportal:UpdatePortalPublishStatus"
+      ]
+    },
+    "delete": {
+      "permissions": [
+        "apiportal:GetPortal",
+        "apiportal:UpdatePortalPublishStatus"
+      ]
+    },
+    "list": {
+      "permissions": [
+        "apiportal:ListPortals"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "apiportal:GetPortal"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "apiportal:GetPortal",
+        "apiportal:UpdatePortalPublishStatus"
+      ]
+    }
+  },
+  "typeName": "AWS::APIPortal::PortalPublication"
+}

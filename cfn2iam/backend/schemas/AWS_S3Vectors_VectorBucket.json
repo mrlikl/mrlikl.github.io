@@ -5,7 +5,12 @@
         "s3vectors:GetVectorBucket",
         "s3vectors:CreateVectorBucket",
         "s3vectors:TagResource",
-        "kms:GenerateDataKey"
+        "s3vectors:PutVectorBucketLogging",
+        "kms:GenerateDataKey",
+        "s3:ListBucket",
+        "s3:GetBucketLocation",
+        "s3:GetEncryptionConfiguration",
+        "s3:GetBucketObjectLockConfiguration"
       ]
     },
     "delete": {
@@ -22,6 +27,7 @@
     "read": {
       "permissions": [
         "s3vectors:GetVectorBucket",
+        "s3vectors:GetVectorBucketLogging",
         "s3vectors:ListTagsForResource"
       ]
     },
@@ -30,7 +36,13 @@
         "s3vectors:GetVectorBucket",
         "s3vectors:TagResource",
         "s3vectors:UntagResource",
-        "s3vectors:ListTagsForResource"
+        "s3vectors:ListTagsForResource",
+        "s3vectors:PutVectorBucketLogging",
+        "s3vectors:GetVectorBucketLogging",
+        "s3:ListBucket",
+        "s3:GetBucketLocation",
+        "s3:GetEncryptionConfiguration",
+        "s3:GetBucketObjectLockConfiguration"
       ]
     }
   },

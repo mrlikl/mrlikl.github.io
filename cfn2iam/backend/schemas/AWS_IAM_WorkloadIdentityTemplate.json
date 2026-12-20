@@ -1,0 +1,62 @@
+{
+  "handlers": {
+    "create": {
+      "permissions": [
+        "iam:CreateWorkloadIdentityTemplate",
+        "iam:AssociateWorkloadIdentityTemplate",
+        "iam:GetWorkloadIdentityTemplate",
+        "iam:PutWorkloadIdentityTemplateAttestationPolicy",
+        "iam:TagWorkloadIdentityTemplate"
+      ]
+    },
+    "delete": {
+      "permissions": [
+        "iam:GetWorkloadIdentityTemplate",
+        "iam:DeleteWorkloadIdentityTemplate",
+        "iam:DisassociateWorkloadIdentityTemplate"
+      ]
+    },
+    "list": {
+      "handlerSchema": {
+        "properties": {
+          "ResourceScope": {
+            "enum": [
+              "ACCOUNT",
+              "ORGANIZATION"
+            ],
+            "type": "string"
+          },
+          "WorkloadIdentityProviderArn": {
+            "maxLength": 2048,
+            "minLength": 20,
+            "pattern": "^arn:aws(?:-[a-z]+)*:iam::(?:[0-9]{12}|o-[a-z0-9]{10,32}):workload-identity-provider/[A-Za-z0-9_.-]{1,128}$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "WorkloadIdentityProviderArn",
+          "ResourceScope"
+        ]
+      },
+      "permissions": [
+        "iam:ListWorkloadIdentityTemplates"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "iam:GetWorkloadIdentityTemplate",
+        "iam:GetWorkloadIdentityTemplateAttestationPolicy"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "iam:GetWorkloadIdentityTemplate",
+        "iam:PutWorkloadIdentityTemplateAttestationPolicy",
+        "iam:DeleteWorkloadIdentityTemplateAttestationPolicy",
+        "iam:TagWorkloadIdentityTemplate",
+        "iam:UntagWorkloadIdentityTemplate"
+      ]
+    }
+  },
+  "typeName": "AWS::IAM::WorkloadIdentityTemplate"
+}
