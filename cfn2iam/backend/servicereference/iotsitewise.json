@@ -656,6 +656,21 @@
     "pipeline"
    ]
   },
+  "deletepipelineexecutionartifacts": {
+   "flags": [
+    "IsDataPlane",
+    "IsWrite"
+   ],
+   "name": "DeletePipelineExecutionArtifacts",
+   "resourceConditionKeys": {
+    "pipeline": [
+     "aws:ResourceTag/${TagKey}"
+    ]
+   },
+   "resources": [
+    "pipeline"
+   ]
+  },
   "deleteportal": {
    "flags": [
     "IsWrite"
@@ -1139,6 +1154,9 @@
    ]
   },
   "executequery": {
+   "flags": [
+    "IsDataPlane"
+   ],
    "name": "ExecuteQuery",
    "resources": []
   },
@@ -1821,6 +1839,21 @@
    ],
    "name": "PutStorageConfiguration",
    "resources": []
+  },
+  "redrivepipelineexecution": {
+   "flags": [
+    "IsDataPlane",
+    "IsWrite"
+   ],
+   "name": "RedrivePipelineExecution",
+   "resourceConditionKeys": {
+    "pipeline": [
+     "aws:ResourceTag/${TagKey}"
+    ]
+   },
+   "resources": [
+    "pipeline"
+   ]
   },
   "startpipelineexecution": {
    "flags": [

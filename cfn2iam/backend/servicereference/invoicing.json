@@ -60,6 +60,9 @@
    "resources": []
   },
   "getinvoicepdf": {
+   "conditionKeys": [
+    "invoicing:ContractId"
+   ],
    "name": "GetInvoicePDF",
    "resources": []
   },
@@ -80,7 +83,17 @@
    "name": "ListInvoiceCorrections",
    "resources": []
   },
+  "listinvoicelineitems": {
+   "conditionKeys": [
+    "invoicing:ContractId"
+   ],
+   "name": "ListInvoiceLineItems",
+   "resources": []
+  },
   "listinvoicesummaries": {
+   "conditionKeys": [
+    "invoicing:ContractId"
+   ],
    "name": "ListInvoiceSummaries",
    "resources": []
   },
@@ -229,6 +242,9 @@
   ],
   "aws:TagKeys": [
    "ArrayOfString"
+  ],
+  "invoicing:ContractId": [
+   "String"
   ]
  },
  "resources": {

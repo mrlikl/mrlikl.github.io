@@ -47,6 +47,7 @@
   },
   "batchputdocument": {
    "flags": [
+    "IsDataPlane",
     "IsWrite"
    ],
    "name": "BatchPutDocument",
@@ -468,12 +469,18 @@
    ]
   },
   "query": {
+   "flags": [
+    "IsDataPlane"
+   ],
    "name": "Query",
    "resources": [
     "index"
    ]
   },
   "retrieve": {
+   "flags": [
+    "IsDataPlane"
+   ],
    "name": "Retrieve",
    "resources": [
     "index"

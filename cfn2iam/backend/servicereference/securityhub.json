@@ -238,6 +238,28 @@
     "hub"
    ]
   },
+  "createproviderdeployment": {
+   "conditionKeys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CreateProviderDeployment",
+   "resources": []
+  },
+  "createprovidertenant": {
+   "conditionKeys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CreateProviderTenant",
+   "resources": []
+  },
   "createticketv2": {
    "flags": [
     "IsWrite"
@@ -344,6 +366,24 @@
    "name": "DeleteMembers",
    "resources": [
     "hub"
+   ]
+  },
+  "deleteproviderdeployment": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DeleteProviderDeployment",
+   "resources": [
+    "provider-deployment"
+   ]
+  },
+  "deleteprovidertenant": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DeleteProviderTenant",
+   "resources": [
+    "provider-tenant"
    ]
   },
   "describeactiontargets": {
@@ -676,6 +716,18 @@
     "hub"
    ]
   },
+  "getproviderdeployment": {
+   "name": "GetProviderDeployment",
+   "resources": [
+    "provider-deployment"
+   ]
+  },
+  "getprovidertenant": {
+   "name": "GetProviderTenant",
+   "resources": [
+    "provider-tenant"
+   ]
+  },
   "getrecommendedpolicyv2": {
    "name": "GetRecommendedPolicyV2",
    "resources": [
@@ -881,6 +933,20 @@
     "hub"
    ]
   },
+  "listproviderdeployments": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListProviderDeployments",
+   "resources": []
+  },
+  "listprovidertenants": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListProviderTenants",
+   "resources": []
+  },
   "listsecuritycontroldefinitions": {
    "flags": [
     "IsList"
@@ -900,7 +966,9 @@
    "resources": [
     "automation-rule",
     "configuration-policy",
-    "hub"
+    "hub",
+    "provider-deployment",
+    "provider-tenant"
    ]
   },
   "putcspmorganizationsimportstatus": {
@@ -911,6 +979,13 @@
    "resources": [
     "hub"
    ]
+  },
+  "putproviderparameters": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "PutProviderParameters",
+   "resources": []
   },
   "sendfindingevents": {
    "name": "SendFindingEvents",
@@ -951,6 +1026,15 @@
     "hubv2"
    ]
   },
+  "startproviderdeployment": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "StartProviderDeployment",
+   "resources": [
+    "provider-deployment"
+   ]
+  },
   "tagresource": {
    "flags": [
     "IsTaggingOnly",
@@ -965,7 +1049,9 @@
     "connector",
     "connectorv2",
     "hub",
-    "hubv2"
+    "hubv2",
+    "provider-deployment",
+    "provider-tenant"
    ]
   },
   "untagresource": {
@@ -982,7 +1068,9 @@
     "connector",
     "connectorv2",
     "hub",
-    "hubv2"
+    "hubv2",
+    "provider-deployment",
+    "provider-tenant"
    ]
   },
   "updateactiontarget": {
@@ -1073,6 +1161,24 @@
    "name": "UpdateOrganizationConfiguration",
    "resources": [
     "hub"
+   ]
+  },
+  "updateproviderdeployment": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "UpdateProviderDeployment",
+   "resources": [
+    "provider-deployment"
+   ]
+  },
+  "updateprovidertenant": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "UpdateProviderTenant",
+   "resources": [
+    "provider-tenant"
    ]
   },
   "updatesecuritycontrol": {
@@ -1203,6 +1309,22 @@
   "product": {
    "arnFormats": [
     "arn:${Partition}:securityhub:${Region}:${Account}:product/${Company}/${ProductId}"
+   ]
+  },
+  "provider-deployment": {
+   "arnFormats": [
+    "arn:${Partition}:securityhub:${Region}:${Account}:provider-deployment/${DeploymentId}"
+   ],
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}"
+   ]
+  },
+  "provider-tenant": {
+   "arnFormats": [
+    "arn:${Partition}:securityhub:${Region}:${Account}:provider-tenant/${TenantId}"
+   ],
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}"
    ]
   }
  },

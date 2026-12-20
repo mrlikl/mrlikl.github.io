@@ -54,14 +54,19 @@
     "IsWrite"
    ],
    "name": "CreateApiCache",
-   "resources": []
+   "resources": [
+    "graphqlapi"
+   ]
   },
   "createapikey": {
    "flags": [
     "IsWrite"
    ],
    "name": "CreateApiKey",
-   "resources": []
+   "resources": [
+    "api",
+    "graphqlapi"
+   ]
   },
   "createchannelnamespace": {
    "conditionKeys": [
@@ -82,7 +87,9 @@
     "IsWrite"
    ],
    "name": "CreateDataSource",
-   "resources": []
+   "resources": [
+    "datasource"
+   ]
   },
   "createdomainname": {
    "conditionKeys": [
@@ -103,7 +110,9 @@
     "IsWrite"
    ],
    "name": "CreateFunction",
-   "resources": []
+   "resources": [
+    "function"
+   ]
   },
   "creategraphqlapi": {
    "conditionKeys": [
@@ -122,14 +131,18 @@
     "IsWrite"
    ],
    "name": "CreateResolver",
-   "resources": []
+   "resources": [
+    "graphqlapi"
+   ]
   },
   "createtype": {
    "flags": [
     "IsWrite"
    ],
    "name": "CreateType",
-   "resources": []
+   "resources": [
+    "graphqlapi"
+   ]
   },
   "deleteapi": {
    "conditionKeys": [
@@ -148,14 +161,19 @@
     "IsWrite"
    ],
    "name": "DeleteApiCache",
-   "resources": []
+   "resources": [
+    "graphqlapi"
+   ]
   },
   "deleteapikey": {
    "flags": [
     "IsWrite"
    ],
    "name": "DeleteApiKey",
-   "resources": []
+   "resources": [
+    "api",
+    "graphqlapi"
+   ]
   },
   "deletechannelnamespace": {
    "conditionKeys": [
@@ -174,7 +192,9 @@
     "IsWrite"
    ],
    "name": "DeleteDataSource",
-   "resources": []
+   "resources": [
+    "datasource"
+   ]
   },
   "deletedomainname": {
    "conditionKeys": [
@@ -193,7 +213,9 @@
     "IsWrite"
    ],
    "name": "DeleteFunction",
-   "resources": []
+   "resources": [
+    "function"
+   ]
   },
   "deletegraphqlapi": {
    "conditionKeys": [
@@ -212,7 +234,9 @@
     "IsWrite"
    ],
    "name": "DeleteResolver",
-   "resources": []
+   "resources": [
+    "graphqlapi"
+   ]
   },
   "deleteresourcepolicy": {
    "flags": [
@@ -226,7 +250,9 @@
     "IsWrite"
    ],
    "name": "DeleteType",
-   "resources": []
+   "resources": [
+    "graphqlapi"
+   ]
   },
   "disassociateapi": {
    "flags": [
@@ -305,7 +331,9 @@
     "IsWrite"
    ],
    "name": "FlushApiCache",
-   "resources": []
+   "resources": [
+    "graphqlapi"
+   ]
   },
   "getapi": {
    "conditionKeys": [
@@ -324,7 +352,9 @@
   },
   "getapicache": {
    "name": "GetApiCache",
-   "resources": []
+   "resources": [
+    "graphqlapi"
+   ]
   },
   "getchannelnamespace": {
    "conditionKeys": [
@@ -337,7 +367,9 @@
   },
   "getdatasource": {
    "name": "GetDataSource",
-   "resources": []
+   "resources": [
+    "datasource"
+   ]
   },
   "getdatasourceintrospection": {
    "name": "GetDataSourceIntrospection",
@@ -354,7 +386,9 @@
   },
   "getfunction": {
    "name": "GetFunction",
-   "resources": []
+   "resources": [
+    "function"
+   ]
   },
   "getgraphqlapi": {
    "conditionKeys": [
@@ -367,15 +401,21 @@
   },
   "getgraphqlapienvironmentvariables": {
    "name": "GetGraphqlApiEnvironmentVariables",
-   "resources": []
+   "resources": [
+    "graphqlapi"
+   ]
   },
   "getintrospectionschema": {
    "name": "GetIntrospectionSchema",
-   "resources": []
+   "resources": [
+    "graphqlapi"
+   ]
   },
   "getresolver": {
    "name": "GetResolver",
-   "resources": []
+   "resources": [
+    "graphqlapi"
+   ]
   },
   "getresourcepolicy": {
    "name": "GetResourcePolicy",
@@ -383,7 +423,9 @@
   },
   "getschemacreationstatus": {
    "name": "GetSchemaCreationStatus",
-   "resources": []
+   "resources": [
+    "graphqlapi"
+   ]
   },
   "getsourceapiassociation": {
    "name": "GetSourceApiAssociation",
@@ -393,7 +435,9 @@
   },
   "gettype": {
    "name": "GetType",
-   "resources": []
+   "resources": [
+    "graphqlapi"
+   ]
   },
   "getwebaclforresource": {
    "name": "GetWebACLForResource",
@@ -417,7 +461,10 @@
     "IsList"
    ],
    "name": "ListApiKeys",
-   "resources": []
+   "resources": [
+    "api",
+    "graphqlapi"
+   ]
   },
   "listapis": {
    "conditionKeys": [
@@ -446,7 +493,9 @@
     "IsList"
    ],
    "name": "ListDataSources",
-   "resources": []
+   "resources": [
+    "graphqlapi"
+   ]
   },
   "listdomainnames": {
    "conditionKeys": [
@@ -463,7 +512,9 @@
     "IsList"
    ],
    "name": "ListFunctions",
-   "resources": []
+   "resources": [
+    "graphqlapi"
+   ]
   },
   "listgraphqlapis": {
    "flags": [
@@ -477,14 +528,18 @@
     "IsList"
    ],
    "name": "ListResolvers",
-   "resources": []
+   "resources": [
+    "graphqlapi"
+   ]
   },
   "listresolversbyfunction": {
    "flags": [
     "IsList"
    ],
    "name": "ListResolversByFunction",
-   "resources": []
+   "resources": [
+    "graphqlapi"
+   ]
   },
   "listresourcesforwebacl": {
    "flags": [
@@ -517,7 +572,9 @@
     "IsList"
    ],
    "name": "ListTypes",
-   "resources": []
+   "resources": [
+    "graphqlapi"
+   ]
   },
   "listtypesbyassociation": {
    "flags": [
@@ -531,7 +588,9 @@
     "IsWrite"
    ],
    "name": "PutGraphqlApiEnvironmentVariables",
-   "resources": []
+   "resources": [
+    "graphqlapi"
+   ]
   },
   "putresourcepolicy": {
    "flags": [
@@ -570,7 +629,9 @@
     "IsWrite"
    ],
    "name": "StartSchemaCreation",
-   "resources": []
+   "resources": [
+    "graphqlapi"
+   ]
   },
   "startschemamerge": {
    "flags": [
@@ -633,14 +694,19 @@
     "IsWrite"
    ],
    "name": "UpdateApiCache",
-   "resources": []
+   "resources": [
+    "graphqlapi"
+   ]
   },
   "updateapikey": {
    "flags": [
     "IsWrite"
    ],
    "name": "UpdateApiKey",
-   "resources": []
+   "resources": [
+    "api",
+    "graphqlapi"
+   ]
   },
   "updatechannelnamespace": {
    "conditionKeys": [
@@ -659,7 +725,9 @@
     "IsWrite"
    ],
    "name": "UpdateDataSource",
-   "resources": []
+   "resources": [
+    "datasource"
+   ]
   },
   "updatedomainname": {
    "conditionKeys": [
@@ -678,7 +746,9 @@
     "IsWrite"
    ],
    "name": "UpdateFunction",
-   "resources": []
+   "resources": [
+    "function"
+   ]
   },
   "updategraphqlapi": {
    "conditionKeys": [
@@ -697,7 +767,9 @@
     "IsWrite"
    ],
    "name": "UpdateResolver",
-   "resources": []
+   "resources": [
+    "graphqlapi"
+   ]
   },
   "updatesourceapiassociation": {
    "flags": [
@@ -713,7 +785,9 @@
     "IsWrite"
    ],
    "name": "UpdateType",
-   "resources": []
+   "resources": [
+    "graphqlapi"
+   ]
   }
  },
  "conditionKeys": {

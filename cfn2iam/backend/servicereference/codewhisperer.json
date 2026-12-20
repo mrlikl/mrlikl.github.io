@@ -153,6 +153,18 @@
     "profile"
    ]
   },
+  "startenterprisemanagementoptin": {
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "StartEnterpriseManagementOptIn",
+   "resources": [
+    "profile"
+   ]
+  },
   "tagresource": {
    "conditionKeys": [
     "aws:RequestTag/${TagKey}",

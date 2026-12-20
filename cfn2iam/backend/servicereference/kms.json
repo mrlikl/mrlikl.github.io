@@ -99,6 +99,7 @@
     "kms:ViaService"
    ],
    "flags": [
+    "IsDataPlane",
     "IsWrite"
    ],
    "name": "Decapsulate",
@@ -170,10 +171,12 @@
     "kms:RecipientAttestation:PCR8",
     "kms:RecipientAttestation:PCR8:ServiceName",
     "kms:RecipientAttestation:PCR9",
+    "kms:RecipientAttestationDocumentAgeInSeconds",
     "kms:RequestAlias",
     "kms:ViaService"
    ],
    "flags": [
+    "IsDataPlane",
     "IsWrite"
    ],
    "name": "Decrypt",
@@ -280,10 +283,12 @@
     "kms:RecipientAttestation:PCR8",
     "kms:RecipientAttestation:PCR8:ServiceName",
     "kms:RecipientAttestation:PCR9",
+    "kms:RecipientAttestationDocumentAgeInSeconds",
     "kms:RequestAlias",
     "kms:ViaService"
    ],
    "flags": [
+    "IsDataPlane",
     "IsWrite"
    ],
    "name": "DeriveSharedSecret",
@@ -381,6 +386,7 @@
     "kms:ViaService"
    ],
    "flags": [
+    "IsDataPlane",
     "IsWrite"
    ],
    "name": "Encapsulate",
@@ -398,6 +404,7 @@
     "kms:ViaService"
    ],
    "flags": [
+    "IsDataPlane",
     "IsWrite"
    ],
    "name": "Encrypt",
@@ -469,10 +476,12 @@
     "kms:RecipientAttestation:PCR8",
     "kms:RecipientAttestation:PCR8:ServiceName",
     "kms:RecipientAttestation:PCR9",
+    "kms:RecipientAttestationDocumentAgeInSeconds",
     "kms:RequestAlias",
     "kms:ViaService"
    ],
    "flags": [
+    "IsDataPlane",
     "IsWrite"
    ],
    "name": "GenerateDataKey",
@@ -545,10 +554,12 @@
     "kms:RecipientAttestation:PCR8",
     "kms:RecipientAttestation:PCR8:ServiceName",
     "kms:RecipientAttestation:PCR9",
+    "kms:RecipientAttestationDocumentAgeInSeconds",
     "kms:RequestAlias",
     "kms:ViaService"
    ],
    "flags": [
+    "IsDataPlane",
     "IsWrite"
    ],
    "name": "GenerateDataKeyPair",
@@ -567,6 +578,7 @@
     "kms:ViaService"
    ],
    "flags": [
+    "IsDataPlane",
     "IsWrite"
    ],
    "name": "GenerateDataKeyPairWithoutPlaintext",
@@ -584,6 +596,7 @@
     "kms:ViaService"
    ],
    "flags": [
+    "IsDataPlane",
     "IsWrite"
    ],
    "name": "GenerateDataKeyWithoutPlaintext",
@@ -599,6 +612,7 @@
     "kms:ViaService"
    ],
    "flags": [
+    "IsDataPlane",
     "IsWrite"
    ],
    "name": "GenerateMac",
@@ -666,7 +680,8 @@
     "kms:RecipientAttestation:PCR7",
     "kms:RecipientAttestation:PCR8",
     "kms:RecipientAttestation:PCR8:ServiceName",
-    "kms:RecipientAttestation:PCR9"
+    "kms:RecipientAttestation:PCR9",
+    "kms:RecipientAttestationDocumentAgeInSeconds"
    ],
    "flags": [
     "IsWrite"
@@ -852,6 +867,7 @@
     "kms:ViaService"
    ],
    "flags": [
+    "IsDataPlane",
     "IsWrite"
    ],
    "name": "ReEncryptFrom",
@@ -870,6 +886,7 @@
     "kms:ViaService"
    ],
    "flags": [
+    "IsDataPlane",
     "IsWrite"
    ],
    "name": "ReEncryptTo",
@@ -960,6 +977,7 @@
     "kms:ViaService"
    ],
    "flags": [
+    "IsDataPlane",
     "IsWrite"
    ],
    "name": "Sign",
@@ -1067,6 +1085,7 @@
     "kms:ViaService"
    ],
    "flags": [
+    "IsDataPlane",
     "IsWrite"
    ],
    "name": "Verify",
@@ -1082,6 +1101,7 @@
     "kms:ViaService"
    ],
    "flags": [
+    "IsDataPlane",
     "IsWrite"
    ],
    "name": "VerifyMac",
@@ -1354,6 +1374,9 @@
   ],
   "kms:RecipientAttestation:PCR9": [
    "String"
+  ],
+  "kms:RecipientAttestationDocumentAgeInSeconds": [
+   "Numeric"
   ],
   "kms:ReplicaRegion": [
    "String"

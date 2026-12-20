@@ -1,0 +1,471 @@
+{
+ "actions": {
+  "allowvendedlogdeliveryforresource": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "AllowVendedLogDeliveryForResource",
+   "resources": [
+    "apps"
+   ]
+  },
+  "archivemetric": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "ArchiveMetric",
+   "resources": [
+    "metrics"
+   ]
+  },
+  "archiveplan": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "ArchivePlan",
+   "resources": [
+    "plans"
+   ]
+  },
+  "cancelsubscription": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CancelSubscription",
+   "resources": [
+    "apps"
+   ]
+  },
+  "createapp": {
+   "conditionKeys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CreateApp",
+   "resources": []
+  },
+  "createapppaymentregistration": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CreateAppPaymentRegistration",
+   "resources": [
+    "apps"
+   ]
+  },
+  "createbillingportalsession": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CreateBillingPortalSession",
+   "resources": [
+    "apps"
+   ]
+  },
+  "createmetric": {
+   "conditionKeys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CreateMetric",
+   "resources": [
+    "apps"
+   ]
+  },
+  "createonetimecheckoutsession": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CreateOneTimeCheckoutSession",
+   "resources": [
+    "apps",
+    "one-time-price"
+   ]
+  },
+  "createonetimeprice": {
+   "conditionKeys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CreateOneTimePrice",
+   "resources": [
+    "apps",
+    "metrics"
+   ]
+  },
+  "createplan": {
+   "conditionKeys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CreatePlan",
+   "resources": [
+    "apps",
+    "metrics",
+    "plans"
+   ]
+  },
+  "createsubscriptioncheckoutsession": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CreateSubscriptionCheckoutSession",
+   "resources": [
+    "apps",
+    "plans"
+   ]
+  },
+  "deleteapp": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DeleteApp",
+   "resources": [
+    "apps"
+   ]
+  },
+  "deleteonetimeprice": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DeleteOneTimePrice",
+   "resources": [
+    "one-time-price"
+   ]
+  },
+  "deletethirdpartycost": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DeleteThirdPartyCost",
+   "resources": [
+    "apps"
+   ]
+  },
+  "getapp": {
+   "name": "GetApp",
+   "resources": [
+    "apps"
+   ]
+  },
+  "getappinfracostsummary": {
+   "name": "GetAppInfraCostSummary",
+   "resources": [
+    "apps"
+   ]
+  },
+  "getapppaymentregistration": {
+   "name": "GetAppPaymentRegistration",
+   "resources": [
+    "apps"
+   ]
+  },
+  "getapprevenuesummary": {
+   "name": "GetAppRevenueSummary",
+   "resources": [
+    "apps",
+    "plans"
+   ]
+  },
+  "getappsubscriptionsummary": {
+   "name": "GetAppSubscriptionSummary",
+   "resources": [
+    "apps",
+    "plans"
+   ]
+  },
+  "getappusagesummary": {
+   "name": "GetAppUsageSummary",
+   "resources": [
+    "apps",
+    "metrics"
+   ]
+  },
+  "getentitlementdecision": {
+   "flags": [
+    "IsDataPlane",
+    "IsWrite"
+   ],
+   "name": "GetEntitlementDecision",
+   "resources": [
+    "apps"
+   ]
+  },
+  "getmetric": {
+   "name": "GetMetric",
+   "resources": [
+    "metrics"
+   ]
+  },
+  "getmetricusage": {
+   "name": "GetMetricUsage",
+   "resources": [
+    "apps"
+   ]
+  },
+  "getonetimeprice": {
+   "name": "GetOneTimePrice",
+   "resources": [
+    "one-time-price"
+   ]
+  },
+  "getplan": {
+   "name": "GetPlan",
+   "resources": [
+    "plans"
+   ]
+  },
+  "getplanrecommendation": {
+   "name": "GetPlanRecommendation",
+   "resources": []
+  },
+  "getsubscription": {
+   "name": "GetSubscription",
+   "resources": [
+    "apps"
+   ]
+  },
+  "getsubscriptionhistory": {
+   "name": "GetSubscriptionHistory",
+   "resources": [
+    "apps"
+   ]
+  },
+  "getthirdpartycost": {
+   "name": "GetThirdPartyCost",
+   "resources": [
+    "apps"
+   ]
+  },
+  "listapps": {
+   "name": "ListApps",
+   "resources": []
+  },
+  "listmetrics": {
+   "name": "ListMetrics",
+   "resources": [
+    "apps"
+   ]
+  },
+  "listonetimeprices": {
+   "name": "ListOneTimePrices",
+   "resources": [
+    "apps"
+   ]
+  },
+  "listplans": {
+   "name": "ListPlans",
+   "resources": [
+    "apps"
+   ]
+  },
+  "listsubscriptions": {
+   "name": "ListSubscriptions",
+   "resources": [
+    "apps"
+   ]
+  },
+  "listtagsforresource": {
+   "name": "ListTagsForResource",
+   "resources": [
+    "apps",
+    "metrics",
+    "one-time-price",
+    "plans"
+   ]
+  },
+  "listthirdpartycosts": {
+   "name": "ListThirdPartyCosts",
+   "resources": [
+    "apps"
+   ]
+  },
+  "publishdraft": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "PublishDraft",
+   "resources": [
+    "apps"
+   ]
+  },
+  "putawsserviceevent": {
+   "flags": [
+    "IsDataPlane",
+    "IsWrite"
+   ],
+   "name": "PutAwsServiceEvent",
+   "resources": [
+    "apps"
+   ]
+  },
+  "putcustomcharges": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "PutCustomCharges",
+   "resources": [
+    "apps"
+   ]
+  },
+  "putevent": {
+   "flags": [
+    "IsDataPlane",
+    "IsWrite"
+   ],
+   "name": "PutEvent",
+   "resources": [
+    "apps"
+   ]
+  },
+  "putthirdpartycost": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "PutThirdPartyCost",
+   "resources": [
+    "apps"
+   ]
+  },
+  "tagresource": {
+   "conditionKeys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
+   "flags": [
+    "IsTaggingOnly",
+    "IsWrite"
+   ],
+   "name": "TagResource",
+   "resources": [
+    "apps",
+    "metrics",
+    "one-time-price",
+    "plans"
+   ]
+  },
+  "untagresource": {
+   "conditionKeys": [
+    "aws:TagKeys"
+   ],
+   "flags": [
+    "IsTaggingOnly",
+    "IsWrite"
+   ],
+   "name": "UntagResource",
+   "resources": [
+    "apps",
+    "metrics",
+    "one-time-price",
+    "plans"
+   ]
+  },
+  "updateapp": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "UpdateApp",
+   "resources": [
+    "apps"
+   ]
+  },
+  "updateapppaymentregistration": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "UpdateAppPaymentRegistration",
+   "resources": [
+    "apps"
+   ]
+  },
+  "updatemetric": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "UpdateMetric",
+   "resources": [
+    "metrics"
+   ]
+  },
+  "updateonetimeprice": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "UpdateOneTimePrice",
+   "resources": [
+    "metrics",
+    "one-time-price"
+   ]
+  },
+  "updateplan": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "UpdatePlan",
+   "resources": [
+    "metrics",
+    "plans"
+   ]
+  }
+ },
+ "conditionKeys": {
+  "aws:RequestTag/${TagKey}": [
+   "String"
+  ],
+  "aws:ResourceTag/${TagKey}": [
+   "String"
+  ],
+  "aws:TagKeys": [
+   "ArrayOfString"
+  ]
+ },
+ "resources": {
+  "apps": {
+   "arnFormats": [
+    "arn:${Partition}:appmonetization:${Region}:${Account}:apps/${AppId}"
+   ],
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}"
+   ]
+  },
+  "metrics": {
+   "arnFormats": [
+    "arn:${Partition}:appmonetization:${Region}:${Account}:apps/${AppId}/metrics/${MetricId}"
+   ],
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}"
+   ]
+  },
+  "one-time-price": {
+   "arnFormats": [
+    "arn:${Partition}:appmonetization:${Region}:${Account}:apps/${AppId}/one-time-price/${OneTimePriceId}"
+   ],
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}"
+   ]
+  },
+  "plans": {
+   "arnFormats": [
+    "arn:${Partition}:appmonetization:${Region}:${Account}:apps/${AppId}/plans/${PlanId}"
+   ],
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}"
+   ]
+  }
+ },
+ "service": "appmonetization",
+ "serviceName": "App Monetization",
+ "version": "v1.5"
+}
