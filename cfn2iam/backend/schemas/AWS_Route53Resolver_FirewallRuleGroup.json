@@ -10,7 +10,8 @@
         "route53resolver:DeleteFirewallRule",
         "route53resolver:TagResource",
         "route53resolver:ListTagsForResource"
-      ]
+      ],
+      "timeoutInMinutes": 360
     },
     "delete": {
       "permissions": [
@@ -46,7 +47,8 @@
         "route53resolver:TagResource",
         "route53resolver:UntagResource",
         "route53resolver:ListTagsForResource"
-      ]
+      ],
+      "timeoutInMinutes": 360
     }
   },
   "typeName": "AWS::Route53Resolver::FirewallRuleGroup"

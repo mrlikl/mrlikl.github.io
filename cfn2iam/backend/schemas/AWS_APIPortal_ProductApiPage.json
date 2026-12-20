@@ -1,0 +1,48 @@
+{
+  "handlers": {
+    "create": {
+      "permissions": [
+        "apiportal:CreateProductApiPage",
+        "apiportal:GetProductApiPage",
+        "apiportal:GetManagedApi",
+        "apiportal:ListProductApiPages",
+        "apiportal:TagResource"
+      ]
+    },
+    "delete": {
+      "permissions": [
+        "apiportal:DeleteProductApiPage",
+        "apiportal:GetProductApiPage"
+      ]
+    },
+    "list": {
+      "handlerSchema": {
+        "properties": {
+          "ProductId": {
+            "$ref": "resource-schema.json#/properties/ProductId"
+          }
+        },
+        "required": [
+          "ProductId"
+        ]
+      },
+      "permissions": [
+        "apiportal:ListProductApiPages"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "apiportal:GetProductApiPage"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "apiportal:UpdateProductApiPage",
+        "apiportal:GetProductApiPage",
+        "apiportal:TagResource",
+        "apiportal:UntagResource"
+      ]
+    }
+  },
+  "typeName": "AWS::APIPortal::ProductApiPage"
+}

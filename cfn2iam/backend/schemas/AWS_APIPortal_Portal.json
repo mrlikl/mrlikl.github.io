@@ -1,0 +1,46 @@
+{
+  "handlers": {
+    "create": {
+      "permissions": [
+        "apiportal:CreatePortal",
+        "apiportal:GetPortal",
+        "apiportal:GetProduct",
+        "apiportal:TagResource",
+        "acm:DescribeCertificate",
+        "cognito-identity:DescribeIdentityPool",
+        "cognito-idp:DescribeUserPool",
+        "s3:GetObject"
+      ]
+    },
+    "delete": {
+      "permissions": [
+        "apiportal:DeletePortal",
+        "apiportal:GetPortal"
+      ]
+    },
+    "list": {
+      "permissions": [
+        "apiportal:ListPortals"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "apiportal:GetPortal"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "apiportal:UpdatePortal",
+        "apiportal:GetPortal",
+        "apiportal:GetProduct",
+        "apiportal:TagResource",
+        "apiportal:UntagResource",
+        "acm:DescribeCertificate",
+        "cognito-identity:DescribeIdentityPool",
+        "cognito-idp:DescribeUserPool",
+        "s3:GetObject"
+      ]
+    }
+  },
+  "typeName": "AWS::APIPortal::Portal"
+}

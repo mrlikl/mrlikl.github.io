@@ -1,0 +1,42 @@
+{
+  "handlers": {
+    "create": {
+      "permissions": [
+        "apiportal:PutOrganizationDiscoveryConfiguration",
+        "apiportal:GetOrganizationDiscoveryConfiguration",
+        "apiportal:TagResource",
+        "iam:CreateServiceLinkedRole",
+        "organizations:ListAWSServiceAccessForOrganization"
+      ]
+    },
+    "delete": {
+      "permissions": [
+        "apiportal:DeleteOrganizationDiscoveryConfiguration",
+        "apiportal:GetOrganizationDiscoveryConfiguration",
+        "organizations:ListAWSServiceAccessForOrganization"
+      ]
+    },
+    "list": {
+      "permissions": [
+        "apiportal:GetOrganizationDiscoveryConfiguration",
+        "organizations:ListAWSServiceAccessForOrganization"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "apiportal:GetOrganizationDiscoveryConfiguration",
+        "organizations:ListAWSServiceAccessForOrganization"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "apiportal:PutOrganizationDiscoveryConfiguration",
+        "apiportal:GetOrganizationDiscoveryConfiguration",
+        "apiportal:TagResource",
+        "apiportal:UntagResource",
+        "organizations:ListAWSServiceAccessForOrganization"
+      ]
+    }
+  },
+  "typeName": "AWS::APIPortal::OrganizationDiscoveryConfiguration"
+}

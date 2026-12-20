@@ -5,6 +5,8 @@
         "config:PutOrganizationConfigRule",
         "config:DescribeOrganizationConfigRules",
         "config:DescribeOrganizationConfigRuleStatuses",
+        "config:TagResource",
+        "config:ListTagsForResource",
         "iam:CreateServiceLinkedRole",
         "organizations:EnableAWSServiceAccess"
       ],
@@ -25,7 +27,8 @@
     "read": {
       "permissions": [
         "config:DescribeOrganizationConfigRules",
-        "config:GetOrganizationCustomRulePolicy"
+        "config:GetOrganizationCustomRulePolicy",
+        "config:ListTagsForResource"
       ]
     },
     "update": {
@@ -33,6 +36,9 @@
         "config:PutOrganizationConfigRule",
         "config:DescribeOrganizationConfigRules",
         "config:DescribeOrganizationConfigRuleStatuses",
+        "config:TagResource",
+        "config:UntagResource",
+        "config:ListTagsForResource",
         "iam:CreateServiceLinkedRole",
         "organizations:EnableAWSServiceAccess"
       ],

@@ -1,4 +1,49 @@
 {
-  "handlers": {},
+  "handlers": {
+    "create": {
+      "permissions": [
+        "medialive:CreateChannel",
+        "medialive:DescribeChannel",
+        "medialive:CreateTags",
+        "iam:PassRole",
+        "elemental-inference:AssociateFeed",
+        "elemental-inference:DisassociateFeed",
+        "elemental-inference:GetFeed"
+      ]
+    },
+    "delete": {
+      "permissions": [
+        "medialive:DeleteChannel",
+        "medialive:DescribeChannel",
+        "medialive:DescribeInput",
+        "medialive:DescribeMultiplexProgram",
+        "iam:PassRole",
+        "elemental-inference:DisassociateFeed",
+        "elemental-inference:GetFeed"
+      ]
+    },
+    "list": {
+      "permissions": [
+        "medialive:ListChannels"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "medialive:DescribeChannel"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "medialive:UpdateChannel",
+        "medialive:DescribeChannel",
+        "medialive:CreateTags",
+        "medialive:DeleteTags",
+        "iam:PassRole",
+        "elemental-inference:AssociateFeed",
+        "elemental-inference:DisassociateFeed",
+        "elemental-inference:GetFeed"
+      ]
+    }
+  },
   "typeName": "AWS::MediaLive::Channel"
 }

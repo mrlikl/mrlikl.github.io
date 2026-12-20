@@ -1,0 +1,78 @@
+{
+  "handlers": {
+    "create": {
+      "permissions": [
+        "iam:CreateWorkloadIdentityProvider",
+        "iam:GetWorkloadIdentityProvider",
+        "iam:ListWorkloadIdentityProviderOutboundSigners",
+        "iam:PutWorkloadIdentityProviderResourcePolicy",
+        "iam:CreateWorkloadIdentityProviderOutboundSigner",
+        "iam:TagWorkloadIdentityProvider",
+        "acm-pca:DescribeCertificateAuthority",
+        "acm-pca:GetCertificateAuthorityCertificate",
+        "acm-pca:CreateCertificateAuthorityAssociation",
+        "acm-pca:DeleteCertificateAuthorityAssociation"
+      ],
+      "timeoutInMinutes": 30
+    },
+    "delete": {
+      "permissions": [
+        "iam:GetWorkloadIdentityProvider",
+        "iam:ListWorkloadIdentityProviderOutboundSigners",
+        "iam:DisableWorkloadIdentityProviderOutboundSigner",
+        "iam:DeleteWorkloadIdentityProviderOutboundSigner",
+        "acm-pca:DeleteCertificateAuthorityAssociation",
+        "iam:DeleteWorkloadIdentityProvider"
+      ],
+      "timeoutInMinutes": 30
+    },
+    "list": {
+      "handlerSchema": {
+        "properties": {
+          "ResourceScope": {
+            "enum": [
+              "ACCOUNT",
+              "ORGANIZATION"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "ResourceScope"
+        ]
+      },
+      "permissions": [
+        "iam:ListWorkloadIdentityProviders"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "iam:GetWorkloadIdentityProvider",
+        "iam:GetWorkloadIdentityProviderResourcePolicy",
+        "iam:ListWorkloadIdentityProviderOutboundSigners",
+        "acm-pca:DescribeCertificateAuthority"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "iam:GetWorkloadIdentityProvider",
+        "iam:ListWorkloadIdentityProviderOutboundSigners",
+        "iam:PutWorkloadIdentityProviderResourcePolicy",
+        "iam:DeleteWorkloadIdentityProviderResourcePolicy",
+        "iam:TagWorkloadIdentityProvider",
+        "iam:UntagWorkloadIdentityProvider",
+        "iam:CreateWorkloadIdentityProviderOutboundSigner",
+        "iam:UpdateWorkloadIdentityProviderOutboundSigner",
+        "iam:DeleteWorkloadIdentityProviderOutboundSigner",
+        "iam:DisableWorkloadIdentityProviderOutboundSigner",
+        "iam:EnableWorkloadIdentityProviderOutboundSigner",
+        "acm-pca:DescribeCertificateAuthority",
+        "acm-pca:GetCertificateAuthorityCertificate",
+        "acm-pca:CreateCertificateAuthorityAssociation",
+        "acm-pca:DeleteCertificateAuthorityAssociation"
+      ],
+      "timeoutInMinutes": 30
+    }
+  },
+  "typeName": "AWS::IAM::WorkloadIdentityProvider"
+}

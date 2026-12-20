@@ -1,0 +1,36 @@
+{
+  "handlers": {
+    "create": {
+      "permissions": [
+        "apiportal:AssociateManagedApis",
+        "apiportal:DisassociateManagedApis",
+        "apiportal:ListManagedApis"
+      ]
+    },
+    "delete": {
+      "permissions": [
+        "apiportal:DisassociateManagedApis",
+        "apiportal:ListManagedApis"
+      ]
+    },
+    "list": {
+      "permissions": [
+        "apiportal:ListProducts",
+        "apiportal:ListManagedApis"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "apiportal:ListManagedApis"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "apiportal:AssociateManagedApis",
+        "apiportal:DisassociateManagedApis",
+        "apiportal:ListManagedApis"
+      ]
+    }
+  },
+  "typeName": "AWS::APIPortal::ProductManagedApiAssociation"
+}

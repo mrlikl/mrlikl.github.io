@@ -1,0 +1,37 @@
+{
+  "handlers": {
+    "create": {
+      "permissions": [
+        "apiportal:PutDiscoveryConfiguration",
+        "apiportal:GetDiscoveryConfiguration",
+        "apiportal:TagResource",
+        "iam:CreateServiceLinkedRole"
+      ]
+    },
+    "delete": {
+      "permissions": [
+        "apiportal:DeleteDiscoveryConfiguration",
+        "apiportal:GetDiscoveryConfiguration"
+      ]
+    },
+    "list": {
+      "permissions": [
+        "apiportal:GetDiscoveryConfiguration"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "apiportal:GetDiscoveryConfiguration"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "apiportal:PutDiscoveryConfiguration",
+        "apiportal:GetDiscoveryConfiguration",
+        "apiportal:TagResource",
+        "apiportal:UntagResource"
+      ]
+    }
+  },
+  "typeName": "AWS::APIPortal::DiscoveryConfiguration"
+}

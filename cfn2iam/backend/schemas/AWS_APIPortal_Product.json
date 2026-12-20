@@ -1,0 +1,36 @@
+{
+  "handlers": {
+    "create": {
+      "permissions": [
+        "apiportal:CreateProduct",
+        "apiportal:GetProduct",
+        "apiportal:TagResource"
+      ]
+    },
+    "delete": {
+      "permissions": [
+        "apiportal:DeleteProduct",
+        "apiportal:GetProduct"
+      ]
+    },
+    "list": {
+      "permissions": [
+        "apiportal:ListProducts"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "apiportal:GetProduct"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "apiportal:UpdateProduct",
+        "apiportal:GetProduct",
+        "apiportal:TagResource",
+        "apiportal:UntagResource"
+      ]
+    }
+  },
+  "typeName": "AWS::APIPortal::Product"
+}
