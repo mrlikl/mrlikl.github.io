@@ -1,6 +1,9 @@
 {
  "actions": {
   "getrawmessagecontent": {
+   "flags": [
+    "IsDataPlane"
+   ],
    "name": "GetRawMessageContent",
    "resources": [
     "RawMessage"
@@ -8,6 +11,7 @@
   },
   "putrawmessagecontent": {
    "flags": [
+    "IsDataPlane",
     "IsWrite"
    ],
    "name": "PutRawMessageContent",

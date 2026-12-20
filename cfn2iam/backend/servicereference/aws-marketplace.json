@@ -404,6 +404,18 @@
     "Offer"
    ]
   },
+  "getprincipaloffer": {
+   "name": "GetPrincipalOffer",
+   "resources": [
+    "PrincipalOffer"
+   ]
+  },
+  "getprincipalofferterms": {
+   "name": "GetPrincipalOfferTerms",
+   "resources": [
+    "PrincipalOffer"
+   ]
+  },
   "getproduct": {
    "name": "GetProduct",
    "resources": [
@@ -1213,6 +1225,11 @@
   "OfferSet": {
    "arnFormats": [
     "arn:${Partition}:aws-marketplace:::catalog/${CatalogName}/offerSet/${OfferSetId}"
+   ]
+  },
+  "PrincipalOffer": {
+   "arnFormats": [
+    "arn:${Partition}:aws-marketplace:::catalog/${CatalogName}/principalOffer/${PrincipalOfferId}"
    ]
   },
   "Product": {

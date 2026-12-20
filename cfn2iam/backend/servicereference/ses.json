@@ -178,6 +178,7 @@
    "name": "CreateConfigurationSet",
    "resources": [
     "configuration-set",
+    "contact-list",
     "dedicated-ip-pool",
     "mailmanager-archive"
    ]
@@ -270,6 +271,19 @@
     "IsWrite"
    ],
    "name": "CreateDeliverabilityTestReport",
+   "resources": [
+    "identity"
+   ]
+  },
+  "creatednssetupurl": {
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}",
+    "ses:ApiVersion"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CreateDnsSetupUrl",
    "resources": [
     "identity"
    ]
@@ -1008,6 +1022,9 @@
    ]
   },
   "getarchivemessagecontent": {
+   "flags": [
+    "IsDataPlane"
+   ],
    "name": "GetArchiveMessageContent",
    "resourceConditionKeys": {
     "mailmanager-archive": [
@@ -1204,6 +1221,13 @@
     "export-job"
    ]
   },
+  "gethealth": {
+   "conditionKeys": [
+    "ses:ApiVersion"
+   ],
+   "name": "GetHealth",
+   "resources": []
+  },
   "getidentitydkimattributes": {
    "conditionKeys": [
     "ses:ApiVersion"
@@ -1285,6 +1309,17 @@
    "name": "GetMultiRegionEndpoint",
    "resources": [
     "multi-region-endpoint"
+   ]
+  },
+  "getrecommendation": {
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}",
+    "ses:ApiVersion"
+   ],
+   "name": "GetRecommendation",
+   "resources": [
+    "identity",
+    "tenant"
    ]
   },
   "getrelay": {
@@ -1614,6 +1649,17 @@
    ],
    "name": "ListReceiptRuleSets",
    "resources": []
+  },
+  "listrecommendationevents": {
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}",
+    "ses:ApiVersion"
+   ],
+   "name": "ListRecommendationEvents",
+   "resources": [
+    "identity",
+    "tenant"
+   ]
   },
   "listrecommendations": {
    "conditionKeys": [
@@ -2493,7 +2539,8 @@
    ],
    "name": "UpdateConfigurationSet",
    "resources": [
-    "configuration-set"
+    "configuration-set",
+    "contact-list"
    ]
   },
   "updateconfigurationseteventdestination": {
@@ -2632,6 +2679,20 @@
    ],
    "name": "UpdateReceiptRule",
    "resources": []
+  },
+  "updaterecommendation": {
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}",
+    "ses:ApiVersion"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "UpdateRecommendation",
+   "resources": [
+    "identity",
+    "tenant"
+   ]
   },
   "updaterelay": {
    "flags": [

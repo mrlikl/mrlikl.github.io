@@ -97,6 +97,15 @@
     "channel"
    ]
   },
+  "deletefunction": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DeleteFunction",
+   "resources": [
+    "function"
+   ]
+  },
   "deletelivesource": {
    "flags": [
     "IsWrite"
@@ -194,6 +203,12 @@
     "channel"
    ]
   },
+  "getfunction": {
+   "name": "GetFunction",
+   "resources": [
+    "function"
+   ]
+  },
   "getplaybackconfiguration": {
    "name": "GetPlaybackConfiguration",
    "resources": [
@@ -213,6 +228,13 @@
   },
   "listchannels": {
    "name": "ListChannels",
+   "resources": []
+  },
+  "listfunctions": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListFunctions",
    "resources": []
   },
   "listlivesources": {
@@ -243,6 +265,7 @@
    "name": "ListTagsForResource",
    "resources": [
     "channel",
+    "function",
     "liveSource",
     "playbackConfiguration",
     "sourceLocation",
@@ -262,6 +285,17 @@
    "resources": [
     "channel"
    ]
+  },
+  "putfunction": {
+   "conditionKeys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "PutFunction",
+   "resources": []
   },
   "putplaybackconfiguration": {
    "conditionKeys": [
@@ -304,6 +338,7 @@
    "name": "TagResource",
    "resources": [
     "channel",
+    "function",
     "liveSource",
     "playbackConfiguration",
     "sourceLocation",
@@ -321,6 +356,7 @@
    "name": "UntagResource",
    "resources": [
     "channel",
+    "function",
     "liveSource",
     "playbackConfiguration",
     "sourceLocation",
@@ -393,6 +429,14 @@
     "aws:ResourceTag/${TagKey}"
    ]
   },
+  "function": {
+   "arnFormats": [
+    "arn:${Partition}:mediatailor:${Region}:${Account}:function/${FunctionId}"
+   ],
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}"
+   ]
+  },
   "liveSource": {
    "arnFormats": [
     "arn:${Partition}:mediatailor:${Region}:${Account}:liveSource/${SourceLocationName}/${LiveSourceName}"
@@ -412,11 +456,17 @@
   "prefetchSchedule": {
    "arnFormats": [
     "arn:${Partition}:mediatailor:${Region}:${Account}:prefetchSchedule/${ResourceId}"
+   ],
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}"
    ]
   },
   "program": {
    "arnFormats": [
     "arn:${Partition}:mediatailor:${Region}:${Account}:program/${ChannelName}/${ProgramName}"
+   ],
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}"
    ]
   },
   "sourceLocation": {

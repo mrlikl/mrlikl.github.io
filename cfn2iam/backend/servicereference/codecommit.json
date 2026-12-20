@@ -221,6 +221,9 @@
    "resources": []
   },
   "getblob": {
+   "flags": [
+    "IsDataPlane"
+   ],
    "name": "GetBlob",
    "resources": [
     "repository"
@@ -287,6 +290,9 @@
    ]
   },
   "getfile": {
+   "flags": [
+    "IsDataPlane"
+   ],
    "name": "GetFile",
    "resources": [
     "repository"
@@ -579,6 +585,7 @@
     "codecommit:References"
    ],
    "flags": [
+    "IsDataPlane",
     "IsWrite"
    ],
    "name": "PutFile",

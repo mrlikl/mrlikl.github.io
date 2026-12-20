@@ -1,10 +1,31 @@
 {
  "actions": {
+  "assignseats": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "AssignSeats",
+   "resources": []
+  },
   "associateconnectorresource": {
    "flags": [
     "IsWrite"
    ],
    "name": "AssociateConnectorResource",
+   "resources": []
+  },
+  "associatecrewaccess": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "AssociateCrewAccess",
+   "resources": []
+  },
+  "associateenterprisemanagementresource": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "AssociateEnterpriseManagementResource",
    "resources": []
   },
   "associatelogindomain": {
@@ -67,6 +88,27 @@
    "name": "CreateAuthGrant",
    "resources": []
   },
+  "createcrewapikey": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CreateCrewApiKey",
+   "resources": []
+  },
+  "createcrewidentity": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CreateCrewIdentity",
+   "resources": []
+  },
+  "createenterprisemanagementresource": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CreateEnterpriseManagementResource",
+   "resources": []
+  },
   "createoauthappconnection": {
    "flags": [
     "IsWrite"
@@ -87,11 +129,29 @@
     "plugin"
    ]
   },
+  "createprivateconnection": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CreatePrivateConnection",
+   "resources": [
+    "profile"
+   ]
+  },
   "createscimaccesstoken": {
    "flags": [
     "IsWrite"
    ],
    "name": "CreateScimAccessToken",
+   "resources": [
+    "profile"
+   ]
+  },
+  "createvpcconnection": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CreateVpcConnection",
    "resources": [
     "profile"
    ]
@@ -116,6 +176,41 @@
    "name": "DeleteConversation",
    "resources": []
   },
+  "deletecrewapikey": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DeleteCrewApiKey",
+   "resources": []
+  },
+  "deletecrewidentity": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DeleteCrewIdentity",
+   "resources": []
+  },
+  "deleteenterprisemanagementresource": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DeleteEnterpriseManagementResource",
+   "resources": []
+  },
+  "deleteenterprisemanagementresourcedraft": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DeleteEnterpriseManagementResourceDraft",
+   "resources": []
+  },
+  "deleteenterprisemanagementresourcefile": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DeleteEnterpriseManagementResourceFile",
+   "resources": []
+  },
   "deleteoauthappconnection": {
    "flags": [
     "IsWrite"
@@ -135,6 +230,13 @@
     "plugin"
    ]
   },
+  "deleteprivateconnection": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DeletePrivateConnection",
+   "resources": []
+  },
   "deletescimaccesstoken": {
    "flags": [
     "IsWrite"
@@ -144,11 +246,48 @@
     "profile"
    ]
   },
+  "deleteseats": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DeleteSeats",
+   "resources": []
+  },
+  "deletevpcconnection": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DeleteVpcConnection",
+   "resources": []
+  },
+  "disassociatecrewaccess": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DisassociateCrewAccess",
+   "resources": []
+  },
+  "disassociateenterprisemanagementresource": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DisassociateEnterpriseManagementResource",
+   "resources": []
+  },
   "disassociatelogindomain": {
    "flags": [
     "IsWrite"
    ],
    "name": "DisassociateLoginDomain",
+   "resources": [
+    "profile"
+   ]
+  },
+  "discovervpc": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DiscoverVpc",
    "resources": [
     "profile"
    ]
@@ -177,8 +316,28 @@
    "name": "GetConversation",
    "resources": []
   },
+  "getcrewidentity": {
+   "name": "GetCrewIdentity",
+   "resources": []
+  },
+  "geteffectiveenterprisemanagementresource": {
+   "name": "GetEffectiveEnterpriseManagementResource",
+   "resources": []
+  },
+  "getenterprisemanagementresource": {
+   "name": "GetEnterpriseManagementResource",
+   "resources": []
+  },
+  "getenterprisemanagementresourcefile": {
+   "name": "GetEnterpriseManagementResourceFile",
+   "resources": []
+  },
   "getidentitymetadata": {
    "name": "GetIdentityMetadata",
+   "resources": []
+  },
+  "getpaymentmodeleligibility": {
+   "name": "GetPaymentModelEligibility",
    "resources": []
   },
   "getplugin": {
@@ -190,12 +349,59 @@
     "plugin"
    ]
   },
+  "getprivateconnection": {
+   "name": "GetPrivateConnection",
+   "resources": []
+  },
+  "getprivateconnectionoptions": {
+   "name": "GetPrivateConnectionOptions",
+   "resources": []
+  },
   "gettroubleshootingresults": {
    "name": "GetTroubleshootingResults",
    "resources": []
   },
+  "getvpcconnection": {
+   "name": "GetVpcConnection",
+   "resources": []
+  },
+  "listassignments": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListAssignments",
+   "resources": []
+  },
   "listconversations": {
    "name": "ListConversations",
+   "resources": []
+  },
+  "listcreditpurchases": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListCreditPurchases",
+   "resources": []
+  },
+  "listcrewaccess": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListCrewAccess",
+   "resources": []
+  },
+  "listcrewapikeys": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListCrewApiKeys",
+   "resources": []
+  },
+  "listcrewidentities": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListCrewIdentities",
    "resources": []
   },
   "listdashboardmetrics": {
@@ -203,6 +409,27 @@
     "IsList"
    ],
    "name": "ListDashboardMetrics",
+   "resources": []
+  },
+  "listenterprisemanagementresourcefiles": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListEnterpriseManagementResourceFiles",
+   "resources": []
+  },
+  "listenterprisemanagementresourcerevisions": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListEnterpriseManagementResourceRevisions",
+   "resources": []
+  },
+  "listenterprisemanagementresources": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListEnterpriseManagementResources",
    "resources": []
   },
   "listgroups": {
@@ -239,6 +466,13 @@
     "plugin"
    ]
   },
+  "listprivateconnections": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListPrivateConnections",
+   "resources": []
+  },
   "listscimaccesstokens": {
    "flags": [
     "IsList"
@@ -260,6 +494,13 @@
     "plugin"
    ]
   },
+  "listusagelimits": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListUsageLimits",
+   "resources": []
+  },
   "listusers": {
    "flags": [
     "IsList"
@@ -268,6 +509,13 @@
    "resources": [
     "profile"
    ]
+  },
+  "listvpcconnections": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListVpcConnections",
+   "resources": []
   },
   "passrequest": {
    "flags": [
@@ -283,11 +531,46 @@
    "name": "PerformArtifactAction",
    "resources": []
   },
+  "publishenterprisemanagementresource": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "PublishEnterpriseManagementResource",
+   "resources": []
+  },
+  "purchasecredits": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "PurchaseCredits",
+   "resources": []
+  },
+  "putenterprisemanagementresourcefiles": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "PutEnterpriseManagementResourceFiles",
+   "resources": []
+  },
   "rejectconnector": {
    "flags": [
     "IsWrite"
    ],
    "name": "RejectConnector",
+   "resources": []
+  },
+  "restoreenterprisemanagementresource": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "RestoreEnterpriseManagementResource",
+   "resources": []
+  },
+  "rotatecrewapikey": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "RotateCrewApiKey",
    "resources": []
   },
   "sendevent": {
@@ -302,6 +585,13 @@
     "IsWrite"
    ],
    "name": "SendMessage",
+   "resources": []
+  },
+  "setusagelimit": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "SetUsageLimit",
    "resources": []
   },
   "startconversation": {
@@ -383,6 +673,27 @@
    "name": "UpdateConversation",
    "resources": []
   },
+  "updatecrewidentity": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "UpdateCrewIdentity",
+   "resources": []
+  },
+  "updatecrewworkloadidentity": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "UpdateCrewWorkloadIdentity",
+   "resources": []
+  },
+  "updateenterprisemanagementresource": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "UpdateEnterpriseManagementResource",
+   "resources": []
+  },
   "updateoauthappconnection": {
    "flags": [
     "IsWrite"
@@ -403,6 +714,13 @@
     "plugin"
    ]
   },
+  "updateprivateconnectioncertificate": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "UpdatePrivateConnectionCertificate",
+   "resources": []
+  },
   "updatetroubleshootingcommandresult": {
    "flags": [
     "IsWrite"
@@ -418,6 +736,10 @@
    "resources": [
     "plugin"
    ]
+  },
+  "validateenterprisemanagementresource": {
+   "name": "ValidateEnterpriseManagementResource",
+   "resources": []
   },
   "verifyoauthappconnection": {
    "flags": [

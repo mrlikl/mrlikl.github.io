@@ -184,6 +184,9 @@
    ]
   },
   "listtagsforresource": {
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}"
+   ],
    "name": "ListTagsForResource",
    "resources": [
     "policy-store"
@@ -201,6 +204,7 @@
   "tagresource": {
    "conditionKeys": [
     "aws:RequestTag/${TagKey}",
+    "aws:ResourceTag/${TagKey}",
     "aws:TagKeys"
    ],
    "flags": [
@@ -214,6 +218,7 @@
   },
   "untagresource": {
    "conditionKeys": [
+    "aws:ResourceTag/${TagKey}",
     "aws:TagKeys"
    ],
    "flags": [

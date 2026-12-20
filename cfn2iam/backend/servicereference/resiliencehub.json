@@ -215,10 +215,43 @@
    "resourceConditionKeys": {
     "service": [
      "aws:ResourceTag/${TagKey}"
+    ],
+    "test-template": [
+     "aws:ResourceTag/${TagKey}"
     ]
    },
    "resources": [
-    "service"
+    "service",
+    "test-template"
+   ]
+  },
+  "createtesttemplate": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CreateTestTemplate",
+   "resourceConditionKeys": {
+    "test-template": [
+     "aws:RequestTag/${TagKey}",
+     "aws:TagKeys"
+    ]
+   },
+   "resources": [
+    "test-template"
+   ]
+  },
+  "createtesttemplateversion": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CreateTestTemplateVersion",
+   "resourceConditionKeys": {
+    "test-template": [
+     "aws:ResourceTag/${TagKey}"
+    ]
+   },
+   "resources": [
+    "test-template"
    ]
   },
   "createuserjourney": {
@@ -428,6 +461,20 @@
     "service"
    ]
   },
+  "deletetesttemplate": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DeleteTestTemplate",
+   "resourceConditionKeys": {
+    "test-template": [
+     "aws:ResourceTag/${TagKey}"
+    ]
+   },
+   "resources": [
+    "test-template"
+   ]
+  },
   "deleteuserjourney": {
    "flags": [
     "IsWrite"
@@ -600,7 +647,14 @@
   },
   "gettesttemplate": {
    "name": "GetTestTemplate",
-   "resources": []
+   "resourceConditionKeys": {
+    "test-template": [
+     "aws:ResourceTag/${TagKey}"
+    ]
+   },
+   "resources": [
+    "test-template"
+   ]
   },
   "getuserjourney": {
    "name": "GetUserJourney",
@@ -980,7 +1034,8 @@
     "recommendation-template",
     "resiliency-policy",
     "service",
-    "system"
+    "system",
+    "test-template"
    ]
   },
   "listtestrecommendations": {
@@ -1072,6 +1127,17 @@
   "listtesttemplates": {
    "name": "ListTestTemplates",
    "resources": []
+  },
+  "listtesttemplateversions": {
+   "name": "ListTestTemplateVersions",
+   "resourceConditionKeys": {
+    "test-template": [
+     "aws:ResourceTag/${TagKey}"
+    ]
+   },
+   "resources": [
+    "test-template"
+   ]
   },
   "listunsupportedappversionresources": {
    "flags": [
@@ -1261,7 +1327,8 @@
     "recommendation-template",
     "resiliency-policy",
     "service",
-    "system"
+    "system",
+    "test-template"
    ]
   },
   "untagresource": {
@@ -1280,7 +1347,8 @@
     "recommendation-template",
     "resiliency-policy",
     "service",
-    "system"
+    "system",
+    "test-template"
    ]
   },
   "updateapp": {
@@ -1448,6 +1516,20 @@
     "service"
    ]
   },
+  "updatetesttemplate": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "UpdateTestTemplate",
+   "resourceConditionKeys": {
+    "test-template": [
+     "aws:ResourceTag/${TagKey}"
+    ]
+   },
+   "resources": [
+    "test-template"
+   ]
+  },
   "updateuserjourney": {
    "flags": [
     "IsWrite"
@@ -1538,6 +1620,9 @@
   "test-template": {
    "arnFormats": [
     "arn:${Partition}:resiliencehub:${Region}:${Account}:test-template/${TestTemplateId}"
+   ],
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}"
    ]
   }
  },

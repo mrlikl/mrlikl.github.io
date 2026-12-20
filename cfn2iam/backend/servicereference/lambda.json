@@ -42,6 +42,15 @@
     "runtimeVersion"
    ]
   },
+  "canceldurableexecutionjob": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CancelDurableExecutionJob",
+   "resources": [
+    "function"
+   ]
+  },
   "checkpointdurableexecution": {
    "flags": [
     "IsDataPlane",
@@ -541,6 +550,12 @@
     "durable execution"
    ]
   },
+  "getdurableexecutionjob": {
+   "name": "GetDurableExecutionJob",
+   "resources": [
+    "function"
+   ]
+  },
   "getdurableexecutionstate": {
    "flags": [
     "IsDataPlane"
@@ -800,6 +815,15 @@
    ],
    "name": "ListCodeSigningConfigs",
    "resources": []
+  },
+  "listdurableexecutionjobs": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListDurableExecutionJobs",
+   "resources": [
+    "function"
+   ]
   },
   "listdurableexecutionsbyfunction": {
    "flags": [
@@ -1256,6 +1280,18 @@
     "durable execution"
    ]
   },
+  "stopdurableexecutionsbyfunction": {
+   "conditionKeys": [
+    "lambda:ExecutionStatuses"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "StopDurableExecutionsByFunction",
+   "resources": [
+    "function"
+   ]
+  },
   "suspendmicrovm": {
    "flags": [
     "IsDataPlane",
@@ -1506,6 +1542,9 @@
   ],
   "lambda:EventSourceToken": [
    "String"
+  ],
+  "lambda:ExecutionStatuses": [
+   "ArrayOfString"
   ],
   "lambda:FunctionArn": [
    "ARN"

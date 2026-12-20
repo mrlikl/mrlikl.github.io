@@ -46,6 +46,9 @@
    "conditionKeys": [
     "geo:DeviceIds"
    ],
+   "flags": [
+    "IsDataPlane"
+   ],
    "name": "BatchGetDevicePosition",
    "resources": [
     "tracker"
@@ -68,6 +71,7 @@
     "geo:DeviceIds"
    ],
    "flags": [
+    "IsDataPlane",
     "IsWrite"
    ],
    "name": "BatchUpdateDevicePosition",
@@ -283,6 +287,9 @@
    "conditionKeys": [
     "geo:DeviceIds"
    ],
+   "flags": [
+    "IsDataPlane"
+   ],
    "name": "GetDevicePosition",
    "resources": [
     "tracker"
@@ -291,6 +298,9 @@
   "getdevicepositionhistory": {
    "conditionKeys": [
     "geo:DeviceIds"
+   ],
+   "flags": [
+    "IsDataPlane"
    ],
    "name": "GetDevicePositionHistory",
    "resources": [

@@ -1,5 +1,16 @@
 {
  "actions": {
+  "createagreementacceptance": {
+   "conditionKeys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CreateAgreementAcceptance",
+   "resources": []
+  },
   "createbrandprofile": {
    "conditionKeys": [
     "aws:RequestTag/${TagKey}",
@@ -51,6 +62,15 @@
     "brand-profile"
    ]
   },
+  "deleteagreementacceptance": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DeleteAgreementAcceptance",
+   "resources": [
+    "agreement-acceptance"
+   ]
+  },
   "deletebrandprofile": {
    "flags": [
     "IsWrite"
@@ -78,6 +98,16 @@
     "notify-code-configuration"
    ]
   },
+  "getagreement": {
+   "name": "GetAgreement",
+   "resources": []
+  },
+  "getagreementacceptance": {
+   "name": "GetAgreementAcceptance",
+   "resources": [
+    "agreement-acceptance"
+   ]
+  },
   "getbrandprofile": {
    "name": "GetBrandProfile",
    "resources": [
@@ -99,6 +129,20 @@
    "resources": [
     "notify-code-configuration"
    ]
+  },
+  "listagreementacceptances": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListAgreementAcceptances",
+   "resources": []
+  },
+  "listagreements": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListAgreements",
+   "resources": []
   },
   "listbrandprofileattributes": {
    "flags": [
@@ -142,6 +186,7 @@
   "listtagsforresource": {
    "name": "ListTagsForResource",
    "resources": [
+    "agreement-acceptance",
     "brand-profile",
     "notify-code-configuration"
    ]
@@ -167,6 +212,7 @@
    ],
    "name": "TagResource",
    "resources": [
+    "agreement-acceptance",
     "brand-profile",
     "notify-code-configuration"
    ]
@@ -182,8 +228,18 @@
    ],
    "name": "UntagResource",
    "resources": [
+    "agreement-acceptance",
     "brand-profile",
     "notify-code-configuration"
+   ]
+  },
+  "updateagreementacceptance": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "UpdateAgreementAcceptance",
+   "resources": [
+    "agreement-acceptance"
    ]
   },
   "updatebrandprofile": {
@@ -251,6 +307,14 @@
   ]
  },
  "resources": {
+  "agreement-acceptance": {
+   "arnFormats": [
+    "arn:${Partition}:end-user-messaging::${Account}:agreement-acceptance/${ResourceId}"
+   ],
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}"
+   ]
+  },
   "brand-profile": {
    "arnFormats": [
     "arn:${Partition}:end-user-messaging:${Region}:${Account}:brand-profile/${ResourceId}"

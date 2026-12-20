@@ -359,6 +359,9 @@
    ]
   },
   "getevent": {
+   "flags": [
+    "IsDataPlane"
+   ],
    "name": "GetEvent",
    "resources": [
     "event-type"
@@ -597,6 +600,7 @@
     "aws:TagKeys"
    ],
    "flags": [
+    "IsDataPlane",
     "IsWrite"
    ],
    "name": "SendEvent",

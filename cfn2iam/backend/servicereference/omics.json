@@ -385,6 +385,9 @@
    ]
   },
   "getreadset": {
+   "flags": [
+    "IsDataPlane"
+   ],
    "name": "GetReadSet",
    "resources": [
     "readSet"
@@ -415,6 +418,9 @@
    ]
   },
   "getreference": {
+   "flags": [
+    "IsDataPlane"
+   ],
    "name": "GetReference",
    "resources": [
     "reference"
@@ -944,11 +950,21 @@
   },
   "uploadreadsetpart": {
    "flags": [
+    "IsDataPlane",
     "IsWrite"
    ],
    "name": "UploadReadSetPart",
    "resources": [
     "sequenceStore"
+   ]
+  },
+  "useconfiguration": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "UseConfiguration",
+   "resources": [
+    "configuration"
    ]
   }
  },

@@ -153,6 +153,12 @@
    "name": "GetCredits",
    "resources": []
   },
+  "getcumulativetracking": {
+   "name": "GetCumulativeTracking",
+   "resources": [
+    "contract"
+   ]
+  },
   "getenterprisesupportchargesummary": {
    "name": "GetEnterpriseSupportChargeSummary",
    "resources": []
@@ -161,9 +167,27 @@
    "name": "GetEnterpriseSupportContractDetails",
    "resources": []
   },
+  "getforecasttracking": {
+   "name": "GetForecastTracking",
+   "resources": [
+    "contract"
+   ]
+  },
   "getiamaccesspreference": {
    "name": "GetIAMAccessPreference",
    "resources": []
+  },
+  "getmonthlytracking": {
+   "name": "GetMonthlyTracking",
+   "resources": [
+    "contract"
+   ]
+  },
+  "getpayertracking": {
+   "name": "GetPayerTracking",
+   "resources": [
+    "contract"
+   ]
   },
   "getresourcepolicy": {
    "conditionKeys": [
@@ -180,6 +204,13 @@
   },
   "getsellerofrecord": {
    "name": "GetSellerOfRecord",
+   "resources": []
+  },
+  "listaccountcontractmappings": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListAccountContractMappings",
    "resources": []
   },
   "listbillingviews": {
@@ -206,6 +237,12 @@
    ],
    "name": "ListBusinessSupportSubscriptionHistory",
    "resources": []
+  },
+  "listcontractclins": {
+   "name": "ListContractClins",
+   "resources": [
+    "contract"
+   ]
   },
   "listcontracts": {
    "flags": [
