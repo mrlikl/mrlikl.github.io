@@ -486,6 +486,34 @@
     "agent-status"
    ]
   },
+  "createanalyticsdashboard": {
+   "conditionKeys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys",
+    "connect:InstanceId"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CreateAnalyticsDashboard",
+   "resources": [
+    "analytics-dashboard"
+   ]
+  },
+  "createanalyticswidget": {
+   "conditionKeys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys",
+    "connect:InstanceId"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CreateAnalyticsWidget",
+   "resources": [
+    "analytics-widget"
+   ]
+  },
   "createattachedfile": {
    "conditionKeys": [
     "aws:RequestTag/${TagKey}",
@@ -1057,6 +1085,32 @@
     "evaluation-form"
    ]
   },
+  "deleteanalyticsdashboard": {
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}",
+    "connect:InstanceId"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DeleteAnalyticsDashboard",
+   "resources": [
+    "analytics-dashboard"
+   ]
+  },
+  "deleteanalyticswidget": {
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}",
+    "connect:InstanceId"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DeleteAnalyticsWidget",
+   "resources": [
+    "analytics-widget"
+   ]
+  },
   "deleteattachedfile": {
    "conditionKeys": [
     "aws:RequestTag/${TagKey}",
@@ -1546,6 +1600,26 @@
    "name": "DescribeAgentStatus",
    "resources": [
     "agent-status"
+   ]
+  },
+  "describeanalyticsdashboard": {
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}",
+    "connect:InstanceId"
+   ],
+   "name": "DescribeAnalyticsDashboard",
+   "resources": [
+    "analytics-dashboard"
+   ]
+  },
+  "describeanalyticswidget": {
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}",
+    "connect:InstanceId"
+   ],
+   "name": "DescribeAnalyticsWidget",
+   "resources": [
+    "analytics-widget"
    ]
   },
   "describeattachedfilesconfiguration": {
@@ -2374,6 +2448,18 @@
     "wildcard-agent-status"
    ]
   },
+  "listanalyticsdashboards": {
+   "conditionKeys": [
+    "connect:InstanceId"
+   ],
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListAnalyticsDashboards",
+   "resources": [
+    "instance"
+   ]
+  },
   "listanalyticsdataassociations": {
    "conditionKeys": [
     "connect:InstanceId"
@@ -2394,6 +2480,18 @@
     "IsList"
    ],
    "name": "ListAnalyticsDataLakeDataSets",
+   "resources": [
+    "instance"
+   ]
+  },
+  "listanalyticswidgets": {
+   "conditionKeys": [
+    "connect:InstanceId"
+   ],
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListAnalyticsWidgets",
    "resources": [
     "instance"
    ]
@@ -3059,6 +3157,8 @@
    "name": "ListTagsForResource",
    "resources": [
     "agent-status",
+    "analytics-dashboard",
+    "analytics-widget",
     "contact-evaluation",
     "contact-flow",
     "contact-flow-module",
@@ -3368,6 +3468,26 @@
     "connect:SearchTag/${TagKey}"
    ],
    "name": "SearchAgentStatuses",
+   "resources": [
+    "instance"
+   ]
+  },
+  "searchanalyticsdashboards": {
+   "conditionKeys": [
+    "connect:InstanceId",
+    "connect:SearchTag/${TagKey}"
+   ],
+   "name": "SearchAnalyticsDashboards",
+   "resources": [
+    "instance"
+   ]
+  },
+  "searchanalyticswidgets": {
+   "conditionKeys": [
+    "connect:InstanceId",
+    "connect:SearchTag/${TagKey}"
+   ],
+   "name": "SearchAnalyticsWidgets",
    "resources": [
     "instance"
    ]
@@ -4031,6 +4151,8 @@
    "name": "TagResource",
    "resources": [
     "agent-status",
+    "analytics-dashboard",
+    "analytics-widget",
     "contact-evaluation",
     "contact-flow",
     "contact-flow-module",
@@ -4103,6 +4225,8 @@
    "name": "UntagResource",
    "resources": [
     "agent-status",
+    "analytics-dashboard",
+    "analytics-widget",
     "contact-evaluation",
     "contact-flow",
     "contact-flow-module",
@@ -4141,6 +4265,58 @@
    "name": "UpdateAgentStatus",
    "resources": [
     "agent-status"
+   ]
+  },
+  "updateanalyticsdashboardcontent": {
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}",
+    "connect:InstanceId"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "UpdateAnalyticsDashboardContent",
+   "resources": [
+    "analytics-dashboard"
+   ]
+  },
+  "updateanalyticsdashboardmetadata": {
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}",
+    "connect:InstanceId"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "UpdateAnalyticsDashboardMetadata",
+   "resources": [
+    "analytics-dashboard"
+   ]
+  },
+  "updateanalyticswidgetcontent": {
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}",
+    "connect:InstanceId"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "UpdateAnalyticsWidgetContent",
+   "resources": [
+    "analytics-widget"
+   ]
+  },
+  "updateanalyticswidgetmetadata": {
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}",
+    "connect:InstanceId"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "UpdateAnalyticsWidgetMetadata",
+   "resources": [
+    "analytics-widget"
    ]
   },
   "updateattachedfilesconfiguration": {
@@ -5112,6 +5288,22 @@
   "ai-agent": {
    "arnFormats": [
     "arn:${Partition}:wisdom:${Region}:${Account}:ai-agent/${AssistantId}/${AIAgentId}:${Version}"
+   ],
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}"
+   ]
+  },
+  "analytics-dashboard": {
+   "arnFormats": [
+    "arn:${Partition}:connect:${Region}:${Account}:instance/${InstanceId}/analytics-dashboard/${AnalyticsDashboardId}"
+   ],
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}"
+   ]
+  },
+  "analytics-widget": {
+   "arnFormats": [
+    "arn:${Partition}:connect:${Region}:${Account}:instance/${InstanceId}/analytics-widget/${AnalyticsWidgetId}"
    ],
    "conditionKeys": [
     "aws:ResourceTag/${TagKey}"

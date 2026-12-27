@@ -34,6 +34,15 @@
     "accountInOrganization"
    ]
   },
+  "deletempaconfiguration": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DeleteMpaConfiguration",
+   "resources": [
+    "account"
+   ]
+  },
   "disableregion": {
    "conditionKeys": [
     "account:TargetRegion"
@@ -89,6 +98,12 @@
    "resources": [
     "account",
     "accountInOrganization"
+   ]
+  },
+  "getmpaconfiguration": {
+   "name": "GetMpaConfiguration",
+   "resources": [
+    "account"
    ]
   },
   "getprimaryemail": {
@@ -156,6 +171,18 @@
     "accountInOrganization"
    ]
   },
+  "putmpaconfiguration": {
+   "conditionKeys": [
+    "account:MpaApprovalTeamArn"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "PutMpaConfiguration",
+   "resources": [
+    "account"
+   ]
+  },
   "reopenaccount": {
    "flags": [
     "IsWrite"
@@ -210,6 +237,9 @@
   ],
   "account:EmailTargetDomain": [
    "String"
+  ],
+  "account:MpaApprovalTeamArn": [
+   "ARN"
   ],
   "account:TargetRegion": [
    "String"
