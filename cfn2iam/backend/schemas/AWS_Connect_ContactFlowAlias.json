@@ -1,0 +1,42 @@
+{
+  "handlers": {
+    "create": {
+      "permissions": [
+        "connect:CreateContactFlowAlias",
+        "connect:DescribeContactFlowAlias"
+      ]
+    },
+    "delete": {
+      "permissions": [
+        "connect:DeleteContactFlowAlias"
+      ]
+    },
+    "list": {
+      "handlerSchema": {
+        "properties": {
+          "ContactFlowId": {
+            "$ref": "resource-schema.json#/properties/ContactFlowId"
+          }
+        },
+        "required": [
+          "ContactFlowId"
+        ]
+      },
+      "permissions": [
+        "connect:ListContactFlowAliases"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "connect:DescribeContactFlowAlias"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "connect:UpdateContactFlowAlias",
+        "connect:DescribeContactFlowAlias"
+      ]
+    }
+  },
+  "typeName": "AWS::Connect::ContactFlowAlias"
+}

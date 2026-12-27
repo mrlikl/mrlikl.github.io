@@ -1,0 +1,37 @@
+{
+  "handlers": {
+    "create": {
+      "permissions": [
+        "connect:CreateAnalyticsWidget",
+        "connect:DescribeAnalyticsWidget",
+        "connect:TagResource"
+      ]
+    },
+    "delete": {
+      "permissions": [
+        "connect:DeleteAnalyticsWidget",
+        "connect:UntagResource"
+      ]
+    },
+    "list": {
+      "permissions": [
+        "connect:ListAnalyticsWidgets"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "connect:DescribeAnalyticsWidget"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "connect:UpdateAnalyticsWidgetMetadata",
+        "connect:UpdateAnalyticsWidgetContent",
+        "connect:DescribeAnalyticsWidget",
+        "connect:TagResource",
+        "connect:UntagResource"
+      ]
+    }
+  },
+  "typeName": "AWS::Connect::AnalyticsWidget"
+}

@@ -1,0 +1,37 @@
+{
+  "handlers": {
+    "create": {
+      "permissions": [
+        "connect:CreateAnalyticsDashboard",
+        "connect:DescribeAnalyticsDashboard",
+        "connect:TagResource"
+      ]
+    },
+    "delete": {
+      "permissions": [
+        "connect:DeleteAnalyticsDashboard",
+        "connect:UntagResource"
+      ]
+    },
+    "list": {
+      "permissions": [
+        "connect:ListAnalyticsDashboards"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "connect:DescribeAnalyticsDashboard"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "connect:UpdateAnalyticsDashboardMetadata",
+        "connect:UpdateAnalyticsDashboardContent",
+        "connect:DescribeAnalyticsDashboard",
+        "connect:TagResource",
+        "connect:UntagResource"
+      ]
+    }
+  },
+  "typeName": "AWS::Connect::AnalyticsDashboard"
+}
