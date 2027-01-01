@@ -40,7 +40,10 @@
         "kms:Encrypt",
         "kms:Decrypt",
         "secretsmanager:CreateSecret",
-        "secretsmanager:TagResource"
+        "secretsmanager:TagResource",
+        "s3tables:CreateTableBucket",
+        "s3tables:PutTableBucketEncryption",
+        "s3tables:PutTableBucketPolicy"
       ],
       "timeoutInMinutes": 2160
     },
@@ -103,7 +106,10 @@
         "kms:Encrypt",
         "kms:Decrypt",
         "secretsmanager:CreateSecret",
-        "secretsmanager:TagResource"
+        "secretsmanager:TagResource",
+        "s3tables:CreateTableBucket",
+        "s3tables:PutTableBucketEncryption",
+        "s3tables:PutTableBucketPolicy"
       ],
       "timeoutInMinutes": 2160
     }

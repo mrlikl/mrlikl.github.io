@@ -8,6 +8,8 @@
         "account-access:ListTagsForResource",
         "iam:CreateServiceLinkedRole",
         "kms:Decrypt",
+        "kms:DescribeKey",
+        "kms:GenerateDataKeyWithoutPlaintext",
         "organizations:DescribeOrganization",
         "organizations:ListAWSServiceAccessForOrganization",
         "sso:CreateApplication",
@@ -47,7 +49,11 @@
         "account-access:GetApplication",
         "account-access:TagResource",
         "account-access:UntagResource",
-        "account-access:ListTagsForResource"
+        "account-access:ListTagsForResource",
+        "account-access:UpdateApplication",
+        "kms:Decrypt",
+        "kms:DescribeKey",
+        "kms:GenerateDataKeyWithoutPlaintext"
       ]
     }
   },

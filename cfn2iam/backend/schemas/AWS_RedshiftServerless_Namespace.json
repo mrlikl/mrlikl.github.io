@@ -28,7 +28,11 @@
         "secretsmanager:CreateSecret",
         "secretsmanager:TagResource",
         "secretsmanager:RotateSecret",
-        "secretsmanager:DescribeSecret"
+        "secretsmanager:DescribeSecret",
+        "redshift-serverless:UpdateNamespace",
+        "s3tables:CreateTableBucket",
+        "s3tables:PutTableBucketEncryption",
+        "s3tables:PutTableBucketPolicy"
       ]
     },
     "delete": {
@@ -93,7 +97,10 @@
         "secretsmanager:RotateSecret",
         "secretsmanager:DescribeSecret",
         "secretsmanager:UpdateSecret",
-        "secretsmanager:DeleteSecret"
+        "secretsmanager:DeleteSecret",
+        "s3tables:CreateTableBucket",
+        "s3tables:PutTableBucketEncryption",
+        "s3tables:PutTableBucketPolicy"
       ]
     }
   },
