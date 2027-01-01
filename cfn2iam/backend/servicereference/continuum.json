@@ -96,6 +96,10 @@
    ]
   },
   "createcollector": {
+   "conditionKeys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
    "flags": [
     "IsWrite"
    ],
@@ -106,6 +110,8 @@
   },
   "createenvironment": {
    "conditionKeys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys",
     "continuum:RepositoryName"
    ],
    "flags": [
@@ -128,7 +134,8 @@
    ],
    "name": "CreateIntegration",
    "resources": [
-    "integrations"
+    "integrations",
+    "private-connections"
    ]
   },
   "createpackagedecision": {
@@ -145,6 +152,19 @@
    "name": "CreatePentest",
    "resources": [
     "environments"
+   ]
+  },
+  "createprivateconnection": {
+   "conditionKeys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "CreatePrivateConnection",
+   "resources": [
+    "private-connections"
    ]
   },
   "createsupplychainpolicy": {
@@ -211,6 +231,15 @@
    "name": "DeleteIntegration",
    "resources": [
     "integrations"
+   ]
+  },
+  "deleteprivateconnection": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "DeletePrivateConnection",
+   "resources": [
+    "private-connections"
    ]
   },
   "deletesupplychainpolicy": {
@@ -306,6 +335,24 @@
   "getpackagedecision": {
    "name": "GetPackageDecision",
    "resources": []
+  },
+  "getpentestestimate": {
+   "name": "GetPentestEstimate",
+   "resources": [
+    "environments"
+   ]
+  },
+  "getprivateconnection": {
+   "name": "GetPrivateConnection",
+   "resources": [
+    "private-connections"
+   ]
+  },
+  "getproviderregistrationmanifest": {
+   "name": "GetProviderRegistrationManifest",
+   "resources": [
+    "integrations"
+   ]
   },
   "getresourcepolicy": {
    "name": "GetResourcePolicy",
@@ -523,6 +570,15 @@
     "environments"
    ]
   },
+  "listprivateconnections": {
+   "flags": [
+    "IsList"
+   ],
+   "name": "ListPrivateConnections",
+   "resources": [
+    "private-connections"
+   ]
+  },
   "listsupplychainpolicies": {
    "flags": [
     "IsList"
@@ -544,7 +600,10 @@
   "listtagsforresource": {
    "name": "ListTagsForResource",
    "resources": [
+    "collectors",
+    "environments",
     "integrations",
+    "private-connections",
     "supply-chain-policy",
     "supply-chain-policy-exception",
     "target-domain"
@@ -568,18 +627,38 @@
     "collectors"
    ]
   },
+  "resumepentestjob": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "ResumePentestJob",
+   "resources": [
+    "environments"
+   ]
+  },
   "startintegrationauthorization": {
    "flags": [
     "IsWrite"
    ],
    "name": "StartIntegrationAuthorization",
-   "resources": []
+   "resources": [
+    "private-connections"
+   ]
   },
   "startpentestcoderemediation": {
    "flags": [
     "IsWrite"
    ],
    "name": "StartPentestCodeRemediation",
+   "resources": [
+    "environments"
+   ]
+  },
+  "startpentestestimationrun": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "StartPentestEstimationRun",
    "resources": [
     "environments"
    ]
@@ -607,6 +686,15 @@
     "IsWrite"
    ],
    "name": "StartPentestThreatModelRun",
+   "resources": [
+    "environments"
+   ]
+  },
+  "stoppentestestimationrun": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "StopPentestEstimationRun",
    "resources": [
     "environments"
    ]
@@ -640,7 +728,10 @@
    ],
    "name": "TagResource",
    "resources": [
+    "collectors",
+    "environments",
     "integrations",
+    "private-connections",
     "supply-chain-policy",
     "supply-chain-policy-exception",
     "target-domain"
@@ -656,7 +747,10 @@
    ],
    "name": "UntagResource",
    "resources": [
+    "collectors",
+    "environments",
     "integrations",
+    "private-connections",
     "supply-chain-policy",
     "supply-chain-policy-exception",
     "target-domain"
@@ -728,6 +822,15 @@
    "resources": [
     "environments",
     "integrations"
+   ]
+  },
+  "updateprivateconnectioncertificate": {
+   "flags": [
+    "IsWrite"
+   ],
+   "name": "UpdatePrivateConnectionCertificate",
+   "resources": [
+    "private-connections"
    ]
   },
   "updatesupplychainpolicy": {
@@ -809,16 +912,30 @@
   "collectors": {
    "arnFormats": [
     "arn:${Partition}:continuum:${Region}:${Account}:collectors/${CollectorId}"
+   ],
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}"
    ]
   },
   "environments": {
    "arnFormats": [
     "arn:${Partition}:continuum:${Region}:${Account}:environments/${EnvironmentId}"
+   ],
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}"
    ]
   },
   "integrations": {
    "arnFormats": [
     "arn:${Partition}:continuum:${Region}:${Account}:integrations/${IntegrationId}"
+   ],
+   "conditionKeys": [
+    "aws:ResourceTag/${TagKey}"
+   ]
+  },
+  "private-connections": {
+   "arnFormats": [
+    "arn:${Partition}:continuum:${Region}:${Account}:private-connections/${PrivateConnectionId}"
    ],
    "conditionKeys": [
     "aws:ResourceTag/${TagKey}"

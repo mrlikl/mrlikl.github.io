@@ -289,8 +289,7 @@
    ],
    "name": "AssociateWebACL",
    "resources": [
-    "userpool",
-    "webacl"
+    "userpool"
    ]
   },
   "cancelpointintimerecovery": {
@@ -830,9 +829,7 @@
     "IsList"
    ],
    "name": "ListResourcesForWebACL",
-   "resources": [
-    "webacl"
-   ]
+   "resources": []
   },
   "listtagsforresource": {
    "flags": [
@@ -1243,11 +1240,6 @@
    ],
    "conditionKeys": [
     "aws:ResourceTag/${TagKey}"
-   ]
-  },
-  "webacl": {
-   "arnFormats": [
-    "arn:${Partition}:wafv2:${Region}:${Account}:${Scope}/webacl/${Name}/${Id}"
    ]
   }
  },
